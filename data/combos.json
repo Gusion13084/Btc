@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T10:56:03.534Z",
+ "generatedAt": "2026-11-29T14:39:35.296Z",
  "date": "2026-11-29",
  "from": "2023-01-30",
  "base": {
@@ -27,7 +27,7 @@
     {
      "label": "30 天跌幅超過 10%",
      "met": true,
-     "value": "-24.4%"
+     "value": "-22.6%"
     }
    ],
    "met": 2,
@@ -96,7 +96,7 @@
     {
      "label": "短期持有者成本線 < 0.85",
      "met": true,
-     "value": "0.80"
+     "value": "0.82"
     },
     {
      "label": "獲利籌碼 < 55%",
@@ -207,18 +207,18 @@
     {
      "label": "DVOL 在一年 80% 百分位以上",
      "met": true,
-     "value": "97.0%"
+     "value": "91.2%"
     },
     {
      "label": "14 天跌幅超過 10%",
-     "met": true,
-     "value": "-10.7%"
+     "met": false,
+     "value": "-8.5%"
     }
    ],
-   "met": 2,
+   "met": 1,
    "total": 2,
-   "active": true,
-   "since": "2026-11-29",
+   "active": false,
+   "since": null,
    "stats": {
     "events": 4,
     "avg7": 0.5,
@@ -274,7 +274,7 @@
     {
      "label": "週期指數 < 20",
      "met": true,
-     "value": "12.1"
+     "value": "13.0"
     }
    ],
    "met": 2,
