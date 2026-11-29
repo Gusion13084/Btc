@@ -1,0 +1,102 @@
+{
+ "date": "2026-11-29",
+ "snapshotAt": "2026-11-29T02:08:23.642Z",
+ "price": 59306,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "預期在 MSCI 剔除 Strategy 與 Bowman 作證前後順勢下掃 57,000 多單清算區，掃單通常 1–3 天內完成",
+ "target": {
+  "price": 57000
+ },
+ "cycleCall": "週期指數 12.7 深度低估、三個投降類組合信號成立，屬週期底部區但尚未見底確認",
+ "summary": "下方多單清算較重、ETF 流出，3 天內下掃 57,000",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 7.04 億 vs 空單 3.54 億；57,000（−4%）多單 1.81 億；24h 多單清算 2,594 萬 vs 空單 400 萬",
+   "claim": "下方清算燃料約為上方 2 倍，短線較可能先往下掃"
+  },
+  {
+   "id": "etf_flow",
+   "value": "近 7 日 −27,188 BTC、連續流出 8 天、30 日百分位 0%",
+   "claim": "機構資金持續撤出，短線缺乏新買盤"
+  },
+  {
+   "id": "lsr",
+   "value": "多空帳戶比 3.11（多頭帳戶 76%）",
+   "claim": "散戶多單擁擠，是被掃的燃料"
+  },
+  {
+   "id": "news",
+   "value": "11/30 MSCI 剔除 Strategy 與 Metaplanet；12 月升息預期",
+   "claim": "事件與總經壓力偏空"
+  }
+ ],
+ "invalidation": {
+  "above": 62300,
+  "below": null
+ },
+ "system": {
+  "decision": "已完成第二批・確認加碼",
+  "floor": 65,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "美國現貨 BTC ETF 11/27 淨流出 3.89 億美元，連續 8 天流出，11 月累計 57.8 億創紀錄",
+   "source": "crypto.news",
+   "date": "2026-11-28",
+   "url": "https://crypto.news/bitcoin-etf-outflows-november-5-78-billion/",
+   "impact": "偏空",
+   "note": "機構資金持續撤出是主要賣壓來源"
+  },
+  {
+   "title": "BTC 一個月跌 26.3%，殖利率上升、市場幾乎確定 12 月 Fed 升息",
+   "source": "crypto.news",
+   "date": "2026-11-28",
+   "url": "https://crypto.news/bitcoin-monthly-price-etf-outflows-november-2026/",
+   "impact": "偏空",
+   "note": "總經逆風壓住風險資產"
+  },
+  {
+   "title": "WLFI 暴跌，穩定幣 USD1 一度跌至 0.94 美元",
+   "source": "The Crypto Desk",
+   "date": "2026-11-28",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-28-november",
+   "impact": "偏空",
+   "note": "穩定幣脫鉤打擊信心"
+  },
+  {
+   "title": "Binance 將 SAFU 基金 7,500 BTC 換成 5 億 USDC，稱不在市場賣出",
+   "source": "The Crypto Desk",
+   "date": "2026-11-28",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-28-november",
+   "impact": "中性",
+   "note": "直接賣壓有限但反映交易所降低 BTC 曝險"
+  },
+  {
+   "title": "MSCI 將於 11/30 收盤後把 Strategy 與 Metaplanet 移出指數",
+   "source": "The Crypto Desk",
+   "date": "2026-11-28",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-28-november",
+   "impact": "偏空",
+   "note": "被動資金調整可能壓低 MSTR 與市場情緒"
+  },
+  {
+   "title": "CryptoQuant：1,000–10,000 BTC 地址 9/30–11/21 增持 121,117 BTC",
+   "source": "crypto.news",
+   "date": "2026-11-28",
+   "url": "https://crypto.news/bitcoin-monthly-price-etf-outflows-november-2026/",
+   "impact": "偏多",
+   "note": "部分大戶逢低承接，屬中長期支撐"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1E5KWvQ_1NUA-doJdENqgJ9bpfcfi78_kwv8aJ304Msg/edit"
+}
