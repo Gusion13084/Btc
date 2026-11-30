@@ -215,7 +215,20 @@ export default {
     const u = new URL(req.url);
     if (u.pathname === '/__alert/status') {
       const st = await (await env.STATE.get(env.STATE.idFromName('main')).fetch('https://state/')).json();
-      return Response.json({ configured: !!(env.TG_BOT_TOKEN && env.TG_CHAT_ID), lastRun: st.lastRun ? new Date(st.lastRun).toISOString() : null, lastPrice: st.lastPrice ?? null, lastSnap: st.lastSnap ?? null, maSide: st.maSide ?? null, cooldowns: Object.keys(st.cool || {}) });
+      return Response.json({ configured: !!(env.TG_BOT_TOKEN && env.TG_CHAT_ID), chatType: env.TG_CHAT_ID ? (String(env.TG_CHAT_ID).startsWith('-') ? '群組／頻道' : '私人聊天') : null, lastRun: st.lastRun ? new Date(st.lastRun).toISOString() : null, lastPrice: st.lastPrice ?? null, lastSnap: st.lastSnap ?? null, maSide: st.maSide ?? null, cooldowns: Object.keys(st.cool || {}) });
+    }
+    // 測試推播：送一則固定的測試訊息到 TG_CHAT_ID，10 分鐘內只能送一次（避免被濫用洗版）
+    if (u.pathname === '/__alert/test') {
+      if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) return Response.json({ ok: false, error: '未設定 TG_BOT_TOKEN / TG_CHAT_ID' });
+      const stub = env.STATE.get(env.STATE.idFromName('main'));
+      const st = await (await stub.fetch('https://state/')).json();
+      if (st.lastTest && Date.now() - st.lastTest < 10 * 60e3) return Response.json({ ok: false, error: '10 分鐘內已送過測試訊息，請稍後再試' }, { status: 429 });
+      try {
+        await tg(env, `✅ <b>BTC 週期雷達・測試訊息</b>\n推播已連到這個聊天室，之後的每日快照與盤中提醒都會發到這裡。\n<a href="${SITE}">開啟網站</a>`);
+      } catch (e) { return Response.json({ ok: false, error: e.message }, { status: 502 }); }
+      st.lastTest = Date.now();
+      await stub.fetch('https://state/', { method: 'POST', body: JSON.stringify(st) });
+      return Response.json({ ok: true, chatType: String(env.TG_CHAT_ID).startsWith('-') ? '群組／頻道' : '私人聊天' });
     }
     return env.ASSETS.fetch(req);
   },
