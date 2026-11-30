@@ -60,7 +60,8 @@ const judge = j => {
   }
   const pClose = d => (d <= today ? (hlAt(d)?.close ?? pAt(d)) : null);
   const retTo = d => { const p = pClose(d); return p ? r1((p / p0 - 1) * 100) : null; };
-  const matured = end <= today;
+  // 到期日的 UTC 日 K 收盤後才結算（2026-11-30 使用者核准）：today 是最後一根（可能未收盤）K 線的日期
+  const matured = end < today, lastDay = end === today;
   const ret = matured ? retTo(end) : retTo(today);
   if (!status && matured) {
     if (isUp || isDn) status = target != null ? '未達' : ((isUp ? ret > 2 : ret < -2) ? '成功' : '失誤');
@@ -76,7 +77,7 @@ const judge = j => {
     ...base, matured: status !== '進行中', status, resolvedAt, daysToResolve: resolvedAt ? Math.round((Date.parse(resolvedAt) - Date.parse(j.date)) / D) : null,
     hit: status === '成功' ? true : status === '失誤' || status === '未達' ? false : null,
     ret7: ret, ret1: r1d, ret3: r3d, dir1: dir(r1d), dir3: dir(r3d), dirH: matured ? dir(ret) : null,
-    hi: days ? hi : null, lo: days ? lo : null, mfe: r1(fav), mae: r1(adv), invalidated, intraday: exact,
+    hi: days ? hi : null, lo: days ? lo : null, mfe: r1(fav), mae: r1(adv), invalidated, intraday: exact, lastDay: lastDay && status === '進行中',
   };
 };
 const JJ = J.map(judge), M = JJ.filter(j => j.matured), S2 = M.filter(j => j.hit != null);
@@ -99,7 +100,7 @@ const journal = {
   byIndicator: Object.entries(byInd).map(([id, a]) => ({ id, name: config.indicators.find(d => d.id === id)?.name || id, n: a.filter(x => x.hit != null).length, hitRate: rate(a) })).sort((a, b) => b.n - a.n),
   recent: JJ.slice(-21).reverse().map(j => ({ date: j.date, bias: j.bias, confidence: j.confidence, price: j.price, summary: j.summary || '', horizonDays: j.horizonDays, endDate: j.endDate, target: j.target, invalidation: j.invalidation || null,
     status: j.status, resolvedAt: j.resolvedAt ?? null, daysToResolve: j.daysToResolve ?? null, matured: j.matured, ret7: j.ret7 ?? null, ret1: j.ret1 ?? null, ret3: j.ret3 ?? null,
-    mfe: j.mfe ?? null, mae: j.mae ?? null, hi: j.hi ?? null, lo: j.lo ?? null, hit: j.hit ?? null, invalidated: j.invalidated ?? null, intraday: j.intraday ?? null })),
+    mfe: j.mfe ?? null, mae: j.mae ?? null, hi: j.hi ?? null, lo: j.lo ?? null, hit: j.hit ?? null, invalidated: j.invalidated ?? null, intraday: j.intraday ?? null, lastDay: j.lastDay || undefined })),
 };
 
 // ---------- 2) 指標信號表現（依每日快照的判讀區間） ----------

@@ -40,6 +40,16 @@ const out = {
   review: await (async () => { try { const r = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/review.json', import.meta.url), 'utf8')); return { journal: { method: r.journal.method, hitRate: r.journal.hitRate, matured: r.journal.matured, total: r.journal.total, outcomes: r.journal.outcomes, invalidatedRate: r.journal.invalidatedRate, byBias: r.journal.byBias, byHorizon: r.journal.byHorizon, direction: r.journal.direction, avgMfe: r.journal.avgMfe, avgMae: r.journal.avgMae, byIndicator: r.journal.byIndicator, recent: r.journal.recent.slice(0, 7) }, signals: r.signals.filter(x => x.n >= 3), system: r.system, ledgerChanges: r.ledgerChanges }; } catch { return null; } })(),
   levels: { cbs: c.levels.cbs.map(x => ({ min: x.min, name: x.name, target: x.batch?.target ?? null })), cts: c.levels.cts.map(x => ({ min: x.min, name: x.name, target: x.batch?.target ?? null })) },
   indicators: ind,
+  // 固定清算讀數（2026-11-30 使用者核准）：日報每天照抄這一組，原樣寫入 journal.liqSnap；金額單位：億美元
+  liqSnap: (() => {
+    const e = v => v == null ? null : +(v / 1e8).toFixed(2), ratio = x => x?.long && x?.short ? +(x.long / x.short).toFixed(2) : null;
+    const zones = a => (a || []).map(z => ({ price: z.price, usd: e(z.usd), dist: z.dist }));
+    return { at: m.generatedAt, price: m.price,
+      near5: { long: e(m.near5?.long), short: e(m.near5?.short), ratio: ratio(m.near5) },
+      near10: { long: e(m.near10?.long), short: e(m.near10?.short), ratio: ratio(m.near10) },
+      h24: { long: e(m.realized?.h24?.long), short: e(m.realized?.h24?.short) },
+      longZones: zones(m.topLong), shortZones: zones(m.topShort) };
+  })(),
   liquidation: { generatedAt: m.generatedAt, method: m.method, exchanges: m.exchanges, price: m.price, near5: m.near5, near10: m.near10, topShort: m.topShort, topLong: m.topLong, realized: m.realized },
   last14: rows.slice(-14).map(r => ({ date: r.date, price: r.price, cbs: r.cbs, cts: r.cts, idx: r.idx })),
   lags: l.lags,

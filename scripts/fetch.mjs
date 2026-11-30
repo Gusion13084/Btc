@@ -298,6 +298,19 @@ try {
   // 總經與交易所數據也逐日保存（只增不刪）
   for (const [k, rows] of Object.entries(MC.series || {})) if (rows?.length) await write(`data/series/m_${k}.json`, merge(await read(`data/series/m_${k}.json`, []), rows.map(([d, v]) => [d, +(+v).toPrecision(8)])), false);
 } catch (e) { console.warn('總經數據失敗：', e.message); MC.errs.macro = e.message; }
+// 算力備援（2026-11-30 使用者核准）：Blockchain.com 停更或抓取失敗時，用 Coin Metrics HashRate 補上之後的日子。
+// 兩者數值同源（2026-11-24～26 逐日相同）；Blockchain.com 之後補上同一天時會覆蓋回原來源。
+{
+  const cm = (MC.cm || []).filter(r => r[0] >= START && Number.isFinite(r[5]) && r[5] > 0);
+  const last = S.hash?.at(-1)?.[0] || '';
+  const add = cm.filter(r => r[0] > last).map(r => [r[0], r[5] / 1e6]);
+  if (add.length) {
+    S.hash = merge(S.hash || [], add);
+    const was = status.hash;
+    status.hash = { ...(was || { name: NAMES.hash, checkedAt: nowISO }), ok: true, note: `${add[0][0]}～${add.at(-1)[0]} Blockchain.com 尚未提供，改用 Coin Metrics 補上${was && !was.ok ? `（Blockchain.com 抓取失敗：${was.error}）` : ''}` };
+    if (was && !was.ok) status.hash.error = null;
+  }
+}
 for (const k of ['fred', 'tga', 'rrp', 'treasury', 'fx', 'nasdaq', 'coinmetrics', 'bitbo']) setStatus(k, !MC.errs[k], MC.errs[k] || null);
 
 try {

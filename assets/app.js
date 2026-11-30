@@ -705,7 +705,7 @@ function reviewCard() {
     const st = j.status || (!j.matured ? '進行中' : j.hit ? '成功' : '失誤');
     const cls = st === '成功' ? 'up-c' : st === '失誤' ? 'dn-c' : '';
     const when = j.resolvedAt && (st === '成功' || st === '失誤') ? `<span class="sub">（${j.daysToResolve ? '第 ' + j.daysToResolve + ' 天' : '當天'}）</span>` : '';
-    return st === '進行中' ? `<span class="sub">追蹤中・到 ${esc((j.endDate || '').slice(5))}</span>` : `<b class="${cls}">${esc(st)}</b>${when}`;
+    return st === '進行中' ? `<span class="sub">${j.lastDay ? '最後一天・今天收盤後結算' : `追蹤中・到 ${esc((j.endDate || '').slice(5))}`}</span>` : `<b class="${cls}">${esc(st)}</b>${when}`;
   };
   const money = v => v != null ? '$' + Math.round(v).toLocaleString('en-US') : '—';
   const pct = v => v != null ? (v > 0 ? '+' : '') + v + '%' : '—';
@@ -973,6 +973,7 @@ function sourcesHtml() {
         <div class="src-head"><h3 style="font-size:16px">${esc(s.name)}</h3><span class="${s.ok ? 'ok' : 'bad'}">${s.ok ? '正常' : '異常'}</span></div>
         <div class="sub">檢查於 ${twTime(s.checkedAt)}（${ago(s.checkedAt)}）</div>
         ${s.error ? `<div class="err">${esc(s.error)}</div>` : ''}
+        ${s.note ? `<div class="sub">備援：${esc(s.note)}</div>` : ''}
         <div class="tbl-wrap"><table><tbody>${defs.map(d => { const ind = S.latest.indicators[d.id]; return `<tr>
           <td>${esc(d.name)}</td><td class="mono">${fmtVal(d, ind)}</td>
           <td class="${ind?.ok ? 'ok' : 'bad'}" style="font-weight:400">${ind?.ok ? '✓' : '✕'}</td>
