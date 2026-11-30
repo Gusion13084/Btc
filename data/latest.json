@@ -1,153 +1,153 @@
 {
- "date": "2026-11-29",
- "updatedAt": "2026-11-29T14:37:17.962Z",
- "btcPrice": 59742,
+ "date": "2026-11-30",
+ "updatedAt": "2026-11-30T02:08:53.304Z",
+ "btcPrice": 59870,
  "legacy": false,
  "indicators": {
   "mvrv": {
-   "value": 0.2638,
+   "value": 0.2643,
    "fields": {
     "p": 7.5
    },
    "detail": "",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-22",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-23",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "bgcore",
    "age": 7
   },
   "nupl": {
-   "value": 0.1329,
+   "value": 0.1333,
    "fields": {
     "p": 6.3
    },
    "detail": "",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-22",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-23",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "bgcore",
    "age": 7
   },
   "puell": {
-   "value": 0.8866,
+   "value": 0.9581,
    "fields": {
-    "p": 34.5
+    "p": 41
    },
    "detail": "",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-22",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-23",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "bgcore",
    "age": 7
   },
   "hashribbons": {
    "value": "capitulation",
    "fields": {},
-   "detail": "SMA30 994 EH/s / SMA60 1008 EH/s",
+   "detail": "SMA30 989 EH/s / SMA60 1007 EH/s",
    "ok": true,
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "asOf": "2026-11-26",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "hash",
-   "age": 3
+   "age": 4
   },
   "ssr": {
-   "value": 4.2801,
+   "value": 4.29486,
    "fields": {
-    "pct": 19.5,
-    "p": 19.5,
-    "usdtd": 8.37
+    "pct": 19.6,
+    "p": 19.6,
+    "usdtd": 8.46
    },
-   "detail": "4 年百分位 19.5%・穩定幣 $282.2B・USDT.D 8.37%",
+   "detail": "4 年百分位 19.6%・穩定幣 $282.0B・USDT.D 8.46%",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "stable",
    "age": 0
   },
   "rsi_w": {
-   "value": 34.34117,
+   "value": 34.42968,
    "fields": {
-    "p": 5
+    "p": 5.2
    },
-   "detail": "週收盤 $59,742",
+   "detail": "週收盤 $59,954",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "price",
    "age": 0
   },
   "wma200": {
-   "value": 0.87509,
+   "value": 0.87461,
    "fields": {
-    "p": 4.3
+    "p": 4.1
    },
-   "detail": "BTC $59,742 / 200WMA $68,269",
+   "detail": "BTC $59,870 / 200WMA $68,453",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "price",
    "age": 0
   },
   "pi_bottom": {
-   "value": 1.19465,
+   "value": 1.19354,
    "fields": {
-    "p": 26.2
+    "p": 26
    },
-   "detail": "150EMA $73,401 / 471DMA×0.745 $61,442",
+   "detail": "150EMA $73,225 / 471DMA×0.745 $61,351",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "price",
    "age": 0
   },
   "pi_top": {
-   "value": 0.5125,
+   "value": 0.51281,
    "fields": {
-    "p": 32.7
+    "p": 32.8
    },
-   "detail": "111DMA $75,993 / 350DMA×2 $148,281",
+   "detail": "111DMA $75,962 / 350DMA×2 $148,130",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "price",
    "age": 0
   },
   "fng": {
-   "value": 11,
+   "value": 19,
    "fields": {
     "min14": 10,
-    "p": 3.2
+    "p": 8.9
    },
    "detail": "Extreme Fear・近 14 天最低 10",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "fng",
    "age": 0
   },
   "funding": {
-   "value": 0.00092,
+   "value": -0.00099,
    "fields": {
     "max3": 0.0025510000000000003,
     "oiDD": 0,
-    "oi": 25.62,
-    "oiDrop": 37.4
+    "oi": 26.52,
+    "oiDrop": 35.2
    },
-   "detail": "OI $25.6B・較一年高點 -37%",
+   "detail": "OI $26.5B・較一年高點 -35%",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-21",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-22",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "bgcore",
    "age": 8
   },
@@ -160,200 +160,200 @@
    "display": "-27,188 BTC",
    "detail": "近 7 日 -27,188 BTC・最近一日 -6,499 BTC・連續流出 8 天・半年百分位 8.1%・近 30 日 -96,105 BTC（上市以來 0% 百分位）",
    "ok": true,
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "asOf": "2026-11-27",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "etf_tftc",
-   "age": 2
+   "age": 3
   },
   "liq": {
-   "value": 62889740.29229,
+   "value": 25161836.90331,
    "fields": {
-    "longPct": 71.9,
-    "shortPct": 80.3
+    "longPct": 55.3,
+    "shortPct": 64.2
    },
-   "display": "$63M",
-   "detail": "最近一日多單 $31M・空單 $32M・近 3 日多單百分位 71.9%",
+   "display": "$25M",
+   "detail": "最近一日多單 $22M・空單 $3M・近 3 日多單百分位 55.3%",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-27",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-28",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "bgaux",
    "age": 2
   },
   "sth_mvrv": {
-   "value": 0.82151,
+   "value": 0.82456,
    "fields": {
-    "p": 5.2
+    "p": 5.7
    },
-   "detail": "短期持有者成本 $72,722",
+   "detail": "短期持有者成本 $72,609",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-22",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-23",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "bgaux",
    "age": 7
   },
   "profit_supply": {
-   "value": 44.85523,
+   "value": 44.1943,
    "fields": {
-    "p": 0.2
+    "p": 0.1
    },
-   "detail": "被套籌碼約 55.1%",
+   "detail": "被套籌碼約 55.8%",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-27",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-28",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "bgaux",
    "age": 2
   },
   "whale": {
-   "value": -0.49501,
+   "value": -0.64531,
    "fields": {},
-   "detail": "持倉 4,178,070 BTC（30 日 -20,785）",
+   "detail": "持倉 4,176,817 BTC（30 日 -27,129）",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-27",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-28",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "bgaux",
    "age": 2
   },
   "mayer": {
-   "value": 0.8343,
+   "value": 0.83732,
    "fields": {
-    "p": 11.5
+    "p": 11.8
    },
-   "detail": "200DMA $71,607",
+   "detail": "200DMA $71,502",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "price",
    "age": 0
   },
   "lsr": {
-   "value": 3.23,
+   "value": 3.12,
    "fields": {},
    "detail": "多頭帳戶約 76%",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "okx",
    "age": 0
   },
   "btcdom": {
-   "value": 57.78,
+   "value": 58.66,
    "fields": {},
    "detail": "",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "market",
    "age": 0
   },
   "stable30": {
-   "value": -5.52537,
+   "value": -5.42456,
    "fields": {},
-   "detail": "$297.2B → $280.8B",
+   "detail": "$296.5B → $280.4B",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "stable",
    "age": 0
   },
   "ethbtc": {
-   "value": 0.0277,
+   "value": 0.0276,
    "fields": {
-    "p": 13.3
+    "p": 12.8
    },
    "detail": "",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "eth",
    "age": 0
   },
   "dvol": {
-   "value": 53.9,
+   "value": 54.1,
    "fields": {
-    "p": 65.7
+    "p": 66.7
    },
-   "detail": "近 4 年 1460 天：最低 32、最高 83・7 天前 55.4",
+   "detail": "近 4 年 1460 天：最低 32、最高 83・7 天前 52.3",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "deribit",
    "age": 0
   },
   "skew": {
    "value": 9.4,
    "fields": {
-    "atm": 49.8,
-    "days": 26
+    "atm": 49.6,
+    "days": 25
    },
-   "detail": "26 天到期：賣權 54,000 IV 56.5%・買權 66,000 IV 47.1%・ATM 49.8%",
+   "detail": "25 天到期：賣權 54,000 IV 56.6%・買權 66,000 IV 47.2%・ATM 49.6%",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "deribit",
    "age": 0
   },
   "pcr": {
-   "value": 0.808,
+   "value": 0.813,
    "fields": {},
-   "detail": "賣權 153,423 BTC・買權 189,852 BTC（全部到期日）",
+   "detail": "賣權 155,042 BTC・買權 190,732 BTC（全部到期日）",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "deribit",
    "age": 0
   },
   "basis": {
-   "value": 4.52,
+   "value": 4.26,
    "fields": {
-    "days": 89,
-    "prem": 1.1
+    "days": 88,
+    "prem": 1.03
    },
-   "detail": "BTC-26FEB27（89 天）溢價 1.10%・期貨 $60,397 / 指數 $59,740",
+   "detail": "BTC-26FEB27（88 天）溢價 1.03%・期貨 $60,465 / 指數 $59,849",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "deribit",
    "age": 0
   },
   "fundapr": {
-   "value": 4.08,
+   "value": 4.4,
    "fields": {
-    "apr30": 4.78,
-    "next": 0.0041
+    "apr30": 4.66,
+    "next": 0.0043
    },
-   "detail": "近 30 天平均年化 4.8%・本期 0.0041%（8 小時）",
+   "detail": "近 30 天平均年化 4.7%・本期 0.0043%（8 小時）",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "okxfund",
    "age": 0
   },
   "cbprem": {
-   "value": -0.008,
+   "value": -0.01,
    "fields": {
-    "p24": -0.011,
-    "last": 0.066
+    "p24": -0.018,
+    "last": 0.02
    },
-   "detail": "近 24 小時 -0.011%・最近一小時 +0.066%・7 天內 87% 時間為折價・已用 USDT/USD 匯率校正",
+   "detail": "近 24 小時 -0.018%・最近一小時 +0.020%・7 天內 89% 時間為折價・已用 USDT/USD 匯率校正",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "coinbase",
    "age": 0
   },
@@ -365,11 +365,11 @@
    },
    "detail": "Fed 資產 6.73 兆 − 財政部帳戶 9,236 億 − 逆回購 3 億（美元）・4 週 +1.37%・13 週 +0.65%",
    "ok": true,
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "asOf": "2026-11-25",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "fred",
-   "age": 4
+   "age": 5
   },
   "tga": {
    "value": 9236,
@@ -378,11 +378,11 @@
    },
    "detail": "財政部帳戶 9,236 億美元・4 週 -921 億・逆回購 4 億（帳戶增加會抽走市場資金）",
    "ok": true,
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "asOf": "2026-11-25",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "tga",
-   "age": 4
+   "age": 5
   },
   "realrate": {
    "value": 2.79,
@@ -391,11 +391,11 @@
    },
    "detail": "10 年期抗通膨公債殖利率 2.79%・30 天 +12 基點",
    "ok": true,
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "asOf": "2026-11-27",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "treasury",
-   "age": 2
+   "age": 3
   },
   "dxy": {
    "value": 103.87,
@@ -404,11 +404,11 @@
    },
    "detail": "依歐洲央行匯率估算・30 天 +1.49%",
    "ok": true,
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "asOf": "2026-11-27",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "fx",
-   "age": 2
+   "age": 3
   },
   "nasdaq": {
    "value": -9.12,
@@ -418,36 +418,36 @@
    },
    "detail": "那斯達克 24,129.5・30 天 -9.1%・與 BTC 60 日相關係數 0.67",
    "ok": true,
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "asOf": "2026-11-27",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "nasdaq",
-   "age": 2
+   "age": 3
   },
   "ex_reserve": {
-   "value": 271.3,
+   "value": 271.2,
    "fields": {
-    "chg30": 1.99,
-    "p": 26.5
+    "chg30": 1.73,
+    "p": 26.4
    },
-   "detail": "交易所持有 271.3 萬 BTC・30 天 +1.99%・近 4 年 26% 百分位",
+   "detail": "交易所持有 271.2 萬 BTC・30 天 +1.73%・近 4 年 26% 百分位",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-28",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-29",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "coinmetrics",
    "age": 1
   },
   "ex_netflow": {
-   "value": 12293,
+   "value": 10023,
    "fields": {
-    "pct": 92.2
+    "pct": 89.2
    },
-   "detail": "近 7 日淨流入交易所 12,293 BTC・一年百分位 92%",
+   "detail": "近 7 日淨流入交易所 10,023 BTC・一年百分位 89%",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-28",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-29",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "coinmetrics",
    "age": 1
   },
@@ -460,9 +460,9 @@
    },
    "detail": "ETF 140.1 萬・上市公司 123.1 萬・國家 51.9 萬・私人公司 43.9 萬・礦企 9.8 萬 BTC・7 天 -39,727",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "bitbo",
    "age": 0
   },
@@ -474,9 +474,9 @@
    },
    "detail": "持有 851,305 BTC・7 天 +941",
    "ok": true,
-   "date": "2026-11-29",
-   "asOf": "2026-11-29",
-   "fetchedAt": "2026-11-29T14:37:17.962Z",
+   "date": "2026-11-30",
+   "asOf": "2026-11-30",
+   "fetchedAt": "2026-11-30T02:08:53.304Z",
    "source": "bitbo",
    "age": 0
   }
@@ -486,146 +486,146 @@
    "name": "BTC 價格（Blockchain.com + Kraken）",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "eth": {
    "name": "OKX ETH 日線",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "fng": {
    "name": "Alternative.me 恐懼貪婪",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "hash": {
    "name": "Blockchain.com 算力",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "stable": {
    "name": "DefiLlama 穩定幣",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "market": {
    "name": "CoinGecko 市值",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "bgcore": {
    "name": "BGeometrics 核心",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "bgaux": {
    "name": "BGeometrics 輔助",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "etf_tftc": {
    "name": "ETF 流量（TFTC／SoSoValue・Farside）",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "etf_cmc": {
    "name": "ETF 流量比對（CoinMarketCap）",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "okx": {
    "name": "OKX 合約數據",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "deribit": {
    "name": "Deribit 期權與期貨",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "coinbase": {
    "name": "Coinbase 溢價",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "okxfund": {
    "name": "OKX 資金費率",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "fred": {
    "name": "FRED（Fed 資產負債表）",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "tga": {
    "name": "美國財政部 TGA",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "rrp": {
    "name": "紐約聯準銀行 逆回購",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "treasury": {
    "name": "美國財政部 實質利率",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "fx": {
    "name": "歐洲央行匯率（美元指數）",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "nasdaq": {
    "name": "Nasdaq 指數",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "coinmetrics": {
    "name": "Coin Metrics 交易所數據",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "bitbo": {
    "name": "BitcoinTreasuries 持倉",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   },
   "okxliq": {
    "name": "清算地圖（Binance、Bybit、OKX、Deribit、Hyperliquid）",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-11-29T14:37:17.962Z"
+   "checkedAt": "2026-11-30T02:08:53.304Z"
   }
  },
- "index": 13,
+ "index": 14.1,
  "indexZone": "深度低估",
- "bgCalls": 0,
+ "bgCalls": 10,
  "pending": false,
- "snapshotAt": "2026-11-29T14:37:17.962Z",
+ "snapshotAt": "2026-11-30T02:08:53.304Z",
  "ledger": [
   {
    "date": "2022-11-13",
@@ -703,180 +703,180 @@
   "nupl": 7,
   "puell": 7,
   "funding": 8,
-  "oi": 4,
-  "etfc": 2,
+  "oi": 3,
+  "etfc": 3,
   "liq": 2,
   "sthrp": 7,
   "profit": 2,
   "whale": 2,
-  "hash": 3,
-  "etf": 2
+  "hash": 4,
+  "etf": 3
  },
- "ethPrice": 1654.91,
+ "ethPrice": 1652.15,
  "arb": {
-  "funding": 4.08,
-  "fundingMedian": 2.7,
-  "basis": 4.52,
-  "basisDays": 89,
+  "funding": 4.4,
+  "fundingMedian": 3.44,
+  "basis": 4.26,
+  "basisDays": 88,
   "best": {
-   "kind": "basis",
-   "venue": "OKX",
-   "days": 117,
-   "apr": 5.78
+   "kind": "funding",
+   "venue": "Binance",
+   "days": null,
+   "apr": 6.04
   },
-  "advice": "OKX 期現套利（117 天期）年化約 5.8% 最高，套利池優先配置這一種。",
+  "advice": "Binance 資金費率套利年化約 6.0% 最高，套利池優先配置這一種。 各交易所資金費率差距大（Binance 6.0% 對 Deribit 0.6%），選費率高的交易所做空永續。",
   "venues": [
-   {
-    "kind": "basis",
-    "venue": "OKX",
-    "contract": "BTC-USD-270326",
-    "days": 117,
-    "apr": 5.78,
-    "note": "幣本位",
-    "apr30": null
-   },
    {
     "kind": "funding",
     "venue": "Binance",
-    "apr": 5.55,
+    "apr": 6.04,
     "note": "Coinalyze",
     "apr30": null
    },
    {
     "kind": "basis",
-    "venue": "Deribit",
-    "contract": "BTC-26FEB27",
-    "days": 89,
-    "apr": 4.53,
+    "venue": "OKX",
+    "contract": "BTC-USD-270326",
+    "days": 116,
+    "apr": 4.99,
     "note": "幣本位",
     "apr30": null
    },
    {
     "kind": "funding",
-    "venue": "OKX",
-    "apr": 4.08,
-    "apr30": 4.78
-   },
-   {
-    "kind": "funding",
     "venue": "Gate",
-    "apr": 3.9,
-    "apr30": 5.29
-   },
-   {
-    "kind": "lend",
-    "venue": "Aave USDC",
-    "apr": 2.98,
-    "apr30": 3.87,
-    "note": "鏈上"
-   },
-   {
-    "kind": "lend",
-    "venue": "Aave USDT",
-    "apr": 2.74,
-    "apr30": 3.77,
-    "note": "鏈上"
+    "apr": 4.46,
+    "apr30": 5.21
    },
    {
     "kind": "funding",
-    "venue": "Hyperliquid",
-    "apr": 2.7,
-    "note": "鏈上交易所",
+    "venue": "OKX",
+    "apr": 4.4,
+    "apr30": 4.66
+   },
+   {
+    "kind": "basis",
+    "venue": "Deribit",
+    "contract": "BTC-26FEB27",
+    "days": 88,
+    "apr": 4.26,
+    "note": "幣本位",
     "apr30": null
    },
    {
     "kind": "funding",
+    "venue": "Hyperliquid",
+    "apr": 3.44,
+    "note": "鏈上交易所",
+    "apr30": null
+   },
+   {
+    "kind": "lend",
+    "venue": "Aave USDC",
+    "apr": 3.03,
+    "apr30": 3.84,
+    "note": "鏈上"
+   },
+   {
+    "kind": "funding",
     "venue": "Bybit",
-    "apr": 2.62,
+    "apr": 2.96,
     "note": "Coinalyze",
     "apr30": null
    },
    {
     "kind": "funding",
     "venue": "Bitget",
-    "apr": 1.99,
-    "apr30": 3.94
+    "apr": 2.72,
+    "apr30": 3.82
+   },
+   {
+    "kind": "lend",
+    "venue": "Aave USDT",
+    "apr": 2.66,
+    "apr30": 3.73,
+    "note": "鏈上"
    },
    {
     "kind": "funding",
     "venue": "Deribit",
-    "apr": 0.66,
+    "apr": 0.58,
     "note": "幣本位",
     "apr30": null
    }
   ],
   "curve": [
    {
-    "venue": "OKX",
-    "contract": "BTC-USD-261225",
-    "days": 26,
-    "apr": 4.1
-   },
-   {
     "venue": "Deribit",
     "contract": "BTC-25DEC26",
-    "days": 26,
-    "apr": 3.26
+    "days": 25,
+    "apr": 3.3
    },
    {
     "venue": "OKX",
-    "contract": "BTC-USD-270129",
-    "days": 61,
-    "apr": 5.99
+    "contract": "BTC-USD-261225",
+    "days": 25,
+    "apr": 4.19
    },
    {
     "venue": "Deribit",
     "contract": "BTC-29JAN27",
-    "days": 61,
-    "apr": 4.14
+    "days": 60,
+    "apr": 3.92
+   },
+   {
+    "venue": "OKX",
+    "contract": "BTC-USD-270129",
+    "days": 60,
+    "apr": 5.32
    },
    {
     "venue": "Deribit",
     "contract": "BTC-26FEB27",
-    "days": 89,
+    "days": 88,
+    "apr": 4.26
+   },
+   {
+    "venue": "Deribit",
+    "contract": "BTC-26MAR27",
+    "days": 116,
     "apr": 4.53
    },
    {
     "venue": "OKX",
     "contract": "BTC-USD-270326",
-    "days": 117,
-    "apr": 5.78
-   },
-   {
-    "venue": "Deribit",
-    "contract": "BTC-26MAR27",
-    "days": 117,
-    "apr": 4.76
-   },
-   {
-    "venue": "OKX",
-    "contract": "BTC-USD-270625",
-    "days": 208,
-    "apr": 5
+    "days": 116,
+    "apr": 4.99
    },
    {
     "venue": "Deribit",
     "contract": "BTC-25JUN27",
-    "days": 208,
-    "apr": 5.25
+    "days": 207,
+    "apr": 4.92
    },
    {
     "venue": "OKX",
-    "contract": "BTC-USD-270924",
-    "days": 299,
-    "apr": 5.49
+    "contract": "BTC-USD-270625",
+    "days": 207,
+    "apr": 5.03
    },
    {
     "venue": "Deribit",
     "contract": "BTC-24SEP27",
-    "days": 299,
-    "apr": 5.51
+    "days": 298,
+    "apr": 5.06
+   },
+   {
+    "venue": "OKX",
+    "contract": "BTC-USD-270924",
+    "days": 298,
+    "apr": 4.97
    },
    {
     "venue": "OKX",
     "contract": "BTC-USD-271231",
-    "days": 397,
-    "apr": 4.48
+    "days": 396,
+    "apr": 5.01
    }
   ],
   "errors": {}
@@ -940,7 +940,7 @@
   }
  ],
  "signals": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "active": [
    {
     "side": "buy",
@@ -1052,7 +1052,7 @@
  "etfSources": {
   "tftc": "2026-11-27",
   "cmc": "2026-11-27",
-  "bg": "2026-11-25",
+  "bg": "2026-11-27",
   "prelim": [],
   "check": [
    {
@@ -1060,8 +1060,10 @@
     "used": "tftc",
     "tftc": -389,
     "cmc": -389,
-    "bg": null,
-    "flag": []
+    "bg": -98.8,
+    "flag": [
+     "bg"
+    ]
    },
    {
     "date": "2026-11-25",
@@ -1186,12 +1188,12 @@
   ]
  },
  "positionStats": {
-  "date": "2026-11-29",
-  "price": 59742,
+  "date": "2026-11-30",
+  "price": 59870,
   "avg": 44836,
-  "pnl": 33.2,
-  "spot": 63.5,
-  "multiple": 3.427,
+  "pnl": 33.5,
+  "spot": 63.6,
+  "multiple": 3.432,
   "from": "2022-11-11",
   "realizedPct": 158.5
  }

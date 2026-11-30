@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-11-29T14:39:35.296Z",
- "date": "2026-11-29",
+ "generatedAt": "2026-11-30T02:11:11.982Z",
+ "date": "2026-11-30",
  "from": "2023-01-30",
  "base": {
   "avg30": 3.3,
-  "avg90": 10.9,
+  "avg90": 10.8,
   "up90": 60
  },
  "combos": [
@@ -17,17 +17,17 @@
     {
      "label": "資金費率年化 ≤ 1%",
      "met": false,
-     "value": "4.1%"
+     "value": "4.4%"
     },
     {
      "label": "未平倉量比 90 日高點少 20% 以上",
      "met": true,
-     "value": "−34.3%"
+     "value": "−31.9%"
     },
     {
      "label": "30 天跌幅超過 10%",
      "met": true,
-     "value": "-22.6%"
+     "value": "-22.7%"
     }
    ],
    "met": 2,
@@ -101,12 +101,12 @@
     {
      "label": "獲利籌碼 < 55%",
      "met": true,
-     "value": "44.9%"
+     "value": "44.2%"
     },
     {
      "label": "恐懼貪婪 ≤ 20",
      "met": true,
-     "value": "11"
+     "value": "19"
     }
    ],
    "met": 3,
@@ -156,8 +156,8 @@
    "conds": [
     {
      "label": "恐懼貪婪 ≤ 15",
-     "met": true,
-     "value": "11"
+     "met": false,
+     "value": "19"
     },
     {
      "label": "MVRV Z-Score ≤ 1",
@@ -165,10 +165,10 @@
      "value": "0.26"
     }
    ],
-   "met": 2,
+   "met": 1,
    "total": 2,
-   "active": true,
-   "since": "2026-11-14",
+   "active": false,
+   "since": null,
    "stats": {
     "events": 2,
     "avg7": 0.7,
@@ -207,12 +207,12 @@
     {
      "label": "DVOL 在一年 80% 百分位以上",
      "met": true,
-     "value": "91.2%"
+     "value": "91.5%"
     },
     {
      "label": "14 天跌幅超過 10%",
      "met": false,
-     "value": "-8.5%"
+     "value": "-7.6%"
     }
    ],
    "met": 1,
@@ -274,7 +274,7 @@
     {
      "label": "週期指數 < 20",
      "met": true,
-     "value": "13.0"
+     "value": "14.1"
     }
    ],
    "met": 2,

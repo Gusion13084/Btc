@@ -5805,5 +5805,256 @@
     "via": "index"
    }
   ]
+ },
+ {
+  "date": "2026-11-30",
+  "btcPrice": 59870,
+  "cbs": 9,
+  "cts": 0,
+  "cbsConfirm": 29,
+  "ctsConfirm": 14,
+  "idx": 14.1,
+  "cbsLevel": "預警信號",
+  "ctsLevel": "無信號",
+  "action": "停止新增套利倉位，保留現金",
+  "values": {
+   "mvrv": 0.2643,
+   "nupl": 0.1333,
+   "puell": 0.9581,
+   "hashribbons": "capitulation",
+   "ssr": 4.29486,
+   "rsi_w": 34.42968,
+   "wma200": 0.87461,
+   "pi_bottom": 1.19354,
+   "pi_top": 0.51281,
+   "fng": 19,
+   "funding": -0.00099,
+   "etf_flow": -27187.79,
+   "liq": 25161836.90331,
+   "sth_mvrv": 0.82456,
+   "profit_supply": 44.1943,
+   "whale": -0.64531,
+   "mayer": 0.83732,
+   "lsr": 3.12,
+   "btcdom": 58.66,
+   "stable30": -5.42456,
+   "ethbtc": 0.0276,
+   "dvol": 54.1,
+   "skew": 9.4,
+   "pcr": 0.813,
+   "basis": 4.26,
+   "fundapr": 4.4,
+   "cbprem": -0.01,
+   "netliq": 5.808,
+   "tga": 9236,
+   "realrate": 2.79,
+   "dxy": 103.87,
+   "nasdaq": -9.12,
+   "ex_reserve": 271.2,
+   "ex_netflow": 10023,
+   "treasury": 3687473,
+   "strategy": 851305,
+   "oi": 26.52
+  },
+  "pct": {
+   "mvrv": 7.5,
+   "nupl": 6.3,
+   "puell": 41,
+   "ssr": 19.6,
+   "rsi_w": 5.2,
+   "wma200": 4.1,
+   "pi_bottom": 26,
+   "pi_top": 32.8,
+   "fng": 8.9,
+   "sth_mvrv": 5.7,
+   "profit_supply": 0.1,
+   "mayer": 11.8,
+   "ethbtc": 12.8,
+   "dvol": 66.7,
+   "ex_reserve": 26.4
+  },
+  "items": {
+   "mvrv": [
+    1,
+    0
+   ],
+   "nupl": [
+    1,
+    0
+   ],
+   "puell": [
+    1,
+    0
+   ],
+   "hashribbons": [
+    1,
+    null
+   ],
+   "ssr": [
+    1,
+    0
+   ],
+   "rsi_w": [
+    1,
+    0
+   ],
+   "wma200": [
+    2,
+    0
+   ],
+   "pi_bottom": [
+    0,
+    null
+   ],
+   "pi_top": [
+    null,
+    0
+   ],
+   "fng": [
+    1,
+    0
+   ],
+   "funding": [
+    0,
+    0
+   ],
+   "etf_flow": [
+    1,
+    0
+   ],
+   "liq": [
+    0,
+    0
+   ],
+   "sth_mvrv": [
+    1,
+    0
+   ],
+   "profit_supply": [
+    2,
+    0
+   ],
+   "whale": [
+    0,
+    0
+   ],
+   "mayer": [
+    0,
+    0
+   ],
+   "lsr": [
+    0,
+    2
+   ],
+   "btcdom": [
+    null,
+    null
+   ],
+   "stable30": [
+    null,
+    null
+   ],
+   "ethbtc": [
+    null,
+    null
+   ],
+   "dvol": [
+    null,
+    null
+   ],
+   "skew": [
+    null,
+    null
+   ],
+   "pcr": [
+    null,
+    null
+   ],
+   "basis": [
+    null,
+    null
+   ],
+   "fundapr": [
+    null,
+    null
+   ],
+   "cbprem": [
+    null,
+    null
+   ],
+   "netliq": [
+    null,
+    null
+   ],
+   "tga": [
+    null,
+    null
+   ],
+   "realrate": [
+    null,
+    null
+   ],
+   "dxy": [
+    null,
+    null
+   ],
+   "nasdaq": [
+    null,
+    null
+   ],
+   "ex_reserve": [
+    null,
+    null
+   ],
+   "ex_netflow": [
+    null,
+    null
+   ],
+   "treasury": [
+    null,
+    null
+   ],
+   "strategy": [
+    null,
+    null
+   ]
+  },
+  "indexZone": "深度低估",
+  "decision": {
+   "tone": "hold",
+   "title": "已完成第二批・確認加碼",
+   "action": "系統在 2026-06-10（約 $61,464）觸發此批次（現貨提高到 65%）。持有並等待：CBS 連續 3 天達到 20 分，或價格較第一批再跌 30% 以上，即啟動第三批・深度加碼（現貨提高到 85%）。",
+   "notes": [
+    "週期指數 30 天下降 21 點，市場明顯轉弱。"
+   ],
+   "target": {
+    "floor": 65,
+    "cap": null
+   },
+   "last": {
+    "date": "2026-06-10",
+    "label": "第二批・確認加碼（機構資金路線）",
+    "target": 65,
+    "type": "buy"
+   }
+  },
+  "signals": [
+   {
+    "side": "buy",
+    "label": "第一批・預警進場",
+    "target": 45,
+    "since": "2026-11-26",
+    "sincePrice": 60499,
+    "via": "index"
+   },
+   {
+    "side": "buy",
+    "label": "第二批・確認加碼",
+    "target": 65,
+    "since": "2026-11-28",
+    "sincePrice": 59323,
+    "via": "index"
+   }
+  ]
  }
 ]
