@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-01",
+ "snapshotAt": "2026-12-01T02:08:38.586Z",
+ "price": 59484,
+ "bias": "中性",
+ "confidence": "低",
+ "horizonDays": 4,
+ "horizonReason": "12/4 非農公布前缺乏方向催化，預期維持區間至非農後一天",
+ "target": null,
+ "cycleCall": "深度低估區築底期：週期指數 13.4、MVRV Z 0.26、三組投降類組合信號成立，但價格仍低於 50 週均線約 20%",
+ "summary": "清算近乎平衡、ETF 與升息壓頂，56,500–62,800 震盪",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 6.57 億／空單 7.89 億，比值 0.83；±10% 比值 0.98；最近磁吸 61,200 與 57,000",
+   "claim": "清算地圖接近平衡，兩側磁吸區都在區間內，不足以判出單邊方向"
+  },
+  {
+   "id": "fng",
+   "value": "恐懼貪婪 12、期權偏斜 10.3（恐慌避險）",
+   "claim": "情緒極度恐慌理論上偏多，但近期此區間之後 7 天平均下跌，降低權重，不據此判偏多"
+  },
+  {
+   "id": "etf_flow",
+   "value": "連續流出 9 天、近 30 日 -96,105 BTC（p30 0%）；美元指數 30 天 +2.48%、升息機率約 95%",
+   "claim": "資金面與總經逆風壓住反彈空間，但已高度定價，難以單邊下破"
+  }
+ ],
+ "invalidation": {
+  "above": 62800,
+  "below": 56500
+ },
+ "liqSnap": {
+  "at": "2026-12-01T02:10:58.091Z",
+  "price": 59565,
+  "near5": {
+   "long": 6.57,
+   "short": 7.89,
+   "ratio": 0.83
+  },
+  "near10": {
+   "long": 17.51,
+   "short": 17.9,
+   "ratio": 0.98
+  },
+  "h24": {
+   "long": 0.43,
+   "short": 0.16
+  },
+  "longZones": [
+   {
+    "price": 53400,
+    "usd": 2.44,
+    "dist": -10.4
+   },
+   {
+    "price": 57000,
+    "usd": 2.21,
+    "dist": -4.3
+   },
+   {
+    "price": 54000,
+    "usd": 1.72,
+    "dist": -9.3
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 64800,
+    "usd": 2.31,
+    "dist": 8.8
+   },
+   {
+    "price": 61200,
+    "usd": 1.68,
+    "dist": 2.7
+   },
+   {
+    "price": 65400,
+    "usd": 1.65,
+    "dist": 9.8
+   }
+  ]
+ },
+ "system": {
+  "decision": "已完成第二批・確認加碼",
+  "floor": 65,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "BTC 11 月下跌約 25%，為 2022 年 6 月以來最差月份",
+   "source": "CoinDesk",
+   "date": "2026-11-30",
+   "url": "https://www.coindesk.com/tech/2026/11/30/live-news-tech-futures-rise-premarket-as-bitcoin-holds-near-usd59-000",
+   "impact": "偏空",
+   "note": "美股反彈時 BTC 仍弱，加密本身賣壓未消化"
+  },
+  {
+   "title": "美國現貨 BTC ETF 11 月淨流出 57.8 億美元、連續 8 個交易日流出",
+   "source": "crypto.news",
+   "date": "2026-11-30",
+   "url": "https://crypto.news/bitcoin-etf-outflows-december-outlook/",
+   "impact": "偏空",
+   "note": "機構需求持續撤出"
+  },
+  {
+   "title": "Strategy 上週買入 1,195 BTC，總持有 852,500 BTC，並買回 2.27 億美元 STRC",
+   "source": "SEC EDGAR",
+   "date": "2026-11-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526480940/mstr-20261130.htm",
+   "impact": "中性",
+   "note": "買入規模小，難以抵銷 ETF 流出"
+  },
+  {
+   "title": "10 月 PCE 年增 3.8%，12/9 升息一碼機率約 95%",
+   "source": "CryptoTicker",
+   "date": "2026-11-29",
+   "url": "https://cryptoticker.io/en/fed-rate-hike-december-bitcoin-price/",
+   "impact": "偏空",
+   "note": "升息幾乎定價，壓抑風險資產"
+  },
+  {
+   "title": "Polymarket 年底前升息機率 93.5%；5 月以來約 130 億美元 USDT 流出以太坊與 Tron",
+   "source": "CoinCu",
+   "date": "2026-11-30",
+   "url": "https://www.coincu.com/market-macro-us-session-roundup-2026-11-29/",
+   "impact": "偏空",
+   "note": "穩定幣流動性收縮"
+  },
+  {
+   "title": "CLARITY 法案卡關，SEC 與 CFTC 12 月加密規則徵詢截止",
+   "source": "CoinSpectator",
+   "date": "2026-11-30",
+   "url": "https://coinspectator.com/cryptonews/2026/11/30/what-the-sec-and-cftc-can-do-while-the-clarity-act-stalls/",
+   "impact": "中性",
+   "note": "監管推進但短線無催化"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1avU7wPmyJHJr46kOcM5F8ZMSKqPy3waT7cKPE9a4_VM/edit"
+}
