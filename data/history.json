@@ -6310,70 +6310,70 @@
  },
  {
   "date": "2026-12-02",
-  "btcPrice": 60652,
-  "cbs": 9,
+  "btcPrice": 59613,
+  "cbs": 12,
   "cts": 0,
-  "cbsConfirm": 29,
-  "ctsConfirm": 0,
-  "idx": 12.8,
-  "cbsLevel": "預警信號",
+  "cbsConfirm": 21,
+  "ctsConfirm": 7,
+  "idx": 11.8,
+  "cbsLevel": "一級抄底",
   "ctsLevel": "無信號",
-  "action": "停止新增套利倉位，保留現金",
+  "action": "第一批：現貨提高到 45%",
   "values": {
    "mvrv": 0.2184,
    "nupl": 0.1129,
    "puell": 0.7923,
    "hashribbons": "capitulation",
-   "ssr": 4.36106,
-   "rsi_w": 35.52291,
-   "wma200": 0.88599,
-   "pi_bottom": 1.19251,
-   "pi_top": 0.51316,
+   "ssr": 4.27613,
+   "rsi_w": 34.22913,
+   "wma200": 0.87087,
+   "pi_bottom": 1.19117,
+   "pi_top": 0.51342,
    "fng": 12,
    "funding": 0.00416,
-   "etf_flow": -27187.79,
-   "liq": 59358939.43958,
-   "sth_mvrv": 0.83796,
+   "etf_flow": -24992.79,
+   "liq": 31458794.45098,
+   "sth_mvrv": 0.8236,
    "profit_supply": 45.19076,
-   "whale": -0.03123,
-   "mayer": 0.84937,
-   "lsr": 2.13,
-   "btcdom": 57.84,
-   "stable30": -5.19664,
-   "ethbtc": 0.02785,
-   "dvol": 46.7,
-   "skew": 8.9,
-   "pcr": 0.804,
-   "basis": 4.45,
-   "fundapr": 4.89,
+   "whale": -0.43407,
+   "mayer": 0.83596,
+   "lsr": 2.54,
+   "btcdom": 57.68,
+   "stable30": -4.73539,
+   "ethbtc": 0.02783,
+   "dvol": 49.4,
+   "skew": 9.4,
+   "pcr": 0.79,
+   "basis": 4.61,
+   "fundapr": 5.03,
    "cbprem": -0.011,
-   "netliq": 5.766,
-   "tga": 9656,
+   "netliq": 5.7,
+   "tga": 10318,
    "realrate": null,
    "dxy": 104.29,
    "nasdaq": -3.77,
-   "ex_reserve": 272.1,
-   "ex_netflow": 9852,
+   "ex_reserve": 272.7,
+   "ex_netflow": 15576,
    "treasury": 3681077,
    "strategy": 852500,
    "oi": 26.17
   },
   "pct": {
-   "mvrv": 5.7,
-   "nupl": 5,
+   "mvrv": 5.6,
+   "nupl": 4.9,
    "puell": 23.2,
-   "ssr": 22.2,
-   "rsi_w": 8.3,
-   "wma200": 4.7,
-   "pi_bottom": 25.9,
+   "ssr": 18.8,
+   "rsi_w": 4.7,
+   "wma200": 3.9,
+   "pi_bottom": 25.7,
    "pi_top": 32.8,
    "fng": 4.7,
-   "sth_mvrv": 7,
+   "sth_mvrv": 5.6,
    "profit_supply": 0.4,
-   "mayer": 14.1,
-   "ethbtc": 13.9,
-   "dvol": 42.4,
-   "ex_reserve": 27.9
+   "mayer": 11.6,
+   "ethbtc": 13.8,
+   "dvol": 50.4,
+   "ex_reserve": 28.4
   },
   "items": {
    "mvrv": [
@@ -6381,7 +6381,7 @@
     0
    ],
    "nupl": [
-    1,
+    2,
     0
    ],
    "puell": [
@@ -6393,11 +6393,11 @@
     null
    ],
    "ssr": [
-    0,
+    1,
     0
    ],
    "rsi_w": [
-    1,
+    2,
     0
    ],
    "wma200": [
@@ -6421,7 +6421,7 @@
     0
    ],
    "etf_flow": [
-    1,
+    0,
     0
    ],
    "liq": [
@@ -6446,7 +6446,7 @@
    ],
    "lsr": [
     0,
-    0
+    1
    ],
    "btcdom": [
     null,
