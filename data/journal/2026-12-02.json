@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-02",
+ "snapshotAt": "2026-12-02T02:08:46.355Z",
+ "price": 59613,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 4,
+ "horizonReason": "預期先下掃 57,000 多單清算區，12/4 晚間非農是觸發點，期限設到非農公布後一天",
+ "target": {
+  "price": 57000
+ },
+ "cycleCall": "深度低估築底階段：週期指數 11.8、多項核心指標在近 4 年最低 6%，但價格仍低於 50 週均線 19%",
+ "summary": "多單清算偏重、ETF 流出，4 天內下掃 57,000",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "near5 多單 8.08 億／空單 4.93 億，多空比 1.64；下方 57,000 多單區 2.00 億",
+   "claim": "下方多單較多，短線較可能先往下掃"
+  },
+  {
+   "id": "etf_flow",
+   "value": "近 7 日 -24,993 BTC、近 30 日 -95,104 BTC（p30 0.2%）",
+   "claim": "機構資金持續流出，反彈缺乏買盤"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流入 15,576 BTC（一年 95% 百分位）",
+   "claim": "轉入交易所增加，潛在賣壓"
+  },
+  {
+   "id": "dxy",
+   "value": "104.29，30 天 +2.4%；TGA 10,318 億",
+   "claim": "總經逆風，壓抑風險偏好"
+  },
+  {
+   "id": "news",
+   "value": "ISM 55.4、JOLTS 744 萬，12 月升息機率上升，非農強勁可能升 50bp",
+   "claim": "非農前後偏空風險"
+  },
+  {
+   "id": "combo",
+   "value": "機構投降＋低估 之後 30 天平均 -6.7%、30 天內最大跌幅 -13.4%",
+   "claim": "底部組合信號成立但短線常再探底，不支持立即反彈"
+  }
+ ],
+ "invalidation": {
+  "above": 62500,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-02T02:11:02.381Z",
+  "price": 59647,
+  "near5": {
+   "long": 8.08,
+   "short": 4.93,
+   "ratio": 1.64
+  },
+  "near10": {
+   "long": 19.78,
+   "short": 14.88,
+   "ratio": 1.33
+  },
+  "h24": {
+   "long": 0.2,
+   "short": 0.22
+  },
+  "longZones": [
+   {
+    "price": 53400,
+    "usd": 2.21,
+    "dist": -10.5
+   },
+   {
+    "price": 57000,
+    "usd": 2,
+    "dist": -4.4
+   },
+   {
+    "price": 54600,
+    "usd": 1.9,
+    "dist": -8.5
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 64800,
+    "usd": 2.09,
+    "dist": 8.6
+   },
+   {
+    "price": 66000,
+    "usd": 1.73,
+    "dist": 10.7
+   },
+   {
+    "price": 62400,
+    "usd": 1.64,
+    "dist": 4.6
+   }
+  ]
+ },
+ "system": {
+  "decision": "已完成第二批・確認加碼",
+  "floor": 65,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "美國現貨 BTC ETF 11 月淨流出約 62 億美元創紀錄，11/30 再流出 4.235 億美元、連續 9 天流出",
+   "source": "crypto.news",
+   "date": "2026-12-01",
+   "url": "https://crypto.news/bitcoin-rebounds-december-1-etf-outflows/",
+   "impact": "偏空",
+   "note": "機構需求持續退潮"
+  },
+  {
+   "title": "ISM 製造業 55.4、JOLTS 744 萬，強化 12 月升息預期；BNY 預期升息 25bp、非農強勁恐升 50bp",
+   "source": "Crypto Briefing / FinScans",
+   "date": "2026-12-01",
+   "url": "https://cryptobriefing.com/us-manufacturing-job-data-boost-december-fed-rate-hike-expectations/",
+   "impact": "偏空",
+   "note": "升息幅度可能擴大，總經逆風加重"
+  },
+  {
+   "title": "Strategy 買進 1,195 BTC（均價約 $59,842），持倉 852,500 BTC，已被剔除 MSCI",
+   "source": "Coinpaper",
+   "date": "2026-11-30",
+   "url": "https://coinpaper.com/39643/michael-saylor-keeps-buying-bitcoin-strategy-now-holds-852-500-btc",
+   "impact": "中性",
+   "note": "小量買進與被剔除指數大致抵消"
+  },
+  {
+   "title": "參議院銀行委員會 24:0 通過 SEC 委員提名，農業委員會 23:0 通過 CFTC 提名",
+   "source": "The Block",
+   "date": "2026-12-01",
+   "url": "https://theblock.co/news/regulation/2026-12-01-senate-panel-advances-trump-sec-nominees-johnson-levine-full-senate-vote-448324",
+   "impact": "中性",
+   "note": "監管人事補齊，短期影響有限"
+  },
+  {
+   "title": "CLARITY 法案參議院停滯，民主黨稱 2027 年才可能重啟協商",
+   "source": "DigitalToday",
+   "date": "2026-12-02",
+   "url": "https://www.digitaltoday.co.kr/en/view/133487/clarity-bill-stalled-in-senate-us-democrats-may-resume-talks-in-2027",
+   "impact": "偏空",
+   "note": "市場結構立法利多延後"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1UBHVuUFLu_C8R_YxF6kF03l3DbIHV1_nYEC8yCg6O0k/edit"
+}
