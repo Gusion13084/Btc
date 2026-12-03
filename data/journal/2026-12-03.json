@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-03",
+ "snapshotAt": "2026-12-03T02:08:17.780Z",
+ "price": 59534,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "預期先下掃 57,000 多單清算區，12/4 晚間非農是觸發點，給到非農後的週末讓數據消化",
+ "target": {
+  "price": 57000
+ },
+ "cycleCall": "深度低估築底階段：週期指數 11.7、5 項核心指標在近 4 年最低 10%，3 個底部組合成立，但價格仍低於 50 週均線 19.4%",
+ "summary": "多單清算偏重、ETF 續流出，3 天內下掃 57,000",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "near5 多單 8.77 億／空單 6.76 億，多空比 1.30；下方 57,000 多單區 2.28 億（-4.3%），上方空單區在 +8.7% 外",
+   "claim": "下方多單較多，短線較可能先往下掃"
+  },
+  {
+   "id": "etf_flow",
+   "value": "近 7 日 -26,389 BTC、近 30 日 -100,376 BTC（p30 0%），連續流出 10 天；11 月流出 62 億美元創紀錄",
+   "claim": "機構資金持續流出，反彈缺乏買盤"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流入 18,165 BTC（一年 96% 百分位），存量 30 天 +3.16%",
+   "claim": "籌碼轉入交易所，潛在賣壓"
+  },
+  {
+   "id": "dxy",
+   "value": "104.8，30 天 +3.14%；10 年期殖利率約 5.06%",
+   "claim": "總經逆風，壓抑風險偏好"
+  },
+  {
+   "id": "news",
+   "value": "市場幾乎完全定價 12/9 升息 1 碼，12/4 非農強勁可能引發升 2 碼討論",
+   "claim": "非農前後下行風險較大"
+  },
+  {
+   "id": "combo",
+   "value": "機構投降＋低估 之後 30 天平均 -6.7%、30 天內最大跌幅 -13.4%（90 天 +11.6%）",
+   "claim": "底部組合是數月尺度信號，短線仍可能再探底"
+  }
+ ],
+ "invalidation": {
+  "above": 61600,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-03T02:10:39.528Z",
+  "price": 59586,
+  "near5": {
+   "long": 8.77,
+   "short": 6.76,
+   "ratio": 1.3
+  },
+  "near10": {
+   "long": 21.14,
+   "short": 17.34,
+   "ratio": 1.22
+  },
+  "h24": {
+   "long": 0.24,
+   "short": 0.11
+  },
+  "longZones": [
+   {
+    "price": 54000,
+    "usd": 2.46,
+    "dist": -9.4
+   },
+   {
+    "price": 53400,
+    "usd": 2.44,
+    "dist": -10.4
+   },
+   {
+    "price": 57000,
+    "usd": 2.28,
+    "dist": -4.3
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 64800,
+    "usd": 2.23,
+    "dist": 8.7
+   },
+   {
+    "price": 65400,
+    "usd": 1.87,
+    "dist": 9.8
+   },
+   {
+    "price": 65700,
+    "usd": 1.66,
+    "dist": 10.3
+   }
+  ]
+ },
+ "system": {
+  "decision": "已完成第二批・確認加碼",
+  "floor": 65,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "美國現貨 BTC ETF 11 月淨流出約 62 億美元創紀錄，連續 9 日流出",
+   "source": "crypto.news",
+   "date": "2026-12-01",
+   "url": "https://crypto.news/bitcoin-rebounds-december-1-etf-outflows/",
+   "impact": "偏空",
+   "note": "機構需求端尚未止血"
+  },
+  {
+   "title": "12/1 ETF 再流出 3.14 億美元，連續第 10 個交易日流出",
+   "source": "The Library",
+   "date": "2026-12-02",
+   "url": "https://thelibraryestate.com/cryptocurrency-markets-north-american-session-report-bitcoin-stays-below-60000-in-the-u-s-session-as-etf-outflows-reach-a-10th-straight-day-dec-2-2026/",
+   "impact": "偏空",
+   "note": "進入 12 月仍持續流出，反彈缺乏機構買盤"
+  },
+  {
+   "title": "市場幾乎完全定價 Fed 12/9 升息 1 碼，10 年期殖利率約 5.06%",
+   "source": "Admiral Markets",
+   "date": "2026-12-02",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/bitcoin-price-today-2-december-2026-etf-outflows",
+   "impact": "偏空",
+   "note": "升息與高殖利率壓抑風險資產"
+  },
+  {
+   "title": "Strategy 移出 MSCI 指數，被動賣壓結束，MSTR 盤前漲約 9%",
+   "source": "Admiral Markets",
+   "date": "2026-12-02",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/bitcoin-price-today-2-december-2026-etf-outflows",
+   "impact": "偏多",
+   "note": "最大企業持有者股價壓力解除，有利繼續買幣"
+  },
+  {
+   "title": "幣安駭客案追回約 2,782 萬 USD1，被盜 18,270 BTC 仍未動用",
+   "source": "CoinDesk",
+   "date": "2026-12-02",
+   "url": "https://www.coindesk.com/markets/2026/12/02/trump-linked-usd1-s-administrator-moves-usd28-million-out-of-binance-hacker-s-wallet",
+   "impact": "中性",
+   "note": "部分追回屬正面，但被盜 BTC 仍是潛在拋壓"
+  },
+  {
+   "title": "CLARITY 法案參議院卡關，可能延到 2027 年再談",
+   "source": "DigitalToday",
+   "date": "2026-12-02",
+   "url": "https://www.digitaltoday.co.kr/en/view/133487/clarity-bill-stalled-in-senate-us-democrats-may-resume-talks-in-2027",
+   "impact": "中性",
+   "note": "法規明確化延後，短期缺乏政策利多"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1DpGWJPxEkf0L7Up5JYLlU41uKI4Zq1uG24H0DxTNpkY/edit"
+}
