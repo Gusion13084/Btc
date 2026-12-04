@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-04",
+ "snapshotAt": "2026-12-04T02:08:01.314Z",
+ "price": 52355,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 4,
+ "horizonReason": "今晚非農與週末薄流動性是下掃多單區的觸發點，在 12/10 凌晨 FOMC 決議前結算",
+ "target": {
+  "price": 49000
+ },
+ "cycleCall": "深度低估築底區但下跌趨勢未結束：週期指數 8.7、6 項核心指標在近 4 年最低 10%、4 個底部組合成立，價格低於 50 週均線 29%",
+ "summary": "多單清算壓倒性偏重、交易所流入，4 天內下掃 49,000",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "near5 多單 3.28 億／空單 0.64 億，多空比 5.14；near10 多空比 2.43；下方 48,750 多單區 1.56 億（-7.3%），上方最近空單區 55,750（+6.0%）僅 0.82 億",
+   "claim": "下方多單遠多於上方空單，短線較可能先往下掃"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流入 41,300 BTC（一年 99.9% 百分位），存量 30 天 +3.22%",
+   "claim": "大量籌碼轉入交易所，潛在賣壓"
+  },
+  {
+   "id": "etf_flow",
+   "value": "近 30 日 -91,946 BTC（p30 0.4%），最近一日 -1,427 BTC；12/2 單日淨流入 1.9 億美元僅一天",
+   "claim": "機構買盤尚未回來，反彈缺乏支撐"
+  },
+  {
+   "id": "dxy",
+   "value": "104.92，30 天 +2.99%；10 年期實質利率 2.95%（30 天 +30 基點）",
+   "claim": "總經逆風，壓抑風險偏好"
+  },
+  {
+   "id": "news",
+   "value": "NSA/CISA 12/2 聲明與 8 家科技公司背書抗量子加密，引發 12/3 暴跌；市場完全定價 12/9 升息 1 碼",
+   "claim": "新恐慌敘事加上升息，事件前不利反彈"
+  },
+  {
+   "id": "combo",
+   "value": "4 個底部組合成立；情緒＋估值 90 天 +25.2%，但機構投降＋低估 30 天內平均最大跌幅 -13.4%、期權恐慌 90 天 -1.8%",
+   "claim": "底部組合是數月尺度信號，短線仍可能再探底"
+  }
+ ],
+ "invalidation": {
+  "above": 56000,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-04T02:10:21.716Z",
+  "price": 52581,
+  "near5": {
+   "long": 3.28,
+   "short": 0.64,
+   "ratio": 5.14
+  },
+  "near10": {
+   "long": 10.72,
+   "short": 4.41,
+   "ratio": 2.43
+  },
+  "h24": {
+   "long": 8.88,
+   "short": 2.25
+  },
+  "longZones": [
+   {
+    "price": 48750,
+    "usd": 1.56,
+    "dist": -7.3
+   },
+   {
+    "price": 47000,
+    "usd": 1.19,
+    "dist": -10.6
+   },
+   {
+    "price": 48250,
+    "usd": 1.1,
+    "dist": -8.2
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 57250,
+    "usd": 0.86,
+    "dist": 8.9
+   },
+   {
+    "price": 59000,
+    "usd": 0.83,
+    "dist": 12.2
+   },
+   {
+    "price": 55750,
+    "usd": 0.82,
+    "dist": 6
+   }
+  ]
+ },
+ "system": {
+  "decision": "已完成第二批・確認加碼",
+  "floor": 65,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "NSA、CISA 與白宮網路總監辦公室聯合聲明：AI 發現可能影響部分現用密碼學，敦促加速改用抗量子加密",
+   "source": "Pasquale Pillitteri",
+   "date": "2026-12-03",
+   "url": "https://pasqualepillitteri.it/en/news/38962/bitcoin-crashes-51000-nsa-cryptography-warning",
+   "impact": "偏空",
+   "note": "12/3 暴跌主因，市場反應遠大於官方「非立即威脅」的評估"
+  },
+  {
+   "title": "Amazon、Anthropic、Google、Microsoft 等 8 家科技公司背書加速採用抗量子加密",
+   "source": "Fortune",
+   "date": "2026-12-03",
+   "url": "https://fortune.com/2026/12/03/bitcoin-tumbles-anthropic-tech-giants-nsa-call-quantum-computing",
+   "impact": "偏空",
+   "note": "大型科技公司背書擴大量子疑慮"
+  },
+  {
+   "title": "BTC 單日跌約 11–12% 最低 50,855，全市場清算 25.6 億美元（多單 21.1 億）",
+   "source": "The Motley Fool",
+   "date": "2026-12-03",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/03/crypto-market-today-dec-3-bitcoin-crashes-toward-usd50-000-as-encryption-fears-spark-a-sell-off/",
+   "impact": "中性",
+   "note": "槓桿多單大量出清，但技術面受損"
+  },
+  {
+   "title": "現貨 BTC ETF 12/2 淨流入 1.902 億美元，結束連 10 日流出；11 月流出 62 億創紀錄",
+   "source": "crypto.news",
+   "date": "2026-12-03",
+   "url": "https://crypto.news/bitcoin-price-50000-selloff-december-3/",
+   "impact": "中性",
+   "note": "首個止血跡象，但僅一天"
+  },
+  {
+   "title": "市場完全定價 Fed 12/8–9 升息 1 碼，11 月非農 12/4 公布",
+   "source": "Eurasia Business News",
+   "date": "2026-12-03",
+   "url": "https://eurasiabusinessnews.com/2026/12/04/stock-market-today-december-3-2026-bitcoin-slides-12-on-fears-ai-could-crack-crypto-security-nasdaq-gains-0-3-gold-jumps-to-3733/",
+   "impact": "偏空",
+   "note": "升息循環壓抑風險資產"
+  },
+  {
+   "title": "加密概念股重挫：Strategy 跌 12.8%、Coinbase 跌 8.5%",
+   "source": "crypto.news",
+   "date": "2026-12-03",
+   "url": "https://crypto.news/bitcoin-price-50000-selloff-december-3/",
+   "impact": "偏空",
+   "note": "削弱 Strategy 融資買幣能力"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1QBwJT6lMhtNYU9R_dIrHYcBhSflezrtTu5iF5NOuPWA/edit"
+}
