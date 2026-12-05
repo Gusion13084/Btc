@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-05",
+ "snapshotAt": "2026-12-05T02:08:02.811Z",
+ "price": 43667,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "預期投降後再測前低、下掃 41,800 多單區的短線動作，應在 12/10 凌晨 FOMC 決議前發生或失效",
+ "target": {
+  "price": 41800
+ },
+ "cycleCall": "深度低估的投降底部區但下跌趨勢未止穩：週期指數 7.2、6 項核心指標在近 4 年最低 10%、價格低於 50 週均線 40.6%、4 個底部組合成立",
+ "summary": "清算偏下、交易所流入，3 天內再探 41,800",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "near5 多單 0.54 億／空單 0.28 億，多空比 1.91；near10 多空比 2.80；下方多單區 41,800（-4.3%）、41,000（-6.1%）；但近 24 小時多單已清算 14.2 億",
+   "claim": "下方多單仍多於上方空單，短線較可能先往下掃，但燃料大減故信心低"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流入 41,300 BTC（一年 99.9% 百分位）；ETF 近 30 日 -104,014 BTC（p30 0%）",
+   "claim": "賣壓來源仍在，反彈缺乏機構買盤"
+  },
+  {
+   "id": "fundapr",
+   "value": "資金費率年化 4.49%、多空帳戶比 2.59（約 72% 帳戶做多），槓桿出清組合未成立",
+   "claim": "散戶多單尚未投降，仍有被掃空間"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 105.2（30 天 +3.9%）、實質利率 2.95%（30 天 +30 基點），12/9 FOMC 升息機率約 9 成",
+   "claim": "總經逆風，事件前不利反彈"
+  },
+  {
+   "id": "news",
+   "value": "NSA 警告 AI 發現影響現行加密引發量子恐慌；ETF 12/3 流出 7.16 億美元創紀錄；業界保證金追繳（Maple、Trump Media 補繳 2,500 萬）",
+   "claim": "新聞面偏空，抵押貸款追繳是潛在被動賣壓"
+  },
+  {
+   "id": "combo",
+   "value": "4 個底部組合成立；機構投降＋低估 30 天平均 -6.7%、期間最大跌幅 -13.4%；情緒＋估值 90 天 +25.2%",
+   "claim": "底部組合是數月尺度信號，短線仍可能再探底"
+  }
+ ],
+ "invalidation": {
+  "above": 47000,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-05T02:10:24.485Z",
+  "price": 43683,
+  "near5": {
+   "long": 0.54,
+   "short": 0.28,
+   "ratio": 1.91
+  },
+  "near10": {
+   "long": 1.32,
+   "short": 0.47,
+   "ratio": 2.8
+  },
+  "h24": {
+   "long": 14.2,
+   "short": 1.74
+  },
+  "longZones": [
+   {
+    "price": 41000,
+    "usd": 0.3,
+    "dist": -6.1
+   },
+   {
+    "price": 40800,
+    "usd": 0.18,
+    "dist": -6.6
+   },
+   {
+    "price": 41800,
+    "usd": 0.17,
+    "dist": -4.3
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 45000,
+    "usd": 0.14,
+    "dist": 3
+   },
+   {
+    "price": 47600,
+    "usd": 0.14,
+    "dist": 9
+   },
+   {
+    "price": 44200,
+    "usd": 0.07,
+    "dist": 1.2
+   }
+  ]
+ },
+ "system": {
+  "decision": "執行第三批・深度加碼（第 2/7 天）",
+  "floor": 85,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "NSA 警告 AI 發現影響現行加密系統，引發 BTC 量子安全恐慌",
+   "source": "Euronews",
+   "date": "2026-12-03",
+   "url": "https://www.euronews.com/2026/12/03/bitcoin-plunges-to-two-year-low-after-nsa-warns-ai-discoveries-threaten-cryptography",
+   "impact": "偏空",
+   "note": "本輪暴跌導火線，打擊長期持有信心"
+  },
+  {
+   "title": "BTC 現貨 ETF 單日流出 7.16 億美元，Glassnode 稱史上最大投降日",
+   "source": "The Block",
+   "date": "2026-12-04",
+   "url": "https://www.theblock.co/news/markets/2026-12-04-bitcoin-etfs-shed-716-million-as-volume-spikes-amid-largest-capitulation-day-ever-450147",
+   "impact": "偏空",
+   "note": "機構賣壓創紀錄，但也是典型投降換手特徵"
+  },
+  {
+   "title": "業界保證金追繳湧現，Trump Media 補繳 2,500 萬美元",
+   "source": "CoinDesk",
+   "date": "2026-12-04",
+   "url": "https://www.coindesk.com/business/2026/12/04/margin-calls-are-going-out-across-the-industry-as-bitcoin-nosedives-maple-finance-says",
+   "impact": "偏空",
+   "note": "無法補繳將轉為強制賣出，是再探底的潛在賣壓"
+  },
+  {
+   "title": "美國 11 月非農減少 6,000 人，12/9 升息預期不變",
+   "source": "24/7 Wall St.",
+   "date": "2026-12-04",
+   "url": "https://247wallst.com/investing/2026/12/04/jobs-report-today-shows-the-u-s-lost-6000-jobs-in-november-the-last-time-payrolls-fell-kevin-warshs-fed-raised-rates-anyway/",
+   "impact": "偏空",
+   "note": "就業轉弱仍將升息，風險資產承壓"
+  },
+  {
+   "title": "Strategy 帳面虧損約 230 億美元，Saylor 稱量子威脅不可信、不賣",
+   "source": "Yahoo Finance",
+   "date": "2026-12-04",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/michael-saylor-brushes-off-bitcoin-000000669.html",
+   "impact": "中性",
+   "note": "最大企業持有者不賣，排除尾部風險但續買能力受限"
+  },
+  {
+   "title": "BTC 低見 42,715 後回到 45,000 上方，Core 開發者將起草抗量子提案",
+   "source": "The Private Banker",
+   "date": "2026-12-05",
+   "url": "https://leprivatebanker.com/2026/12/05/bitcoin-sinks-to-42715-nearly-15-in-a-day-then-claws-back-above-45000-as-quantum-security-fears-reach-cryptos-base-layer/",
+   "impact": "中性",
+   "note": "開發社群回應量子議題有助穩定敘事"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1hI5TXb3XgsSpGod5uSStdmGgbe1m3fIs0QMInyZQrss/edit"
+}
