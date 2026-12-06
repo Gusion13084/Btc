@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-06",
+ "snapshotAt": "2026-12-06T02:07:56.175Z",
+ "price": 43710,
+ "bias": "偏多",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "預期的是往上掃 45,600 空單區的短線動作，應在 12/10 凌晨 FOMC 決議前發生，否則讓位給事件風險",
+ "target": {
+  "price": 45600
+ },
+ "cycleCall": "深度低估的投降底部區但下跌趨勢未止穩：週期指數 7、6 項核心指標在近 4 年最低 10%、價格低於 50 週均線 40.5%、4 個底部組合成立",
+ "summary": "清算翻為偏上、空方擁擠，3 天內反彈掃 45,600",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "near5 多單 2.02 億／空單 2.69 億，多空比 0.75；上方 45,600 空單區 0.90 億（+4.2%），下方 42,400 僅 0.67 億；near10 多空比 1.14",
+   "claim": "±5% 內上方空單較多，短線較可能先往上掃；±10% 仍略偏多單，只當短線方向"
+  },
+  {
+   "id": "basis",
+   "value": "期現基差 -0.56%（逆價差）、資金費率年化 3.89%、恐懼貪婪 8、DVOL 103.8→97",
+   "claim": "期貨端極度悲觀、空方擁擠，具軋空條件；但極度恐懼區間本輪 7 天平均 -8.5%，僅作輔助"
+  },
+  {
+   "id": "news",
+   "value": "OpenAI、Anthropic 澄清加密弱點非立即威脅，BTC 從 41,400 反彈到 44,600",
+   "claim": "量子恐慌導火線降溫，支持短線反彈"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流入 64,100 BTC（99.6% 百分位）；ETF 30 日 -116,730 BTC（p30 0%）；Metaplanet 可能賣 6,600 BTC",
+   "claim": "反方證據：供給面賣壓仍在，因此信心低、只看掃空單區不看突破"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 105.2（30 天 +3.9%）、實質利率 30 天 +30 基點、12/9 FOMC 升息機率約 94.6%",
+   "claim": "總經逆風，反彈需在 FOMC 前完成"
+  },
+  {
+   "id": "combo",
+   "value": "4 個底部組合成立；機構投降＋低估 30 天平均 -6.7%、最大跌幅 -13.4%，90 天 100% 上漲",
+   "claim": "數月尺度偏多，但不代表短線已見底"
+  }
+ ],
+ "invalidation": {
+  "above": null,
+  "below": 41400
+ },
+ "liqSnap": {
+  "at": "2026-12-06T02:10:16.196Z",
+  "price": 43745,
+  "near5": {
+   "long": 2.02,
+   "short": 2.69,
+   "ratio": 0.75
+  },
+  "near10": {
+   "long": 5.51,
+   "short": 4.84,
+   "ratio": 1.14
+  },
+  "h24": {
+   "long": 3.2,
+   "short": 2.17
+  },
+  "longZones": [
+   {
+    "price": 39800,
+    "usd": 0.91,
+    "dist": -9
+   },
+   {
+    "price": 38800,
+    "usd": 0.81,
+    "dist": -11.3
+   },
+   {
+    "price": 42400,
+    "usd": 0.67,
+    "dist": -3.1
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 45600,
+    "usd": 0.9,
+    "dist": 4.2
+   },
+   {
+    "price": 48200,
+    "usd": 0.85,
+    "dist": 10.2
+   },
+   {
+    "price": 47000,
+    "usd": 0.73,
+    "dist": 7.4
+   }
+  ]
+ },
+ "system": {
+  "decision": "執行第三批・深度加碼（第 3/7 天）",
+  "floor": 85,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "OpenAI、Anthropic 澄清加密弱點非立即威脅，BTC 反彈至 44,600",
+   "source": "CoinDesk",
+   "date": "2026-12-05",
+   "url": "https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat",
+   "impact": "偏多",
+   "note": "暴跌導火線降溫，是短線反彈催化劑"
+  },
+  {
+   "title": "BTC 現貨 ETF 12/4 再流出 5.356 億美元，整週流出 18 億",
+   "source": "The Crypto Desk",
+   "date": "2026-12-05",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-5-december",
+   "impact": "偏空",
+   "note": "機構仍在賣，反彈缺乏 ETF 買盤"
+  },
+  {
+   "title": "非農減少 6,000 人，市場定價 12/9 FOMC 升息機率約 94.6%",
+   "source": "The Crypto Desk",
+   "date": "2026-12-05",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-5-december",
+   "impact": "偏空",
+   "note": "就業轉弱仍要升息，風險資產承壓"
+  },
+  {
+   "title": "Metaplanet 可能出售至多 6,600 BTC 並放棄 10 萬 BTC 目標",
+   "source": "The Block",
+   "date": "2026-12-04",
+   "url": "https://www.theblock.co/news/markets/2026-12-04-metaplanet-to-sell-15-of-bitcoin-450130",
+   "impact": "偏空",
+   "note": "企業金庫由買方轉為潛在賣方"
+  },
+  {
+   "title": "渣打把 BTC 年底目標從 10 萬下修到 6 萬美元",
+   "source": "CoinDesk",
+   "date": "2026-12-05",
+   "url": "https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat",
+   "impact": "中性",
+   "note": "大行下修屬落後反應，目標仍高於現價約 35%"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1aWOP7E_kLgBqnGePE1KRHZfHxF9h3vYtd9Kx5Y8UCXc/edit"
+}
