@@ -101,8 +101,17 @@ export function batchReady(level, rows, i) {
 }
 const medLast = (rows, i, k, n) => { const a = []; for (let j = Math.max(0, i - n + 1); j <= i; j++) a.push(rows[j][k] ?? 0); a.sort((x, y) => x - y); return a[a.length >> 1]; };
 
+// 把每日快照記錄的極端信號（history[].ext，id 陣列）接到回放用的 rows 上；只處理 replayFrom 以後的日子
+export function attachExtremes(config, rows, history) {
+  const from = config.extremes?.replayFrom;
+  if (!from || !Array.isArray(history)) return rows;
+  const m = new Map(history.filter(h => h?.date >= from && Array.isArray(h.ext)).map(h => [h.date, h.ext]));
+  return rows.map(r => (r.date >= from && m.has(r.date) ? { ...r, ext: m.get(r.date) } : r));
+}
+
 export function runPlan(config, rows, todayExtra = {}) {
   const LB = config.levels.cbs, LS = config.levels.cts, T = config.trend;
+  const exFrom = config.extremes?.replayFrom || null;
   const st = { buy: { done: 0, last: -1e9, firstPrice: null, paused: false, hi: 0 }, sell: { done: 0, last: -1e9, cum: 0 }, idxHi: 0, idxLo: 0 };
   // 倉位：w = 現貨佔策略資金的比例
   // 倉位以「現貨佔策略資金 %」控制：抄底批次是下限、減倉與趨勢保護是上限
@@ -159,7 +168,10 @@ export function runPlan(config, rows, todayExtra = {}) {
     }
     if ((st.sell.done || P.sellCut) && st.idxLo >= 30) { st.sell = { done: 0, last: -1e9, cum: 0 }; P.sellCut = 0; P.cap = null; }
     const tr = trendState(config, rows.slice(Math.max(0, i - 500), i + 1));
-    const ext = isLast ? (todayExtra.cbsExtremes || []) : [];
+    // 極端信號：replayFrom 起改讀每天記錄的 ext（2026-12-06 使用者核准），回放時不會因為隔天重算而消失；
+    // 之前的日子維持舊做法（只在最後一天看當天值），不改寫歷史點位
+    const ext = (exFrom && r.date >= exFrom && Array.isArray(r.ext)) ? (isLast && todayExtra.cbsExtremes?.length ? todayExtra.cbsExtremes : r.ext)
+      : isLast ? (todayExtra.cbsExtremes || []) : [];
     let d = null;
 
     // --- 買入批次 ---

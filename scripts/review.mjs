@@ -4,7 +4,7 @@
 // 3) 系統表現與回撤監控：依目前規則重算的倉位曲線、目前回撤、現貨比例
 // 4) 歷史信號穩定性：和上一次相比，回測中的操作點位有沒有被改寫
 import { readFile, writeFile, readdir } from 'node:fs/promises';
-import { runPlan } from '../assets/scoring.js';
+import { runPlan, attachExtremes } from '../assets/scoring.js';
 
 const ROOT = new URL('../', import.meta.url);
 const read = async (p, fb) => { try { return JSON.parse(await readFile(new URL(p, ROOT), 'utf8')); } catch { return fb; } };
@@ -120,7 +120,8 @@ const toned = signals.filter(s => s.tone === 'buy' || s.tone === 'sell' || s.ton
 const agree = toned.filter(s => s.n >= 3).map(s => ({ ...s, agree: s.tone === 'buy' ? s.avg7 > 0 : s.avg7 < 0 }));
 
 // ---------- 3) 系統表現與回撤監控 ----------
-const rows = bt.rows.map(r => Object.fromEntries(bt.fields.map((f, i) => [f, r[i]])));
+// 2026-12-06 起回放讀每日快照記錄的極端信號（與網站、每日快照同一套）
+const rows = attachExtremes(config, bt.rows.map(r => Object.fromEntries(bt.fields.map((f, i) => [f, r[i]]))), history);
 let system = null, ledger = [];
 if (rows.length) {
   const plan = runPlan(config, rows); ledger = plan.ledger.map(l => ({ date: l.date, type: l.type, label: l.label, price: Math.round(l.price), target: l.target }));

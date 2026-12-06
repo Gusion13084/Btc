@@ -1,4 +1,4 @@
-import { scoreAll, scoreRule, ruleMax, parts, streak, decide, indexZone, levelFor, signalBoard, positionStats } from './scoring.js?v=__V__';
+import { scoreAll, scoreRule, ruleMax, parts, streak, decide, indexZone, levelFor, signalBoard, positionStats, attachExtremes } from './scoring.js?v=__V__';
 
 const app = document.getElementById('app');
 const S = { config: null, latest: null, history: [], charts: [], sc: null, bt: [], rows: [] };
@@ -53,7 +53,7 @@ async function load() {
   // 每日序列（用於變化量、持續天數）：優先用回測，沒有就用歷史快照；最後一天換成今天的即時分數
   const base = S.bt.length ? S.bt : S.history.filter(h => !h.legacy).map(h => ({ date: h.date, price: h.btcPrice, cbs: h.cbs, cts: h.cts, idx: h.idx ?? null }));
   const lastBt = S.bt.at(-1);
-  S.rows = base.filter(r => r.date < S.latest.date).concat([{ date: S.latest.date, price: S.latest.btcPrice, cbs: S.sc.cbs.score, cts: S.sc.cts.score, idx: S.latest.index ?? null,
+  S.rows = attachExtremes(S.config, base.filter(r => r.date < S.latest.date), S.history).concat([{ date: S.latest.date, price: S.latest.btcPrice, cbs: S.sc.cbs.score, cts: S.sc.cts.score, idx: S.latest.index ?? null, ext: (S.sc.cbs.extremes || []).map(x => x.id),
     cbsConfirm: S.sc.cbs.confirm.pct, ctsConfirm: S.sc.cts.confirm.pct, ma50w: lastBt?.ma50w ?? null, etf30p: lastBt?.etf30p ?? null, ethPct: S.latest.indicators.ethbtc?.fields?.p ?? lastBt?.ethPct ?? null }]);
   S.dec = decide(S.config, S.sc, S.rows, S.latest.index);
   try { S.sig = signalBoard(S.config, S.rows); } catch (e) { console.warn(e); S.sig = null; }

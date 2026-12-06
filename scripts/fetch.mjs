@@ -2,7 +2,7 @@
 // 做法：把每個來源的「歷史序列」快取在 data/series/，每次執行用同一套邏輯逐日重算所有指標與評分。
 // 好處：今天的數值和回測用的是完全相同的計算；改了門檻，下次執行回測就會跟著更新。
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { scoreAll, indexZone, decide, signalBoard, positionStats } from '../assets/scoring.js';
+import { scoreAll, indexZone, decide, signalBoard, positionStats, attachExtremes } from '../assets/scoring.js';
 import { buildLiqMap, buildLiqMapMulti } from './liqmap.mjs';
 import { fetchMarket } from './market.mjs';
 import { fetchMacro, upcomingEvents } from './macro.mjs';
@@ -608,10 +608,14 @@ const entry = {
   pct: Object.fromEntries(defs.filter(d => latest.indicators[d.id]?.fields?.p != null).map(d => [d.id, latest.indicators[d.id].fields.p])),
   items: Object.fromEntries(defs.map(d => [d.id, [s.cbs.items[d.id]?.pts ?? null, s.cts.items[d.id]?.pts ?? null]])),
   indexZone: latest.indexZone,
+  // 當天成立的抄底極端信號（第四批可提前觸發）；回放時讀這份紀錄，避免隔天重算後消失
+  ext: (s.cbs.extremes || []).map(x => x.id),
 };
 { // 當天的操作建議（與儀表板同一套邏輯）
   const rows = backtest.map(r => ({ date: r[0], price: r[1], cbs: r[2], cts: r[3], idx: r[6], ma50w: r[7], ethPct: r[8], etf30p: r[9] }));
   rows[rows.length - 1] = { ...rows[rows.length - 1], date: today, cbs: s.cbs.score, cts: s.cts.score, idx: latest.index };
+  const rowsX = attachExtremes(config, rows, history); rows.splice(0, rows.length, ...rowsX);
+  rows[rows.length - 1].ext = entry.ext;
   const d = decide(config, s, rows, latest.index);
   entry.decision = { tone: d.tone, title: d.title, action: d.action, notes: d.notes, target: d.target, last: d.position?.last ? { date: d.position.last.date, label: d.position.last.label, target: d.position.last.target, type: d.position.last.type } : null };
   latest.ledger = d.ledger;

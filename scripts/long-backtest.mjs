@@ -173,10 +173,12 @@ for (let i = start; i < N; i++) {
   const s = scoreAll(config, indicatorsAt(i));
   const ma = sma(i, config.trend?.ma || 350);
   rows.push([cal[i], Math.round(close[i] * 100) / 100, s.cbs.score, s.cts.score, s.cbs.confirm.pct, s.cts.confirm.pct, cycleIndex(i), ma ? Math.round(ma) : null, P.ethbtc?.[i] ?? null, E30P[i],
-    defs.filter(d => d.index && P[d.id]?.[i] != null).length]);
+    defs.filter(d => d.index && P[d.id]?.[i] != null).length,
+    // 極端信號用的原始值（2026-12-06 起保存，供第四批極端信號路線驗證）
+    V.fng?.[i] ?? null, V.rsi_w?.[i] != null ? r4(V.rsi_w[i], 2) : null, V.nupl?.[i] != null ? r4(V.nupl[i], 4) : null, (s.cbs.extremes || []).map(x => x.id)]);
 }
 await writeFile(new URL('data/long-backtest.json', ROOT), JSON.stringify({ generatedAt: new Date().toISOString(), lags: LAG, source: 'Coin Metrics Community + data/series',
-  fields: ['date', 'price', 'cbs', 'cts', 'cbsConfirm', 'ctsConfirm', 'idx', 'ma50w', 'ethPct', 'etf30p', 'idxN'], rows }) + '\n');
+  fields: ['date', 'price', 'cbs', 'cts', 'cbsConfirm', 'ctsConfirm', 'idx', 'ma50w', 'ethPct', 'etf30p', 'idxN', 'fng', 'rsiw', 'nupl', 'ext'], rows }) + '\n');
 const y = rows.filter(r => r[0].endsWith('-01-01') || r[0] === rows.at(-1)[0]).map(r => `${r[0]} $${Math.round(r[1])} CBS${r[2]} CTS${r[3]} 指數${r[6]}(${r[10]})`);
 console.log(y.join('\n'));
 console.log(`完成：${rows.length} 天`);
