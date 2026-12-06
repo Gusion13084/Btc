@@ -505,6 +505,9 @@ button.refresh.spin svg{animation:rspin .8s linear infinite} @keyframes rspin{to
 .ctx-row{display:grid;gap:10px;grid-template-columns:1fr}@media (min-width:760px){.ctx-row{grid-template-columns:repeat(3,1fr)}}
 .ctx-k{display:grid;gap:2px;padding:10px 12px;border-radius:8px;background:var(--sunk);color:var(--ink);text-decoration:none;border-left:3px solid var(--line)}.ctx-k b{font-size:18px}
 .ctx-k.buy{border-left-color:var(--buy)}.ctx-k.sell{border-left-color:var(--sell)}.ctx-k.buy b{color:var(--buy)}.ctx-k.sell b{color:var(--sell)}
+.rg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0;font-size:13.5px}.rg-cols ul{margin:4px 0 0;padding-left:18px;color:var(--muted)}
+.rg-groups{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}.rg-groups li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:13.5px}.rg-groups li div{display:grid;gap:2px}
+.regime details{margin-top:6px}.regime details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 </style>
 
 <header class="top"><div class="wrap">

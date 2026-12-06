@@ -37,6 +37,13 @@ const out = {
   arb: l.arb ?? null,
   events: l.events ?? [],
   entrySignals: l.signals || null, // 進出場訊號（不分進場時間）
+  // 行情狀態與指標選用（2026-12-06 起；群組投票驗證中）
+  regime: await (async () => { try { const R = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/regime.json', import.meta.url), 'utf8'));
+    const A = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/anomalies.json', import.meta.url), 'utf8').catch(() => '{"events":[]}'));
+    return { key: R.regime?.key, name: R.regime?.name, summary: R.regime?.summary, focus: R.regime?.focus, downweight: R.regime?.downweight, confirm: R.regime?.confirm,
+      dims: Object.fromEntries(Object.entries(R.dims || {}).map(([k, x]) => [k, { label: x.label, state: x.state, detail: x.detail }])),
+      groups: (R.groups || []).map(g => ({ id: g.id, name: g.name, vote: g.vote, text: g.text })), count: R.count, relations: R.relations || [],
+      newAnomalies: (A.events || []).filter(e => e.found === today).map(e => ({ type: e.type, date: e.date, name: e.name, text: e.text })) }; } catch { return null; } })(),
   combos: await (async () => { try { const c = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/combos.json', import.meta.url), 'utf8')); return { base: c.base, items: c.combos.map(x => ({ name: x.name, active: x.active, since: x.since, met: x.met, total: x.total, conds: x.conds, stats: x.stats, current: x.current ?? null })) }; } catch { return null; } })(),
   review: await (async () => { try { const r = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/review.json', import.meta.url), 'utf8')); return { journal: { method: r.journal.method, hitRate: r.journal.hitRate, matured: r.journal.matured, total: r.journal.total, outcomes: r.journal.outcomes, invalidatedRate: r.journal.invalidatedRate, byBias: r.journal.byBias, byHorizon: r.journal.byHorizon, direction: r.journal.direction, avgMfe: r.journal.avgMfe, avgMae: r.journal.avgMae, byIndicator: r.journal.byIndicator, recent: r.journal.recent.slice(0, 7) }, signals: r.signals.filter(x => x.n >= 3), system: r.system, ledgerChanges: r.ledgerChanges }; } catch { return null; } })(),
   levels: { cbs: c.levels.cbs.map(x => ({ min: x.min, name: x.name, target: x.batch?.target ?? null })), cts: c.levels.cts.map(x => ({ min: x.min, name: x.name, target: x.batch?.target ?? null })) },

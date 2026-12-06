@@ -46,6 +46,8 @@ async function load() {
   try { S.lm = await get('data/liqmap.json'); } catch { S.lm = null; }
   try { S.rv = await get('data/review.json'); } catch { S.rv = null; }
   try { S.cb = await get('data/combos.json'); } catch { S.cb = null; }
+  try { S.rg = await get('data/regime.json'); } catch { S.rg = null; }
+  try { S.an = await get('data/anomalies.json'); } catch { S.an = null; }
   // 最新一份日報判斷紀錄（含重大新聞）：今天的還沒產出就用前一天
   S.jn = null;
   for (const d of [S.latest.date, new Date(Date.parse(S.latest.date) - 864e5).toISOString().slice(0, 10)]) { try { S.jn = await get(`data/journal/${d}.json`); break; } catch {} }
@@ -555,6 +557,7 @@ function viewOverview() {
       <div class="ov-col">${indexCard()}<div class="scores">${scorePanel('cbs', sc.cbs, '抄底 CBS')}${scorePanel('cts', sc.cts, '止盈 CTS')}</div></div>
     </div>
     ${contextCard()}
+    ${regimePanel()}
     ${tilesCard()}
     ${newsCard(true)}
     <nav class="ov-more" aria-label="更多">
@@ -637,6 +640,38 @@ function combosPanel() {
   return `<section class="panel" id="combos"><div class="panel-head"><h3 style="font-size:16px">組合信號</h3><span class="sub">多個指標同時成立時，比單一指標更少假信號；只作參考，不計分</span></div>
     <div class="combos">${C.combos.map(comboCard).join('')}</div>
     <p class="sub">統計期間 ${esc(C.from)} 起（每天只用當時拿得到的數據）。所有日子的平均：30 天 ${sgn(C.base.avg30)}、90 天 ${sgn(C.base.avg90)}。每個組合只發生 2–6 次，屬單一週期的參考。抄底類組合適合看 90 天，30 天內常再探底。${esc(C.note || '')}</p></section>`;
+}
+// ---------- 行情狀態與指標選用（2026-12-06 起，群組投票驗證中） ----------
+function regimePanel() {
+  const R = S.rg; if (!R?.regime) return '';
+  const vt = x => x === '偏多' ? 'buy' : x === '偏空' ? 'sell' : 'neu';
+  const st = x => /空頭|緊張|恐慌|走強|流出|升溫/.test(x) ? 'sell' : /多頭|走弱|流入/.test(x) ? 'buy' : '';
+  return `<section class="panel regime"><div class="panel-head"><h3 style="font-size:16px">行情狀態：${esc(R.regime.name)}</h3><span class="sub">${esc(R.regime.summary)}</span></div>
+    <div class="ctx-row">${Object.values(R.dims).map(d => `<div class="ctx-k ${st(d.state)}"><span class="sub">${esc(d.label)}</span><b>${esc(d.state)}</b><span class="sub">${esc(d.detail)}</span></div>`).join('')}</div>
+    <div class="rg-cols">
+      <div><b>這個行情優先看</b><ul>${R.regime.focus.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div><b>降低權重</b><ul>${R.regime.downweight.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>
+    <p class="sub"><b>信心加分的條件：</b>${esc(R.regime.confirm)}</p>
+    <details><summary>8 個獨立群組：偏多 ${R.count.bull}・偏空 ${R.count.bear}・中性 ${R.count.neutral}（驗證中）</summary>
+      <ul class="rg-groups">${R.groups.map(g => `<li><span class="chip band ${vt(g.vote)}">${esc(g.vote)}</span><div><b>${esc(g.name)}</b><span class="sub">${esc(g.text)}</span><span class="sub">成員：${esc(g.members)}</span></div></li>`).join('')}</ul>
+      <p class="sub">同一群組裡的指標高度相關，只算一票。群組投票每天記錄，累積約 8 週後用實際走勢驗證，通過前不影響評分與倉位。</p>
+    </details>
+    ${R.relations?.length ? `<details><summary>BTC 與各市場的連動（週報酬相關）</summary><div class="combo-e">${R.relations.map(x => `<span class="mono">${esc(x.name)}：最近 13 週 ${x.recent13w ?? '—'}・之前 52 週 ${x.prior52w ?? '—'}</span>`).join('')}</div></details>` : ''}
+  </section>`;
+}
+function anomalyPanel() {
+  const A = S.an; if (!A || (!A.events?.length && !A.cases?.length)) return '';
+  // 同一指標連續多天失靈合併成一段
+  const seg = []; for (const e of [...(A.events || [])].sort((a, b) => a.date < b.date ? -1 : 1)) {
+    const k = e.type + '|' + (e.id || e.name), l = seg.findLast?.(x => x.k === k) ?? [...seg].reverse().find(x => x.k === k);
+    if (l && (Date.parse(e.date) - Date.parse(l.to)) / 864e5 <= 3) { l.to = e.date; l.n++; l.last = e; } else seg.push({ k, from: e.date, to: e.date, n: 1, first: e, last: e }); }
+  seg.sort((a, b) => a.to < b.to ? 1 : -1);
+  return `<section class="panel"><div class="panel-head"><h3 style="font-size:16px">指標異常紀錄</h3><span class="sub">信號失靈：偏多／偏空區間出現後 7 天走勢相反且超過 1 倍預期波動；關係反轉：與各市場的連動正負號翻轉</span></div>
+    ${(A.cases || []).map(c => `<article class="combo"><div class="combo-h"><b>${esc(c.title)}</b><span class="chip">案例</span></div><p class="sub">${esc(c.summary)}</p>
+      <div class="combo-s"><span>撐住：${esc(c.held.join('、'))}</span></div><div class="combo-s"><span>失靈：${esc(c.failed.join('、'))}</span></div><div class="combo-s"><span>關係變化：${esc(c.relations.join('、'))}</span></div><p class="sub"><b>教訓：</b>${esc(c.lesson)}</p></article>`).join('')}
+    <ul class="rg-groups">${seg.slice(0, 20).map(x => `<li><span class="chip band ${x.first.type === '關係反轉' ? 'warn' : 'sell'}">${esc(x.first.type)}</span><div><b>${esc(x.first.name)}${x.n > 1 ? `（${esc(x.from.slice(5))}～${esc(x.to.slice(5))}，${x.n} 天）` : `（${esc(x.from.slice(5))}）`}</b><span class="sub">${esc(x.last.text)}</span></div></li>`).join('')}</ul>
+  </section>`;
 }
 // 總覽：組合信號與外部環境的一列摘要
 function contextCard() {
@@ -750,6 +785,7 @@ function viewHistory() {
   app.innerHTML = `
     <div class="panel-head"><h2>歷史紀錄</h2><span class="sub mono">${H.length} 筆快照・${esc(H[0]?.date)} 起</span></div>
     ${reviewCard()}
+    ${anomalyPanel()}
     ${S.bt.length ? `<section class="panel">
       <div class="panel-head"><h3 style="font-size:16px">回測：近 4 年評分與價格</h3><span class="sub">每天只用當時已知的資料計分</span></div>
       <div class="chart-box tall"><canvas id="c0" aria-label="近 4 年回測：BTC 價格、CBS、CTS 與週期指數"></canvas></div>

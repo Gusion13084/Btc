@@ -73,6 +73,8 @@ jobs:
         run: echo "pending=$(node -p "require('./data/latest.json').pending === true")" >> "$GITHUB_OUTPUT"
       - name: 組合信號
         run: node scripts/combos.mjs || echo "組合信號失敗（不影響快照）"
+      - name: 行情狀態與指標異常（上午快照才寫入每日紀錄）
+        run: node scripts/regime.mjs ${{ steps.mode.outputs.pending != 'true' && '--log' || '' }} || echo "行情狀態失敗（不影響快照）"
       - name: 判斷檢討
         run: node scripts/review.mjs || echo "檢討失敗（不影響快照）"
       - name: 每日數據庫（所有指標逐日保存；盤中更新不寫入）

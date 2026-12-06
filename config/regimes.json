@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "第一版行情狀態與指標選用邏輯（2026-12-06，依「指標關係與行情狀態研究」）。群組投票與信心加分屬驗證中：每天記錄於 data/regime-log.json，累積約 8 週後用實際走勢檢查，通過才正式用於信心等級。",
+ "thresholds": {
+  "vixTense": 25, "vixPanic": 30, "nfciTense": 0, "hyWiden30": 0.5,
+  "dxyStrong": 1.5, "dxyWeak": -1.5,
+  "etfOut": 10, "etfIn": 60, "stableShrink": -1, "stableGrow": 2,
+  "levHot": 80, "aaveDelever": -10, "fundHot": 15, "basisArb": 5,
+  "mvrvCheap": 0.5, "mvrvHot": 5, "fngFear": 20, "fngGreed": 80, "rsiOversold": 35,
+  "dvolLow": 20, "dvolHigh": 80, "exIn": 90, "exOut": 10
+ },
+ "groups": [
+  { "id": "valuation", "name": "估值與成本", "members": "MVRV、NUPL、獲利籌碼" },
+  { "id": "momentum", "name": "動能與情緒", "members": "Mayer、週線 RSI、短期持有者成本、週期指數、恐懼貪婪" },
+  { "id": "tradfi", "name": "傳統金融風險", "members": "VIX、高收益債利差、NFCI、美股" },
+  { "id": "dollar", "name": "美元與利率", "members": "美元指數、實質利率" },
+  { "id": "vol", "name": "波動", "members": "DVOL" },
+  { "id": "money", "name": "新資金", "members": "ETF 30 日流量、穩定幣 30 日變化" },
+  { "id": "leverage", "name": "槓桿與借貸", "members": "未平倉量相對價格、Aave 借款相對 ETH、資金費率" },
+  { "id": "exchange", "name": "交易所籌碼", "members": "交易所 7 日淨流量" }
+ ],
+ "regimes": {
+  "down-calm": {
+   "name": "空頭＋傳統市場平穩",
+   "summary": "加密市場自身的資金撤出與去槓桿，傳統市場不是主因。",
+   "focus": ["交易所流向（空頭中大量轉入＝賣壓）", "新資金：ETF 與穩定幣是否止血", "槓桿與借貸去化是否結束", "週期底部確認：MVRV Z <0.5＋交易所大量提出"],
+   "downweight": ["恐懼貪婪、期權偏斜、Put/Call 等情緒反向指標（空頭中不可靠）", "組合信號的歷史跌幅（樣本少）", "ETF 最低 10%（位置訊號，不是時機訊號）"],
+   "confirm": "新資金止血（ETF 轉正、穩定幣止縮）＋交易所轉為提出＋借貸去槓桿結束"
+  },
+  "down-tense": {
+   "name": "空頭＋傳統市場緊張",
+   "summary": "傳統金融壓力會傳導到 BTC，下跌時連動更強。",
+   "focus": ["VIX、高收益債利差、美股", "美元與利率", "VIX ≥30 之後的回落（歷史上之後 30 天偏多）"],
+   "downweight": ["鏈上估值的短線意義", "情緒反向指標"],
+   "confirm": "VIX ≥30 後回落，同時估值群在低檔"
+  },
+  "up-calm": {
+   "name": "多頭＋傳統市場平穩",
+   "summary": "趨勢延續，動能與情緒反映強勢，回檔時估值與恐懼是買點。",
+   "focus": ["動能與情緒（貪婪代表動能）", "交易所轉入（多頭中代表交易活絡）", "回檔時 MVRV、恐懼貪婪", "槓桿與借貸是否增加得比價格快"],
+   "downweight": ["過熱類指標的賣出解讀（貪婪後常續漲）"],
+   "confirm": "槓桿與借貸沒有過度增加"
+  },
+  "up-tense": {
+   "name": "多頭＋傳統市場緊張",
+   "summary": "傳統市場的壓力可能打斷多頭，BTC 下跌時跟得更多。",
+   "focus": ["美股、美元、信用利差的傳導", "槓桿與借貸（避免連環清算）"],
+   "downweight": ["情緒指標"],
+   "confirm": "傳統市場止跌"
+  }
+ }
+}
