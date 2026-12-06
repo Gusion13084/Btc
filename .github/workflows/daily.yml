@@ -4,12 +4,20 @@ on:
   schedule:
     # 主要由 Claude 排程任務每天台灣 10:07 觸發；GitHub 排程常延遲數小時，保留當作備援
     # 備援排程只在台灣 10:00–16:00 之間執行（見 gate），避免延遲到深夜產生隔天凌晨的快照
-    - cron: '30 2 * * *'  # 台灣 10:30 備援
-    - cron: '0 6 * * *'   # 台灣 14:00 備援（補抓失敗項目）
+    - cron: '30 2 * * *'  # 台灣 10:30 備援（上午快照）
+    # 盤中更新（2026-12-06 起）：只更新網站數據，不改每日上午的快照；上午快照失敗時，16:00 前的這幾次會補建快照
+    - cron: '17 5 * * *'  # 台灣 13:17
+    - cron: '17 8 * * *'  # 台灣 16:17
+    - cron: '17 11 * * *' # 台灣 19:17
+    - cron: '17 14 * * *' # 台灣 22:17
   workflow_dispatch:       # 可在 Actions 頁面手動「Run workflow」
     inputs:
       force:
         description: '全部重新抓取（會用掉 BGeometrics 額度）'
+        type: boolean
+        default: false
+      intraday:
+        description: '盤中更新（只更新網站數據，不改今天上午的快照）'
         type: boolean
         default: false
   push:
@@ -35,7 +43,11 @@ jobs:
         name: 檢查執行時段（排程只在台灣 10:00–16:00 執行）
         run: |
           H=$(TZ=Asia/Taipei date +%-H)
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 10 ] || [ "$H" -ge 16 ]; }; then
+          # 上午快照備援只在 10:00–16:00；盤中更新可到 23:59，但延遲到隔天凌晨（10:00 前）就略過
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "30 2 * * *" ] && { [ "$H" -lt 10 ] || [ "$H" -ge 16 ]; }; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub 排程延遲到台灣 ${H} 點，略過這次執行，避免產生深夜快照"
+          elif [ "${{ github.event_name }}" = "schedule" ] && [ "$H" -lt 10 ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
             echo "::notice::GitHub 排程延遲到台灣 ${H} 點，略過這次執行，避免產生深夜快照"
           else
@@ -55,14 +67,19 @@ jobs:
         env:
           COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: node scripts/fetch.mjs ${{ inputs.force && '--force' || '' }}
+        run: node scripts/fetch.mjs ${{ inputs.force && '--force' || '' }} ${{ ((github.event_name == 'schedule' && github.event.schedule != '30 2 * * *') || inputs.intraday) && '--intraday' || '' }}
+      - id: mode
+        name: 判斷這次是快照還是盤中更新
+        run: echo "pending=$(node -p "require('./data/latest.json').pending === true")" >> "$GITHUB_OUTPUT"
       - name: 組合信號
         run: node scripts/combos.mjs || echo "組合信號失敗（不影響快照）"
       - name: 判斷檢討
         run: node scripts/review.mjs || echo "檢討失敗（不影響快照）"
-      - name: 每日數據庫（所有指標逐日保存）
+      - name: 每日數據庫（所有指標逐日保存；盤中更新不寫入）
+        if: steps.mode.outputs.pending != 'true'
         run: node scripts/store.mjs || echo "數據庫寫入失敗（不影響快照）"
       - name: 歷史數據回補（只在序列不完整時執行）
+        if: steps.mode.outputs.pending != 'true'
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: node scripts/backfill.mjs || echo "回補失敗（不影響快照）"
@@ -71,7 +88,8 @@ jobs:
           git config user.name "btc-radar-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || git commit -m "數據更新 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          if [ "${{ steps.mode.outputs.pending }}" = "true" ]; then M="盤中更新"; else M="數據更新"; fi
+          git diff --cached --quiet || git commit -m "$M $(TZ=Asia/Taipei date '+%F %H:%M')"
           git push
 
   deploy:

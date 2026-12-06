@@ -30,10 +30,23 @@ for (const f of files) { const j = await read('data/journal/' + f, null); if (j?
 //   偏多／偏空：先到目標價＝成功、先到失效價＝失誤；期限內都沒碰到＝未達（另記到期漲跌）。
 //   中性：期限內沒有碰到上下失效價＝成功，碰到＝失誤。
 //   同一天同時碰到目標與失效價，無法分辨先後＝同日觸及（不計入命中率）。
+//   判斷當天只看快照之後的 1 小時 K（2026-12-06 起）；沒有小時 K 時用日 K，當天就結算的標記「第 0 天待確認」（不計入命中率）。
 // - 沒有寫目標價的偏多／偏空（舊紀錄），到期時沿用舊規則：漲／跌超過 2% 算成功。
 // - 另記最大有利幅度（MFE）與最大不利幅度（MAE），以及 1／3 天與到期時的方向。
 const ohlc = new Map((await read('data/series/ohlc.json', [])).map(r => [r[0], r]));
 const hlAt = d => { const o = ohlc.get(d); if (o) return { hi: o[1], lo: o[2], close: o[3], exact: true }; const v = price.get(d); return v ? { hi: v, lo: v, close: v, exact: false } : null; };
+// 第 0 天（判斷當天）只看快照之後的價格（2026-12-06 使用者核准）：用 1 小時 K（data/series/ohlc1h.json，UTC 整點），
+// 從快照時間之後的第一個完整小時算起，排除下判斷前已發生的高低點；沒有小時 K 時退回日 K，並標記 day0: 'daily'
+const h1 = await read('data/series/ohlc1h.json', []);
+const day0At = (d, snapAt) => {
+  if (!snapAt) return null;
+  const from = new Date(Math.ceil(Date.parse(snapAt) / 36e5) * 36e5).toISOString().slice(0, 13);
+  const w = h1.filter(r => r[0].slice(0, 10) === d && r[0].slice(0, 13) >= from);
+  const cover = h1.some(r => r[0].slice(0, 13) <= from) && h1.some(r => r[0].slice(0, 10) >= d && r[0].slice(0, 13) >= from);
+  if (!cover) return null;
+  if (!w.length) return { hi: -Infinity, lo: Infinity, close: hlAt(d)?.close, exact: true, h1: true };
+  return { hi: Math.max(...w.map(r => r[1])), lo: Math.min(...w.map(r => r[2])), close: hlAt(d)?.close, exact: true, h1: true };
+};
 const num = v => v == null || v === '' || !Number.isFinite(+v) ? null : +v;
 const judge = j => {
   const p0 = j.price || pAt(j.date);
@@ -44,9 +57,11 @@ const judge = j => {
   const isUp = j.bias === '偏多', isDn = j.bias === '偏空';
   const base = { ...j, horizonDays: h, target, endDate: end };
   if (!p0) return { ...base, matured: false, status: '進行中' };
-  let status = null, resolvedAt = null, hi = -Infinity, lo = Infinity, invalidated = false, exact = true, days = 0;
+  let status = null, resolvedAt = null, hi = -Infinity, lo = Infinity, invalidated = false, exact = true, days = 0, day0 = null;
   for (let d = j.date; d <= last; d = addDays(d, 1)) {
-    const x = hlAt(d); if (!x) continue; days++; if (!x.exact) exact = false;
+    let x = null;
+    if (d === j.date) { x = day0At(d, j.snapshotAt); day0 = x ? 'hourly' : 'daily'; }
+    if (!x) x = hlAt(d); if (!x) continue; days++; if (!x.exact) exact = false;
     hi = Math.max(hi, x.hi); lo = Math.min(lo, x.lo);
     const invHit = isUp ? dn != null && x.lo <= dn : isDn ? up != null && x.hi >= up : (up != null && x.hi >= up) || (dn != null && x.lo <= dn);
     const tgtHit = target != null && (isUp ? x.hi >= target : isDn ? x.lo <= target : false);
@@ -55,6 +70,8 @@ const judge = j => {
       if (invHit && tgtHit) status = '同日觸及';
       else if (tgtHit) status = '成功';
       else if (invHit) status = '失誤';
+      // 沒有小時 K、只能用日 K 判斷的第 0 天結果，可能包含下判斷前的價格：標記待確認，不計入命中率
+      if (status && d === j.date && day0 === 'daily') status = '第 0 天待確認';
       if (status) resolvedAt = d;
     }
   }
@@ -77,7 +94,7 @@ const judge = j => {
     ...base, matured: status !== '進行中', status, resolvedAt, daysToResolve: resolvedAt ? Math.round((Date.parse(resolvedAt) - Date.parse(j.date)) / D) : null,
     hit: status === '成功' ? true : status === '失誤' || status === '未達' ? false : null,
     ret7: ret, ret1: r1d, ret3: r3d, dir1: dir(r1d), dir3: dir(r3d), dirH: matured ? dir(ret) : null,
-    hi: days ? hi : null, lo: days ? lo : null, mfe: r1(fav), mae: r1(adv), invalidated, intraday: exact, lastDay: lastDay && status === '進行中',
+    hi: days ? hi : null, lo: days ? lo : null, mfe: fav == null ? null : r1(Math.max(0, fav)), mae: adv == null ? null : r1(Math.max(0, adv)), invalidated, intraday: exact, day0, lastDay: lastDay && status === '進行中',
   };
 };
 const JJ = J.map(judge), M = JJ.filter(j => j.matured), S2 = M.filter(j => j.hit != null);
@@ -87,7 +104,7 @@ const dirRate = k => { const a = JJ.filter(x => x[k] != null); return { n: a.len
 const avg = a => a.length ? r1(a.reduce((s, v) => s + v, 0) / a.length) : null;
 const byInd = {};
 for (const j of M) for (const rz of j.reasons || []) { if (!rz.id) continue; (byInd[rz.id] ||= []).push(j); }
-const outcomes = Object.fromEntries(['成功', '失誤', '未達', '同日觸及', '進行中'].map(k => [k, JJ.filter(x => x.status === k).length]));
+const outcomes = Object.fromEntries(['成功', '失誤', '未達', '同日觸及', '第 0 天待確認', '進行中'].map(k => [k, JJ.filter(x => x.status === k).length]));
 const journal = {
   method: 'first-touch',
   total: JJ.length, matured: M.length, scored: S2.length, hitRate: rate(M), outcomes,
@@ -100,7 +117,7 @@ const journal = {
   byIndicator: Object.entries(byInd).map(([id, a]) => ({ id, name: config.indicators.find(d => d.id === id)?.name || id, n: a.filter(x => x.hit != null).length, hitRate: rate(a) })).sort((a, b) => b.n - a.n),
   recent: JJ.slice(-21).reverse().map(j => ({ date: j.date, bias: j.bias, confidence: j.confidence, price: j.price, summary: j.summary || '', horizonDays: j.horizonDays, endDate: j.endDate, target: j.target, invalidation: j.invalidation || null,
     status: j.status, resolvedAt: j.resolvedAt ?? null, daysToResolve: j.daysToResolve ?? null, matured: j.matured, ret7: j.ret7 ?? null, ret1: j.ret1 ?? null, ret3: j.ret3 ?? null,
-    mfe: j.mfe ?? null, mae: j.mae ?? null, hi: j.hi ?? null, lo: j.lo ?? null, hit: j.hit ?? null, invalidated: j.invalidated ?? null, intraday: j.intraday ?? null, lastDay: j.lastDay || undefined })),
+    mfe: j.mfe ?? null, mae: j.mae ?? null, hi: j.hi ?? null, lo: j.lo ?? null, hit: j.hit ?? null, invalidated: j.invalidated ?? null, intraday: j.intraday ?? null, day0: j.day0 ?? null, lastDay: j.lastDay || undefined })),
 };
 
 // ---------- 2) 指標信號表現（依每日快照的判讀區間） ----------

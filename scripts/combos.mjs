@@ -66,8 +66,14 @@ for (const c of COMBOS) {
   const conds = c.conds.map(([label, f, v]) => { let met = false; try { met = !!f(x); } catch {} return { label, met, value: v(x) }; });
   let since = null; if (conds.every(k => k.met)) { since = today; for (let i = dates.length - 2; i >= 0 && ok(dates[i]); i--) since = dates[i]; }
   const past = ev.filter(d => fwd(d, 30) != null);
+  // 本次進行中（2026-12-06 使用者核准）：最近一次事件若仍在成立中或未滿 30 天，列出成立以來的漲跌與最大跌幅（收盤價），避免只看小樣本歷史平均
+  const curD = ev.at(-1), curOn = curD && (conds.every(k => k.met) || fwd(curD, 30) == null);
+  let current = null;
+  if (curOn) { const i0 = di.get(curD), p0 = P.get(curD); let m = 0; for (let k = i0 + 1; k < dates.length; k++) m = Math.min(m, P.get(dates[k]) / p0 - 1);
+    current = { date: curD, price: Math.round(p0), days: dates.length - 1 - i0, ret: +((P.get(today) / p0 - 1) * 100).toFixed(1), maxDD: +(m * 100).toFixed(1) }; }
   out.push({ id: c.id, name: c.name, side: c.side, idea: c.idea, conds, met: conds.filter(k => k.met).length, total: conds.length, active: conds.every(k => k.met), since,
-    stats: { events: past.length, avg7: avg(past.map(d => fwd(d, 7))), avg30: avg(past.map(d => fwd(d, 30))), avg90: avg(past.map(d => fwd(d, 90))), up90: upR(past.map(d => fwd(d, 90))), mae30: avg(past.map(d => mae(d, 30))) },
+    stats: { events: past.length, avg7: avg(past.map(d => fwd(d, 7))), avg30: avg(past.map(d => fwd(d, 30))), avg90: avg(past.map(d => fwd(d, 90))), up90: upR(past.map(d => fwd(d, 90))), mae30: avg(past.map(d => mae(d, 30))), worst30: past.length ? +Math.min(...past.map(d => mae(d, 30))).toFixed(1) : null, small: past.length < 5 },
+    current,
     events: ev.map(d => ({ date: d, price: Math.round(P.get(d)), r30: fwd(d, 30) == null ? null : +fwd(d, 30).toFixed(1), r90: fwd(d, 90) == null ? null : +fwd(d, 90).toFixed(1) })) });
 }
 await writeFile(new URL('data/combos.json', ROOT), JSON.stringify({ generatedAt: new Date().toISOString(), date: today, from: all[0], base, combos: out,

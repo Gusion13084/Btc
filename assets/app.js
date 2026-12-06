@@ -547,7 +547,7 @@ function viewOverview() {
     <section class="pricebar">
       <div class="p">${usd(S.latest.btcPrice)}<small>BTC</small></div>
       ${chg != null ? `<span class="mono" style="color:${chg >= 0 ? 'var(--buy)' : 'var(--sell)'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>` : ''}
-      <span class="sub">快照 ${esc(S.latest.date)}・定稿於 ${twTime(S.latest.snapshotAt || S.latest.updatedAt)}</span>
+      <span class="sub">快照 ${esc(S.latest.date)}・定稿於 ${twTime(S.latest.snapshotAt || S.latest.updatedAt)}${S.latest.pending && S.latest.updatedAt && S.latest.updatedAt !== S.latest.snapshotAt ? `・數據更新於 ${twTime(S.latest.updatedAt)}（盤中，未寫入每日紀錄）` : ''}</span>
     </section>
     ${introHint()}
     <div class="ov-grid">
@@ -626,7 +626,9 @@ function comboCard(c) {
     <div class="combo-h"><b>${esc(c.name)}</b>${c.active ? `<span class="chip band buy">成立${c.since ? `・${esc(c.since.slice(5))} 起` : ''}</span>` : `<span class="chip">${c.met}/${c.total} 條件</span>`}</div>
     <p class="sub">${esc(c.idea)}</p>
     <ul class="combo-c">${c.conds.map(k => `<li class="${k.met ? 'ok' : ''}"><span>${k.met ? '✓' : '○'}</span>${esc(k.label)}<b class="mono">${esc(k.value)}</b></li>`).join('')}</ul>
-    <div class="combo-s"><span>歷史 ${st.events} 次</span><span>30 天 <b class="mono">${sgn(st.avg30)}</b></span><span>90 天 <b class="mono">${sgn(st.avg90)}</b>${st.up90 != null ? `（${st.up90}% 上漲）` : ''}</span><span>期間最大跌幅 <b class="mono">${sgn(st.mae30)}</b></span></div>
+    <div class="combo-s"><span>歷史 ${st.events} 次</span><span>30 天 <b class="mono">${sgn(st.avg30)}</b></span><span>90 天 <b class="mono">${sgn(st.avg90)}</b>${st.up90 != null ? `（${st.up90}% 上漲）` : ''}</span><span>30 天內最大跌幅：平均 <b class="mono">${sgn(st.mae30)}</b>・最差 <b class="mono">${sgn(st.worst30)}</b></span></div>
+    ${st.small ? `<p class="sub">⚠ 只有 ${st.events} 次樣本，僅供參考，不能當風險上限。</p>` : ''}
+    ${c.current ? `<div class="combo-s"><span>本次（${esc(c.current.date.slice(5))} 起・第 ${c.current.days} 天・$${(c.current.price / 1000).toFixed(1)}k）</span><span>目前 <b class="mono">${sgn(c.current.ret)}</b></span><span>成立以來最大跌幅 <b class="mono">${sgn(c.current.maxDD)}</b></span></div>` : ''}
     ${c.events?.length ? `<details><summary>歷次發生</summary><div class="combo-e">${c.events.map(e => `<span class="mono">${esc(e.date)} $${(e.price / 1000).toFixed(0)}k → 30 天 ${sgn(e.r30)}・90 天 ${sgn(e.r90)}</span>`).join('')}</div></details>` : ''}
   </article>`;
 }
@@ -725,7 +727,7 @@ function reviewCard() {
     </div>
     ${J.recent?.length ? `<h4>最近的判斷</h4><div class="tbl-wrap"><table><thead><tr><th>日期</th><th>短線偏向</th><th>信心</th><th>當時價格</th><th>期限</th><th>目標／失效</th><th>最大有利／不利</th><th>目前／到期漲跌</th><th>結果</th></tr></thead><tbody>
       ${J.recent.map(j => `<tr><td class="mono">${esc(j.date.slice(5))}</td><td><span class="chip band ${biasCls(j.bias)}">${esc(j.bias)}</span></td><td>${esc(j.confidence || '')}</td><td class="mono">${money(j.price)}</td><td class="mono">${j.horizonDays ?? R.horizonDays} 天</td><td class="mono">${lv(j)}</td><td class="mono">${j.mfe != null ? '+' + j.mfe + '%' : '—'} / ${j.mae != null ? '−' + j.mae + '%' : '—'}</td><td class="mono">${pct(j.ret7)}</td><td>${mark(j)}${j.invalidated && j.status !== '失誤' ? ' <span class="sub">之後碰到失效價</span>' : ''}</td></tr>`).join('')}</tbody></table></div>
-      <p class="sub">判定：用每日 K 線最高／最低價逐日檢查。偏多／偏空先碰到目標價＝成功、先碰到失效價＝失誤，期限內都沒碰到＝未達；中性在期限內沒碰到上下失效價＝成功。同一天兩邊都碰到無法分辨先後，不計入命中率。期限由每天的日報依判斷內容決定。</p>` : '<p class="sub">日報判斷從明天起開始記錄。</p>'}
+      <p class="sub">判定：用每日 K 線最高／最低價逐日檢查。偏多／偏空先碰到目標價＝成功、先碰到失效價＝失誤，期限內都沒碰到＝未達；中性在期限內沒碰到上下失效價＝成功。判斷當天只看日報快照之後的 1 小時 K（排除下判斷前已發生的高低點）。同一天兩邊都碰到無法分辨先後，不計入命中率。期限由每天的日報依判斷內容決定。</p>` : '<p class="sub">日報判斷從明天起開始記錄。</p>'}
     ${J.byIndicator?.length ? `<h4>被引用的指標</h4><p class="sub">${J.byIndicator.slice(0, 8).map(x => `${esc(x.name)} ${x.n} 次・命中 ${x.hitRate ?? '—'}%`).join('；')}</p>` : ''}
     ${sig.length ? `<h4>指標判讀區間之後 ${R.horizonDays} 天的表現</h4><div class="tbl-wrap"><table><thead><tr><th>指標</th><th>判讀區間</th><th>天數</th><th>平均漲跌</th><th>上漲比例</th></tr></thead><tbody>
       ${sig.map(x => `<tr><td>${esc(x.name)}</td><td><span class="chip band ${toneCls(x.tone)}">${esc(x.band)}</span></td><td class="mono">${x.n}</td><td class="mono">${x.avg7 > 0 ? '+' : ''}${x.avg7}%</td><td class="mono">${x.up7}%</td></tr>`).join('')}</tbody></table></div>
@@ -1240,7 +1242,7 @@ async function refresh(force = false) {
     if (tag && codeTag && tag !== codeTag) { location.reload(); return; }
     if (tag) codeTag = tag;
     const nl = await fetch('data/latest.json', { cache: 'no-store' }).then(r => r.json());
-    if (force || nl.snapshotAt !== S.latest?.snapshotAt || nl.date !== S.latest?.date) {
+    if (force || nl.snapshotAt !== S.latest?.snapshotAt || nl.date !== S.latest?.date || nl.updatedAt !== S.latest?.updatedAt) {
       const y = window.scrollY;
       await load();
       if (modal.hidden) { killCharts(); const v = views[location.hash.slice(1)] ? location.hash.slice(1) : 'overview'; views[v](); window.scrollTo(0, y); }

@@ -18,7 +18,11 @@ const START = '2017-01-01';   // 價格類歷史起點（均線需要約 471 天
 const WINDOW = 1460;          // 相對位置（百分位）視窗：近 4 年
 const BG_BUDGET = 10;         // BGeometrics 免費方案每小時 10 次、每天 15 次；每天第一次執行用滿 10 次，之後當天已抓過的會略過
 const args = process.argv.slice(2);
-const force = args.includes('--force'), fetchOnly = args.includes('--fetch-only');
+const force = args.includes('--force'), intraday = args.includes('--intraday');
+// 盤中更新（2026-12-06 使用者決定）：快照仍是每天上午一次；盤中只更新 latest.json 等數據，不寫入 history／封存／每日數據庫。
+// --intraday：今天已有快照、或不在台灣 10:00–16:00，就只更新數據；否則（上午快照失敗）照常建立快照。
+const taipeiHour = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
+let fetchOnly = args.includes('--fetch-only');
 const nowISO = new Date().toISOString();
 
 // ---------- 小工具 ----------
@@ -94,6 +98,13 @@ try {
   // 日線高低點（UTC 日 K：日期、最高、最低、收盤），供判斷檢討用盤中高低點計分；序列只增不刪
   await load('ohlc');
   S.ohlc = merge(S.ohlc, kraw.map(r => [isoDay(+r[0]), +r[2], +r[3], +r[4]]));
+  // 1 小時 K（UTC 整點：時間、最高、最低、收盤），判斷檢討用來計算判斷當天快照之後的高低點；Kraken 一次給最近 720 小時，序列只增不刪
+  await load('ohlc1h');
+  try {
+    const h = await getJSON('https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=60');
+    const hraw = Object.values(h.result).find(Array.isArray);
+    S.ohlc1h = merge(S.ohlc1h, hraw.map(r => [new Date(+r[0] * 1000).toISOString().slice(0, 13) + ':00Z', +r[2], +r[3], +r[4]]));
+  } catch (e) { console.warn('Kraken 1 小時 K 失敗（不影響快照）：', e.message); }
   try { const e = await getJSON('https://api.kraken.com/0/public/Ticker?pair=ETHUSD'); now.ethPrice = +Object.values(e.result)[0].c[0]; } catch {}
   setStatus('price', true);
 } catch (e) { setStatus('price', false, e.message); }
@@ -172,10 +183,12 @@ const BG = [
   ['whale', 'coins-addr-10K-1K-BTC', ['coinsAddr10K1KBtc'], 'bgaux'],
 ];
 const bgErr = { bgcore: [], bgaux: [] };
+// 盤中執行只用當天剩餘額度（每天上限 15 次，保留 1 次）；當天已抓成功的序列本來就會略過，不會重複消耗
+const BG_RUN = intraday ? Math.max(0, Math.min(BG_BUDGET, 14 - (meta._bgDay?.date === today ? meta._bgDay.calls : 0))) : BG_BUDGET;
 for (const [name, path, prefer, group] of BG) {
   await load(name);
   if (!force && meta[name]?.fetched === today && meta[name]?.ok) continue;
-  if (bgCalls >= BG_BUDGET) { bgErr[group].push(`${name}：本輪額度已用完，下一輪自動補抓`); continue; }
+  if (bgCalls >= BG_RUN) { bgErr[group].push(`${name}：本輪額度已用完，下一輪自動補抓`); continue; }
   const last = S[name].at(-1)?.[0];
   const from = last && S[name].length > 300 ? addDays(last, -3) : addDays(today, -(WINDOW + 40));
   try {
@@ -591,6 +604,10 @@ latest.arb = MK.arb;
 latest.events = upcomingEvents((await read('config/events.json', { events: [] })).events, nowISO, 8);
 latest.ethPrice = now.ethPrice ?? latest.ethPrice ?? null;
 
+if (intraday) {
+  const hasSnap = (await read('data/history.json', [])).some(h => h.date === today);
+  fetchOnly = hasSnap || taipeiHour < 10 || taipeiHour >= 16;
+}
 if (fetchOnly) {
   latest.pending = true;
   await write('data/latest.json', latest);
