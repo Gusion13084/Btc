@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-06T02:10:17.384Z",
+ "generatedAt": "2026-12-06T07:12:21.143Z",
  "date": "2026-12-06",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
-  "total": 16,
+  "total": 17,
   "matured": 16,
   "scored": 16,
   "hitRate": 62.5,
@@ -13,7 +13,8 @@
    "失誤": 4,
    "未達": 2,
    "同日觸及": 0,
-   "進行中": 0
+   "第 0 天待確認": 0,
+   "進行中": 1
   },
   "invalidatedRate": 31.3,
   "byBias": {
@@ -65,7 +66,7 @@
   "direction": {
    "d1": {
     "n": 10,
-    "rate": 60
+    "rate": 70
    },
    "d3": {
     "n": 8,
@@ -77,7 +78,7 @@
    }
   },
   "avgMfe": 15.1,
-  "avgMae": 3.3,
+  "avgMae": 2.9,
   "avgDaysToResolve": 2.4,
   "byIndicator": [
    {
@@ -155,6 +156,35 @@
   ],
   "recent": [
    {
+    "date": "2026-12-06",
+    "bias": "偏多",
+    "confidence": "低",
+    "price": 43710,
+    "summary": "清算翻為偏上、空方擁擠，3 天內反彈掃 45,600",
+    "horizonDays": 3,
+    "endDate": "2026-12-09",
+    "target": 45600,
+    "invalidation": {
+     "above": null,
+     "below": 41400
+    },
+    "status": "進行中",
+    "resolvedAt": null,
+    "daysToResolve": null,
+    "matured": false,
+    "ret7": -0.6,
+    "ret1": null,
+    "ret3": null,
+    "mfe": 1.8,
+    "mae": 0.7,
+    "hi": 44516.4,
+    "lo": 43382.9,
+    "hit": null,
+    "invalidated": false,
+    "intraday": true,
+    "day0": "hourly"
+   },
+   {
     "date": "2026-12-05",
     "bias": "偏空",
     "confidence": "低",
@@ -171,16 +201,17 @@
     "resolvedAt": "2026-12-05",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": 0.1,
-    "ret1": 0.1,
+    "ret7": -0.6,
+    "ret1": -0.6,
     "ret3": null,
     "mfe": 6.8,
-    "mae": 5.7,
-    "hi": 46172.3,
+    "mae": 3.9,
+    "hi": 45362.7,
     "lo": 40702.6,
     "hit": true,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-12-04",
@@ -199,16 +230,17 @@
     "resolvedAt": "2026-12-04",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": -16.5,
+    "ret7": -17.1,
     "ret1": -17.8,
     "ret3": null,
     "mfe": 22.3,
-    "mae": 2.2,
-    "hi": 53518.3,
+    "mae": 0.5,
+    "hi": 52618.4,
     "lo": 40702.6,
     "hit": true,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-12-03",
@@ -227,16 +259,17 @@
     "resolvedAt": "2026-12-03",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": -26.6,
+    "ret7": -27.1,
     "ret1": -23.7,
-    "ret3": -26.6,
+    "ret3": -27.1,
     "mfe": 31.6,
     "mae": 0,
-    "hi": 59557.2,
+    "hi": 59377.4,
     "lo": 40702.6,
     "hit": true,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-12-02",
@@ -255,7 +288,7 @@
     "resolvedAt": "2026-12-03",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": -26.7,
+    "ret7": -27.2,
     "ret1": -11.5,
     "ret3": -27.8,
     "mfe": 31.7,
@@ -264,7 +297,8 @@
     "lo": 40702.6,
     "hit": true,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-12-01",
@@ -292,7 +326,8 @@
     "lo": 40702.6,
     "hit": false,
     "invalidated": true,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-30",
@@ -320,7 +355,8 @@
     "lo": 40702.6,
     "hit": false,
     "invalidated": true,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-29",
@@ -348,7 +384,8 @@
     "lo": 57756.5,
     "hit": false,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-28",
@@ -376,7 +413,8 @@
     "lo": 42500,
     "hit": true,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-27",
@@ -404,7 +442,8 @@
     "lo": 42500,
     "hit": false,
     "invalidated": true,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-26",
@@ -432,7 +471,8 @@
     "lo": 57756.5,
     "hit": true,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-25",
@@ -460,7 +500,8 @@
     "lo": 57210.7,
     "hit": false,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-24",
@@ -488,7 +529,8 @@
     "lo": 57210.7,
     "hit": true,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-23",
@@ -516,7 +558,8 @@
     "lo": 57210.7,
     "hit": true,
     "invalidated": true,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-22",
@@ -544,7 +587,8 @@
     "lo": 57210.7,
     "hit": true,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-21",
@@ -572,7 +616,8 @@
     "lo": 55100,
     "hit": false,
     "invalidated": true,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    },
    {
     "date": "2026-11-20",
@@ -600,7 +645,8 @@
     "lo": 55100,
     "hit": true,
     "invalidated": false,
-    "intraday": true
+    "intraday": true,
+    "day0": "hourly"
    }
   ]
  },
@@ -683,7 +729,7 @@
    "band": "避險升溫",
    "tone": "buy",
    "n": 10,
-   "avg7": -9.8,
+   "avg7": -9.9,
    "up7": 10
   },
   {
@@ -701,7 +747,7 @@
    "band": "偏低",
    "tone": "neutral",
    "n": 10,
-   "avg7": -9.8,
+   "avg7": -9.9,
    "up7": 10
   },
   {
@@ -719,7 +765,7 @@
    "band": "偏低",
    "tone": "neutral",
    "n": 14,
-   "avg7": -8.4,
+   "avg7": -8.5,
    "up7": 7.1
   },
   {
@@ -737,7 +783,7 @@
    "band": "走弱",
    "tone": "warn",
    "n": 7,
-   "avg7": -13.2,
+   "avg7": -13.3,
    "up7": 14.3
   },
   {
@@ -800,7 +846,7 @@
     "band": "避險升溫",
     "tone": "buy",
     "n": 10,
-    "avg7": -9.8,
+    "avg7": -9.9,
     "up7": 10,
     "agree": false
    },
@@ -810,7 +856,7 @@
     "band": "走弱",
     "tone": "warn",
     "n": 7,
-    "avg7": -13.2,
+    "avg7": -13.3,
     "up7": 14.3,
     "agree": true
    },
@@ -828,12 +874,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 2.814,
+  "multiple": 2.798,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 42,
-  "spotWeight": 84.5,
-  "price": 43710
+  "drawdownNow": 42.3,
+  "spotWeight": 84.4,
+  "price": 43427
  },
  "ledger": [
   {
