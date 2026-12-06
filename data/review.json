@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-05T02:10:25.361Z",
- "date": "2026-12-05",
+ "generatedAt": "2026-12-06T02:10:17.384Z",
+ "date": "2026-12-06",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
-  "total": 15,
-  "matured": 15,
-  "scored": 15,
-  "hitRate": 60,
+  "total": 16,
+  "matured": 16,
+  "scored": 16,
+  "hitRate": 62.5,
   "outcomes": {
-   "成功": 9,
+   "成功": 10,
    "失誤": 4,
    "未達": 2,
    "同日觸及": 0,
    "進行中": 0
   },
-  "invalidatedRate": 33.3,
+  "invalidatedRate": 31.3,
   "byBias": {
    "偏空": {
-    "n": 8,
-    "hitRate": 75
+    "n": 9,
+    "hitRate": 77.8
    },
    "中性": {
     "n": 6,
@@ -32,8 +32,8 @@
   },
   "byConfidence": {
    "低": {
-    "n": 14,
-    "hitRate": 64.3
+    "n": 15,
+    "hitRate": 66.7
    },
    "中": {
     "n": 1,
@@ -50,8 +50,8 @@
     "hitRate": 75
    },
    "3 天": {
-    "n": 4,
-    "hitRate": 50
+    "n": 5,
+    "hitRate": 60
    },
    "6 天": {
     "n": 2,
@@ -64,27 +64,27 @@
   },
   "direction": {
    "d1": {
-    "n": 9,
-    "rate": 66.7
+    "n": 10,
+    "rate": 60
    },
    "d3": {
-    "n": 7,
-    "rate": 71.4
+    "n": 8,
+    "rate": 75
    },
    "horizon": {
     "n": 6,
     "rate": 66.7
    }
   },
-  "avgMfe": 15,
-  "avgMae": 3,
-  "avgDaysToResolve": 2.5,
+  "avgMfe": 15.1,
+  "avgMae": 3.3,
+  "avgDaysToResolve": 2.4,
   "byIndicator": [
    {
     "id": "liq",
     "name": "多空清算",
-    "n": 15,
-    "hitRate": 60
+    "n": 16,
+    "hitRate": 62.5
    },
    {
     "id": "etf_flow",
@@ -95,8 +95,14 @@
    {
     "id": "news",
     "name": "news",
-    "n": 10,
-    "hitRate": 60
+    "n": 11,
+    "hitRate": 63.6
+   },
+   {
+    "id": "dxy",
+    "name": "美元指數（估算）",
+    "n": 9,
+    "hitRate": 77.8
    },
    {
     "id": "lsr",
@@ -105,21 +111,15 @@
     "hitRate": 37.5
    },
    {
-    "id": "dxy",
-    "name": "美元指數（估算）",
-    "n": 8,
-    "hitRate": 75
-   },
-   {
     "id": "combo",
     "name": "combo",
-    "n": 6,
-    "hitRate": 66.7
+    "n": 7,
+    "hitRate": 71.4
    },
    {
     "id": "ex_netflow",
     "name": "交易所 7 日淨流量",
-    "n": 3,
+    "n": 4,
     "hitRate": 100
    },
    {
@@ -145,9 +145,43 @@
     "name": "10 年期實質利率",
     "n": 1,
     "hitRate": 100
+   },
+   {
+    "id": "fundapr",
+    "name": "資金費率年化（即時）",
+    "n": 1,
+    "hitRate": 100
    }
   ],
   "recent": [
+   {
+    "date": "2026-12-05",
+    "bias": "偏空",
+    "confidence": "低",
+    "price": 43667,
+    "summary": "清算偏下、交易所流入，3 天內再探 41,800",
+    "horizonDays": 3,
+    "endDate": "2026-12-08",
+    "target": 41800,
+    "invalidation": {
+     "above": 47000,
+     "below": null
+    },
+    "status": "成功",
+    "resolvedAt": "2026-12-05",
+    "daysToResolve": 0,
+    "matured": true,
+    "ret7": 0.1,
+    "ret1": 0.1,
+    "ret3": null,
+    "mfe": 6.8,
+    "mae": 5.7,
+    "hi": 46172.3,
+    "lo": 40702.6,
+    "hit": true,
+    "invalidated": false,
+    "intraday": true
+   },
    {
     "date": "2026-12-04",
     "bias": "偏空",
@@ -165,13 +199,13 @@
     "resolvedAt": "2026-12-04",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": -16.6,
-    "ret1": -16.6,
+    "ret7": -16.5,
+    "ret1": -17.8,
     "ret3": null,
-    "mfe": 18.8,
+    "mfe": 22.3,
     "mae": 2.2,
     "hi": 53518.3,
-    "lo": 42500,
+    "lo": 40702.6,
     "hit": true,
     "invalidated": false,
     "intraday": true
@@ -193,13 +227,13 @@
     "resolvedAt": "2026-12-03",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": -26.7,
+    "ret7": -26.6,
     "ret1": -23.7,
-    "ret3": null,
-    "mfe": 28.6,
+    "ret3": -26.6,
+    "mfe": 31.6,
     "mae": 0,
     "hi": 59557.2,
-    "lo": 42500,
+    "lo": 40702.6,
     "hit": true,
     "invalidated": false,
     "intraday": true
@@ -223,11 +257,11 @@
     "matured": true,
     "ret7": -26.7,
     "ret1": -11.5,
-    "ret3": -26.7,
-    "mfe": 28.7,
+    "ret3": -27.8,
+    "mfe": 31.7,
     "mae": 1.8,
     "hi": 60682.3,
-    "lo": 42500,
+    "lo": 40702.6,
     "hit": true,
     "invalidated": false,
     "intraday": true
@@ -249,13 +283,13 @@
     "resolvedAt": "2026-12-03",
     "daysToResolve": 2,
     "matured": true,
-    "ret7": -26.6,
+    "ret7": -27.7,
     "ret1": -1,
     "ret3": -23.6,
     "mfe": null,
     "mae": null,
     "hi": 61457.4,
-    "lo": 42500,
+    "lo": 40702.6,
     "hit": false,
     "invalidated": true,
     "intraday": true
@@ -277,13 +311,13 @@
     "resolvedAt": "2026-12-03",
     "daysToResolve": 3,
     "matured": true,
-    "ret7": -27.1,
+    "ret7": -28.1,
     "ret1": -0.4,
     "ret3": -11.9,
     "mfe": null,
     "mae": null,
     "hi": 61457.4,
-    "lo": 42500,
+    "lo": 40702.6,
     "hit": false,
     "invalidated": true,
     "intraday": true
@@ -594,9 +628,9 @@
    "name": "恐懼貪婪指數",
    "band": "極度恐懼",
    "tone": "buy",
-   "n": 16,
-   "avg7": -7.3,
-   "up7": 6.3
+   "n": 17,
+   "avg7": -8.5,
+   "up7": 5.9
   },
   {
    "id": "dvol",
@@ -612,9 +646,9 @@
    "name": "DVOL 隱含波動率",
    "band": "正常",
    "tone": "neutral",
-   "n": 19,
-   "avg7": -8,
-   "up7": 5.3
+   "n": 20,
+   "avg7": -9.1,
+   "up7": 5
   },
   {
    "id": "skew",
@@ -630,9 +664,9 @@
    "name": "期權偏斜（約 30 天 ±10%）",
    "band": "恐慌避險",
    "tone": "buy",
-   "n": 14,
-   "avg7": -8.6,
-   "up7": 7.1
+   "n": 15,
+   "avg7": -9.9,
+   "up7": 6.7
   },
   {
    "id": "pcr",
@@ -648,9 +682,9 @@
    "name": "Put/Call 未平倉比",
    "band": "避險升溫",
    "tone": "buy",
-   "n": 9,
-   "avg7": -7.8,
-   "up7": 11.1
+   "n": 10,
+   "avg7": -9.8,
+   "up7": 10
   },
   {
    "id": "basis",
@@ -666,9 +700,9 @@
    "name": "期現價差年化（基差）",
    "band": "偏低",
    "tone": "neutral",
-   "n": 9,
-   "avg7": -7.8,
-   "up7": 11.1
+   "n": 10,
+   "avg7": -9.8,
+   "up7": 10
   },
   {
    "id": "fundapr",
@@ -684,27 +718,27 @@
    "name": "資金費率年化（即時）",
    "band": "偏低",
    "tone": "neutral",
-   "n": 13,
-   "avg7": -6.9,
-   "up7": 7.7
+   "n": 14,
+   "avg7": -8.4,
+   "up7": 7.1
   },
   {
    "id": "cbprem",
    "name": "Coinbase 溢價",
    "band": "中性",
    "tone": "neutral",
-   "n": 24,
-   "avg7": -8.9,
-   "up7": 4.2
+   "n": 25,
+   "avg7": -9.7,
+   "up7": 4
   },
   {
    "id": "nasdaq",
    "name": "那斯達克 30 日漲跌",
    "band": "走弱",
    "tone": "warn",
-   "n": 6,
-   "avg7": -10.7,
-   "up7": 16.7
+   "n": 7,
+   "avg7": -13.2,
+   "up7": 14.3
   },
   {
    "id": "nasdaq",
@@ -725,9 +759,9 @@
     "name": "恐懼貪婪指數",
     "band": "極度恐懼",
     "tone": "buy",
-    "n": 16,
-    "avg7": -7.3,
-    "up7": 6.3,
+    "n": 17,
+    "avg7": -8.5,
+    "up7": 5.9,
     "agree": false
    },
    {
@@ -755,9 +789,9 @@
     "name": "期權偏斜（約 30 天 ±10%）",
     "band": "恐慌避險",
     "tone": "buy",
-    "n": 14,
-    "avg7": -8.6,
-    "up7": 7.1,
+    "n": 15,
+    "avg7": -9.9,
+    "up7": 6.7,
     "agree": false
    },
    {
@@ -765,9 +799,9 @@
     "name": "Put/Call 未平倉比",
     "band": "避險升溫",
     "tone": "buy",
-    "n": 9,
-    "avg7": -7.8,
-    "up7": 11.1,
+    "n": 10,
+    "avg7": -9.8,
+    "up7": 10,
     "agree": false
    },
    {
@@ -775,9 +809,9 @@
     "name": "那斯達克 30 日漲跌",
     "band": "走弱",
     "tone": "warn",
-    "n": 6,
-    "avg7": -10.7,
-    "up7": 16.7,
+    "n": 7,
+    "avg7": -13.2,
+    "up7": 14.3,
     "agree": true
    },
    {
@@ -794,12 +828,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 2.811,
-  "maxDrawdown": 42,
+  "multiple": 2.814,
+  "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
   "drawdownNow": 42,
   "spotWeight": 84.5,
-  "price": 43667
+  "price": 43710
  },
  "ledger": [
   {
@@ -859,16 +893,7 @@
    "target": 85
   }
  ],
- "ledgerChanges": [
-  {
-   "change": "新增",
-   "date": "2026-12-04",
-   "type": "buy",
-   "label": "第三批・深度加碼",
-   "price": 45433,
-   "target": 85
-  }
- ],
+ "ledgerChanges": [],
  "changeLog": [
   {
    "date": "2026-12-05",
