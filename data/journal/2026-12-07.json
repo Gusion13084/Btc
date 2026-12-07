@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-07",
+ "snapshotAt": "2026-12-07T02:07:55.689Z",
+ "price": 46676,
+ "bias": "偏多",
+ "confidence": "低",
+ "horizonDays": 2,
+ "horizonReason": "判斷是 FOMC 前先往上掃 48,000–48,250 空單清算區的短線掃單，12/10 凌晨升息決議後局面會改變",
+ "target": {
+  "price": 48300
+ },
+ "cycleCall": "週期指數 7.1、MVRV Z 0.22、價格低於 50 週均線 36%，已在深度低估底部區，但新資金與交易所籌碼未止血，底部時點未確認",
+ "summary": "空單擁擠、清算偏上，FOMC 前反彈掃 48,300",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "liqSnap ±5% 多單 0.84 億、空單 4.17 億、多空比 0.20；上方 48,250 空單區 1.36 億（+3.0%）",
+   "claim": "上方空單遠多於下方多單，短線較可能先往上掃空單清算區"
+  },
+  {
+   "id": "fundapr",
+   "value": "Deribit 資金費率年化 -25.2%、OKX 3.19%；基差由 -0.56% 回到 +0.06%",
+   "claim": "空方付費、多方不擁擠，衍生品結構有利空單回補"
+  },
+  {
+   "id": "news",
+   "value": "OpenAI 與 Anthropic 聯合聲明淡化密碼學弱點的立即威脅，BTC 12/06 反彈約 8%",
+   "claim": "本輪暴跌主因的量子／AI 恐慌降溫，提供空單回補的催化劑"
+  }
+ ],
+ "invalidation": {
+  "above": null,
+  "below": 44000
+ },
+ "liqSnap": {
+  "at": "2026-12-07T02:10:58.282Z",
+  "price": 46853,
+  "near5": {
+   "long": 0.84,
+   "short": 4.17,
+   "ratio": 0.2
+  },
+  "near10": {
+   "long": 4.87,
+   "short": 6.49,
+   "ratio": 0.75
+  },
+  "h24": {
+   "long": 0.61,
+   "short": 1.67
+  },
+  "longZones": [
+   {
+    "price": 42250,
+    "usd": 1.07,
+    "dist": -9.8
+   },
+   {
+    "price": 39750,
+    "usd": 1.03,
+    "dist": -15.2
+   },
+   {
+    "price": 42500,
+    "usd": 0.89,
+    "dist": -9.3
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 48250,
+    "usd": 1.36,
+    "dist": 3
+   },
+   {
+    "price": 48000,
+    "usd": 0.69,
+    "dist": 2.4
+   },
+   {
+    "price": 53000,
+    "usd": 0.68,
+    "dist": 13.1
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 1,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "偏空"
+  }
+ },
+ "system": {
+  "decision": "執行第三批・深度加碼（第 4/7 天）",
+  "floor": 85,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "OpenAI 與 Anthropic 聯合聲明淡化量子／AI 破解疑慮，BTC 反彈約 8%",
+   "source": "Motley Fool",
+   "date": "2026-12-06",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/06/crypto-market-today-dec-6-crypto-rally-as-openai-and-anthropic-calm-crypto-security-fears/",
+   "impact": "偏多",
+   "note": "本輪暴跌主因降溫，觸發空單回補"
+  },
+  {
+   "title": "BTC 一度跌至約 40,700，逾 20 億美元多單爆倉，逾 32,000 BTC 轉入 Binance",
+   "source": "Crypto Briefing",
+   "date": "2026-12-06",
+   "url": "https://cryptobriefing.com/bitcoin-reclaims-46000-quantum-scare",
+   "impact": "偏空",
+   "note": "大量轉入交易所代表潛在賣壓仍在"
+  },
+  {
+   "title": "美國現貨 BTC ETF 單週淨流出 18 億美元，連續第 5 週流出",
+   "source": "COINOTAG",
+   "date": "2026-12-06",
+   "url": "https://en.coinotag.com/bitcoin-etf-outflows-1-80b-second-largest-week-ibit",
+   "impact": "偏空",
+   "note": "機構新資金仍在撤出"
+  },
+  {
+   "title": "Strategy 帳面虧損約 270 億美元，Trump Media 遭保證金追繳、Metaplanet 可能賣出最多 15% 持幣",
+   "source": "BigGo Finance",
+   "date": "2026-12-05",
+   "url": "https://finance.biggo.com/news/ebf3075d-91c2-40c7-ac63-d2fe229ee64d",
+   "impact": "偏空",
+   "note": "持幣公司壓力升高，可能帶來額外賣壓"
+  },
+  {
+   "title": "市場預期 Fed 12/09 升息 1 碼",
+   "source": "Motley Fool",
+   "date": "2026-12-06",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/06/crypto-market-today-dec-6-crypto-rally-as-openai-and-anthropic-calm-crypto-security-fears/",
+   "impact": "偏空",
+   "note": "升息與實質利率上升是總經逆風，事件前後波動放大"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1Q2P6kHxxVlVZvf4J6KeIAyLJIAI94Sj27xMLW-TFqUg/edit?usp=drivesdk"
+}
