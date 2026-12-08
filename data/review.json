@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-08T02:10:04.221Z",
+ "generatedAt": "2026-12-08T03:39:54.884Z",
  "date": "2026-12-08",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
-  "total": 18,
+  "total": 19,
   "matured": 18,
   "scored": 18,
   "hitRate": 66.7,
@@ -14,7 +14,7 @@
    "未達": 2,
    "同日觸及": 0,
    "第 0 天待確認": 0,
-   "進行中": 0
+   "進行中": 1
   },
   "invalidatedRate": 33.3,
   "byBias": {
@@ -166,6 +166,35 @@
   ],
   "recent": [
    {
+    "date": "2026-12-08",
+    "bias": "偏空",
+    "confidence": "低",
+    "price": 46922,
+    "summary": "交易所大量流入、ETF 續流出，FOMC 後下探 43,000",
+    "horizonDays": 4,
+    "endDate": "2026-12-12",
+    "target": 43000,
+    "invalidation": {
+     "above": 50500,
+     "below": null
+    },
+    "status": "進行中",
+    "resolvedAt": null,
+    "daysToResolve": null,
+    "matured": false,
+    "ret7": 0,
+    "ret1": null,
+    "ret3": null,
+    "mfe": 0.9,
+    "mae": 0.1,
+    "hi": 46962.6,
+    "lo": 46520.9,
+    "hit": null,
+    "invalidated": false,
+    "intraday": true,
+    "day0": "hourly"
+   },
+   {
     "date": "2026-12-07",
     "bias": "偏多",
     "confidence": "低",
@@ -211,7 +240,7 @@
     "resolvedAt": "2026-12-06",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": 7.3,
+    "ret7": 7.4,
     "ret1": 8.4,
     "ret3": null,
     "mfe": 11.5,
@@ -918,7 +947,7 @@
   "maxDrawdownAt": "2026-12-05",
   "drawdownNow": 38.4,
   "spotWeight": 85.4,
-  "price": 46922
+  "price": 46929
  },
  "ledger": [
   {
