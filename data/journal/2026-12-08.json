@@ -1,0 +1,175 @@
+{
+ "date": "2026-12-08",
+ "snapshotAt": "2026-12-08T02:07:45.260Z",
+ "price": 46922,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 4,
+ "horizonReason": "FOMC（12/10 03:00）與 CPI（12/10 21:30）集中波動，下探要等事件消化後才明朗，給到事件後一天",
+ "target": {
+  "price": 43000
+ },
+ "cycleCall": "週期指數 8.2 深度低估、價格低於 50 週均線 36%，處於分批建倉期但空頭趨勢未結束",
+ "summary": "交易所大量流入、ETF 續流出，FOMC 後下探 43,000",
+ "reasons": [
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流入 61,256 BTC（一年 99.3 百分位）",
+   "claim": "空頭中大量轉入交易所代表賣壓，支持下探"
+  },
+  {
+   "id": "etf_flow",
+   "value": "ETF 近 30 日 -116,730 BTC（上市以來 0% 百分位）、穩定幣 30 天 -3.7%",
+   "claim": "新資金未止血，反彈缺乏買盤延續"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 30 天 +2.57%、實質利率 30 天 +26 基點，FOMC 預期升息",
+   "claim": "總經逆風，事件後偏空壓力延續"
+  },
+  {
+   "id": "liq",
+   "value": "±5% 多 3.01 億/空 3.06 億、比 0.98；±10% 多 8.37 億/空 5.88 億、比 1.42，下方 42,500–43,000 多單密集",
+   "claim": "±5% 平衡但 ±10% 下方多單較多，43,000 為下掃磁吸點"
+  },
+  {
+   "id": "news",
+   "value": "美國現貨 BTC ETF 連續 6 週淨流出，單週 18 億美元",
+   "claim": "機構資金撤出仍未停止"
+  }
+ ],
+ "invalidation": {
+  "above": 50500,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-08T02:10:01.979Z",
+  "price": 47041,
+  "near5": {
+   "long": 3.01,
+   "short": 3.06,
+   "ratio": 0.98
+  },
+  "near10": {
+   "long": 8.37,
+   "short": 5.88,
+   "ratio": 1.42
+  },
+  "h24": {
+   "long": 0.87,
+   "short": 1
+  },
+  "longZones": [
+   {
+    "price": 42500,
+    "usd": 1.11,
+    "dist": -9.7
+   },
+   {
+    "price": 43000,
+    "usd": 1.02,
+    "dist": -8.6
+   },
+   {
+    "price": 42750,
+    "usd": 1,
+    "dist": -9.1
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 49000,
+    "usd": 1.31,
+    "dist": 4.2
+   },
+   {
+    "price": 52500,
+    "usd": 0.89,
+    "dist": 11.6
+   },
+   {
+    "price": 49250,
+    "usd": 0.88,
+    "dist": 4.7
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 1,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "偏空"
+  }
+ },
+ "system": {
+  "decision": "執行第三批・深度加碼（第 5/7 天）",
+  "floor": 85,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "美國現貨 BTC ETF 截至 12/4 當週淨流出約 18 億美元，連續第 6 週流出",
+   "source": "StockAnalysis",
+   "date": "2026-12-07",
+   "url": "https://stockanalysis.com/news/bitcoin-etf-outflows-first-week-december-2026/",
+   "impact": "偏空",
+   "note": "機構新資金仍在撤出"
+  },
+  {
+   "title": "市場預期 Fed 12/9 升息 1 碼至 4.00–4.25%，CME 定價約 95%",
+   "source": "CryptoTicker",
+   "date": "2026-12-07",
+   "url": "https://cryptoticker.io/en/crypto-market-december-7-2026/",
+   "impact": "偏空",
+   "note": "美元與實質利率可能續強"
+  },
+  {
+   "title": "Strategy 買入 500 BTC，持倉 853,000 BTC，賣股資金主要用於回購 STRC",
+   "source": "SEC 8-K",
+   "date": "2026-12-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526488929/mstr-20261207.htm",
+   "impact": "中性",
+   "note": "最大企業買家買量極小，對現貨支撐有限"
+  },
+  {
+   "title": "BlackRock、Coinbase、Fidelity 等 9 家機構支持優先推動抗量子簽章",
+   "source": "Bitcoin Sistemi",
+   "date": "2026-12-07",
+   "url": "https://en.bitcoinsistemi.com/live/live-december-7-2026-bitcoin-and-crypto-news-daily-highlights/",
+   "impact": "偏多",
+   "note": "降低量子破解疑慮這個暴跌導火線"
+  },
+  {
+   "title": "43,079 BTC 沉睡 7 年以上古老籌碼 4 天內移動",
+   "source": "Bitcoin Sistemi（Kairos Research）",
+   "date": "2026-12-07",
+   "url": "https://en.bitcoinsistemi.com/live/live-december-7-2026-bitcoin-and-crypto-news-daily-highlights/",
+   "impact": "偏空",
+   "note": "潛在賣壓，與交易所大量流入同向"
+  },
+  {
+   "title": "阿布達比金融監管機構在資安事件後調查 Binance",
+   "source": "Bitcoin Sistemi",
+   "date": "2026-12-07",
+   "url": "https://en.bitcoinsistemi.com/live/live-december-7-2026-bitcoin-and-crypto-news-daily-highlights/",
+   "impact": "偏空",
+   "note": "最大交易所監管與資安風險"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1FxMKqNJTIPkIc3ytbGfDfw1xzX9mqChDPRa46j1mSXg/edit"
+}
