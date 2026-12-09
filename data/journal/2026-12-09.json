@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-09",
+ "snapshotAt": "2026-12-09T02:07:50.839Z",
+ "price": 47640,
+ "bias": "偏多",
+ "confidence": "低",
+ "horizonDays": 2,
+ "horizonReason": "FOMC（12/10 03:00）與 CPI（12/10 21:30）都在 2 天內，往上掃 49,000 空單清算區屬快速走勢，事件後未發生即視為錯誤",
+ "target": {
+  "price": 49000
+ },
+ "cycleCall": "週期指數 8.5 深度低估、MVRV Z 0.20、價格低於 50 週均線 34.8%，處於底部區分批建倉期，但交易所轉入與 ETF 流出顯示空頭未走完",
+ "summary": "清算偏上、槓桿降溫，事件波動中先掃 49,000",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多 3.53 億／空 4.79 億、比 0.74；±10% 比 0.80；上方 49,000 空單 1.53 億（+3.0%）",
+   "claim": "上方空單較多且較近，短線較可能先往上掃"
+  },
+  {
+   "id": "leverage",
+   "value": "資金費率年化 1.03%、本期 -0.0007%、基差 1.07%、OI 較 90 日高點 -45.8%、Aave 借款 7 天 -17.3%",
+   "claim": "多頭槓桿已去化，向上擠空燃料多於向下多殺多"
+  },
+  {
+   "id": "news",
+   "value": "美國現貨 BTC ETF 12/7 淨流入 2.14 億美元結束連 3 日流出；9 家機構承諾 1,500 萬美元處理量子風險",
+   "claim": "新資金單日止血、量子恐慌降溫，支持短線反彈（不支持趨勢反轉）"
+  }
+ ],
+ "invalidation": {
+  "above": null,
+  "below": 45200
+ },
+ "liqSnap": {
+  "at": "2026-12-09T02:10:11.968Z",
+  "price": 47559,
+  "near5": {
+   "long": 3.53,
+   "short": 4.79,
+   "ratio": 0.74
+  },
+  "near10": {
+   "long": 7.76,
+   "short": 9.73,
+   "ratio": 0.8
+  },
+  "h24": {
+   "long": 0.54,
+   "short": 0.38
+  },
+  "longZones": [
+   {
+    "price": 43000,
+    "usd": 1.35,
+    "dist": -9.6
+   },
+   {
+    "price": 42750,
+    "usd": 1.32,
+    "dist": -10.1
+   },
+   {
+    "price": 45750,
+    "usd": 1.27,
+    "dist": -3.8
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 49000,
+    "usd": 1.53,
+    "dist": 3
+   },
+   {
+    "price": 49250,
+    "usd": 1.17,
+    "dist": 3.6
+   },
+   {
+    "price": 52000,
+    "usd": 0.92,
+    "dist": 9.3
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 1,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "偏空"
+  }
+ },
+ "system": {
+  "decision": "執行第三批・深度加碼（第 6/7 天）",
+  "floor": 85,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "Strategy 上週只買 500 BTC，賣股 3.197 億美元多數用於買回 STRC 特別股",
+   "source": "SEC 8-K",
+   "date": "2026-12-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526488929/mstr-20261207.htm",
+   "impact": "偏空",
+   "note": "最大企業買家募資轉向護特別股，現貨買盤轉弱"
+  },
+  {
+   "title": "美國現貨 BTC ETF 12/7 淨流入 2.14 億美元，結束連 3 日流出",
+   "source": "PrimeXBT（引 Farside）",
+   "date": "2026-12-08",
+   "url": "https://primexbt.com/news/us-spot-bitcoin-etfs-draw-214-0m-in-inflows-as-fbtc-offsets-ibit-and-msbt-exits/",
+   "impact": "偏多",
+   "note": "新資金單日止血，但 30 日累計仍處極端流出"
+  },
+  {
+   "title": "Bitcoin Security Consortium 承諾 3 年 1,500 萬美元研發抗量子簽章",
+   "source": "The Library",
+   "date": "2026-12-08",
+   "url": "https://thelibraryestate.com/cryptocurrency-markets-global-crypto-morning-brief-bitcoin-holds-near-47800-in-choppy-asia-trading-as-coinbase-and-the-bitcoin-security-consortium-put-real-money-behind-the-post-quantum-f/",
+   "impact": "偏多",
+   "note": "回應 NSA 警告引發的拋售主因，降低恐慌延續"
+  },
+  {
+   "title": "SEC 提案讓券商更容易保管加密資產、穩定幣與代幣化證券",
+   "source": "The Motley Fool",
+   "date": "2026-12-08",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/crypto-market-today-dec-8-bitcoin-holds-near-usd47-000-as-sec-unveils-major-crypto-proposal/",
+   "impact": "偏多",
+   "note": "長期擴大傳統通路，短線影響有限"
+  },
+  {
+   "title": "市場定價 12/9 FOMC 約 95% 機率升息 1 碼至 4.00–4.25%",
+   "source": "Business Today",
+   "date": "2026-12-09",
+   "url": "https://www.businesstoday.in/technology/news/story/bitcoin-crashes-46-ethereum-51-in-2026-is-crypto-losing-its-appeal-as-an-alternative-asset-572020-2026-12-09",
+   "impact": "偏空",
+   "note": "升息延續美元與實質利率壓力，點陣圖偏鷹風險"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1WOPTleq_U0mGIsPNHrQ0EnaVID2v9RQQdeB3lOoSPOw/edit"
+}
