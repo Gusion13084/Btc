@@ -8077,5 +8077,260 @@
     "via": "index"
    }
   ]
+ },
+ {
+  "date": "2026-12-09",
+  "btcPrice": 47640,
+  "cbs": 17,
+  "cts": 0,
+  "cbsConfirm": 36,
+  "ctsConfirm": 7,
+  "idx": 8.5,
+  "cbsLevel": "二級抄底",
+  "ctsLevel": "無信號",
+  "action": "第二批：現貨提高到 65%",
+  "values": {
+   "mvrv": 0.2003,
+   "nupl": 0.105,
+   "puell": 0.8145,
+   "hashribbons": "capitulation",
+   "ssr": 3.42214,
+   "rsi_w": 28.03187,
+   "wma200": 0.69547,
+   "pi_bottom": 1.16759,
+   "pi_top": 0.51106,
+   "fng": 5,
+   "funding": 0.00894,
+   "etf_flow": -22880.11,
+   "liq": 87884058.33823,
+   "sth_mvrv": 0.66881,
+   "profit_supply": 43.5418,
+   "whale": 0.16496,
+   "mayer": 0.678,
+   "lsr": 1.91,
+   "btcdom": 54.49,
+   "stable30": -3.3999,
+   "ethbtc": 0.03008,
+   "dvol": 75.1,
+   "skew": 15.5,
+   "pcr": 0.781,
+   "basis": 1.07,
+   "fundapr": 1.03,
+   "cbprem": -0.006,
+   "netliq": 5.851,
+   "tga": 8857,
+   "realrate": 2.88,
+   "dxy": 104.86,
+   "nasdaq": -3.07,
+   "ex_reserve": 276.6,
+   "ex_netflow": 41693,
+   "treasury": 3643682,
+   "strategy": 852500,
+   "oi": 21.12
+  },
+  "pct": {
+   "mvrv": 4.5,
+   "nupl": 4.1,
+   "puell": 26.1,
+   "ssr": 6.1,
+   "rsi_w": 1.5,
+   "wma200": 2,
+   "pi_bottom": 23.5,
+   "pi_top": 31.6,
+   "fng": 0.1,
+   "sth_mvrv": 0.4,
+   "profit_supply": 0.4,
+   "mayer": 1.2,
+   "ethbtc": 26,
+   "dvol": 98.4,
+   "ex_reserve": 29.7
+  },
+  "items": {
+   "mvrv": [
+    2,
+    0
+   ],
+   "nupl": [
+    2,
+    0
+   ],
+   "puell": [
+    1,
+    0
+   ],
+   "hashribbons": [
+    1,
+    null
+   ],
+   "ssr": [
+    2,
+    0
+   ],
+   "rsi_w": [
+    3,
+    0
+   ],
+   "wma200": [
+    3,
+    0
+   ],
+   "pi_bottom": [
+    0,
+    null
+   ],
+   "pi_top": [
+    null,
+    0
+   ],
+   "fng": [
+    3,
+    0
+   ],
+   "funding": [
+    0,
+    0
+   ],
+   "etf_flow": [
+    0,
+    0
+   ],
+   "liq": [
+    0,
+    1
+   ],
+   "sth_mvrv": [
+    2,
+    0
+   ],
+   "profit_supply": [
+    2,
+    0
+   ],
+   "whale": [
+    0,
+    0
+   ],
+   "mayer": [
+    1,
+    0
+   ],
+   "lsr": [
+    0,
+    0
+   ],
+   "btcdom": [
+    null,
+    null
+   ],
+   "stable30": [
+    null,
+    null
+   ],
+   "ethbtc": [
+    null,
+    null
+   ],
+   "dvol": [
+    null,
+    null
+   ],
+   "skew": [
+    null,
+    null
+   ],
+   "pcr": [
+    null,
+    null
+   ],
+   "basis": [
+    null,
+    null
+   ],
+   "fundapr": [
+    null,
+    null
+   ],
+   "cbprem": [
+    null,
+    null
+   ],
+   "netliq": [
+    null,
+    null
+   ],
+   "tga": [
+    null,
+    null
+   ],
+   "realrate": [
+    null,
+    null
+   ],
+   "dxy": [
+    null,
+    null
+   ],
+   "nasdaq": [
+    null,
+    null
+   ],
+   "ex_reserve": [
+    null,
+    null
+   ],
+   "ex_netflow": [
+    null,
+    null
+   ],
+   "treasury": [
+    null,
+    null
+   ],
+   "strategy": [
+    null,
+    null
+   ]
+  },
+  "indexZone": "深度低估",
+  "ext": [
+   "fng"
+  ],
+  "decision": {
+   "tone": "buy",
+   "title": "執行第三批・深度加碼（第 6/7 天）",
+   "action": "把現貨提高到總資金的 85%（已達到就不用加），分 7 天執行；買入部分 BTC 60% / ETH 40%（ETH/BTC 在近 4 年 30% 百分位，ETH 相對便宜），限價 當日收盤價 -3% 至 -5%。",
+   "notes": [
+    "週期指數 30 天下降 23 點，市場明顯轉弱。",
+    "極端底部信號：恐懼貪婪指數 < 8（可提前啟動第四批）。"
+   ],
+   "target": {
+    "floor": 85,
+    "cap": null
+   },
+   "last": {
+    "date": "2026-12-04",
+    "label": "第三批・深度加碼",
+    "target": 85,
+    "type": "buy"
+   }
+  },
+  "signals": [
+   {
+    "side": "buy",
+    "label": "第一批・預警進場",
+    "target": 45,
+    "since": "2026-11-26",
+    "sincePrice": 60499,
+    "via": "score"
+   },
+   {
+    "side": "buy",
+    "label": "第二批・確認加碼",
+    "target": 65,
+    "since": "2026-11-28",
+    "sincePrice": 59323,
+    "via": "index"
+   }
+  ]
  }
 ]

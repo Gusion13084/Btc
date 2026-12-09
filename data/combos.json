@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-08T03:39:53.941Z",
- "date": "2026-12-08",
+ "generatedAt": "2026-12-09T02:10:13.072Z",
+ "date": "2026-12-09",
  "from": "2023-01-30",
  "base": {
   "avg30": 3.1,
   "avg90": 10.5,
-  "up90": 60
+  "up90": 59
  },
  "combos": [
   {
@@ -17,17 +17,17 @@
     {
      "label": "資金費率年化 ≤ 1%",
      "met": false,
-     "value": "2.3%"
+     "value": "1.0%"
     },
     {
      "label": "未平倉量比 90 日高點少 20% 以上",
      "met": true,
-     "value": "−43.2%"
+     "value": "−45.8%"
     },
     {
      "label": "30 天跌幅超過 10%",
      "met": true,
-     "value": "-37.2%"
+     "value": "-36.7%"
     }
    ],
    "met": 2,
@@ -47,8 +47,8 @@
    "current": {
     "date": "2026-11-23",
     "price": 61214,
-    "days": 15,
-    "ret": -23.3,
+    "days": 16,
+    "ret": -22.2,
     "maxDD": -29.7
    },
    "events": [
@@ -105,17 +105,17 @@
     {
      "label": "短期持有者成本線 < 0.85",
      "met": true,
-     "value": "0.66"
+     "value": "0.67"
     },
     {
      "label": "獲利籌碼 < 55%",
      "met": true,
-     "value": "42.8%"
+     "value": "43.5%"
     },
     {
      "label": "恐懼貪婪 ≤ 20",
      "met": true,
-     "value": "7"
+     "value": "5"
     }
    ],
    "met": 3,
@@ -135,8 +135,8 @@
    "current": {
     "date": "2026-11-18",
     "price": 62985,
-    "days": 20,
-    "ret": -25.5,
+    "days": 21,
+    "ret": -24.4,
     "maxDD": -31.7
    },
    "events": [
@@ -175,12 +175,12 @@
     {
      "label": "恐懼貪婪 ≤ 15",
      "met": true,
-     "value": "7"
+     "value": "5"
     },
     {
      "label": "MVRV Z-Score ≤ 1",
      "met": true,
-     "value": "0.22"
+     "value": "0.20"
     }
    ],
    "met": 2,
@@ -200,8 +200,8 @@
    "current": {
     "date": "2026-11-14",
     "price": 64115,
-    "days": 24,
-    "ret": -26.8,
+    "days": 25,
+    "ret": -25.7,
     "maxDD": -32.9
    },
    "events": [
@@ -234,12 +234,12 @@
     {
      "label": "DVOL 在一年 80% 百分位以上",
      "met": true,
-     "value": "98.6%"
+     "value": "98.1%"
     },
     {
      "label": "14 天跌幅超過 10%",
      "met": true,
-     "value": "-21.4%"
+     "value": "-21.1%"
     }
    ],
    "met": 2,
@@ -259,8 +259,8 @@
    "current": {
     "date": "2026-11-20",
     "price": 58806,
-    "days": 18,
-    "ret": -20.2,
+    "days": 19,
+    "ret": -19,
     "maxDD": -26.8
    },
    "events": [
@@ -305,12 +305,12 @@
     {
      "label": "ETF 30 日淨流量百分位 ≤ 10",
      "met": true,
-     "value": "0.0%"
+     "value": "0.4%"
     },
     {
      "label": "週期指數 < 20",
      "met": true,
-     "value": "8.2"
+     "value": "8.5"
     }
    ],
    "met": 2,
@@ -330,8 +330,8 @@
    "current": {
     "date": "2026-11-20",
     "price": 58806,
-    "days": 18,
-    "ret": -20.2,
+    "days": 19,
+    "ret": -19,
     "maxDD": -26.8
    },
    "events": [
