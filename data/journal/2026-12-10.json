@@ -1,0 +1,158 @@
+{
+ "date": "2026-12-10",
+ "snapshotAt": "2026-12-10T02:07:53.834Z",
+ "price": 49020,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "今晚 21:30 CPI 為升息後首個總經考驗，下方 45,750 多單清算區約 1σ，屬事件驅動的快速掃單，3 天內未發生即視為錯誤",
+ "target": {
+  "price": 45800
+ },
+ "cycleCall": "週期指數 7.1 深度低估、MVRV Z 0.02、價格低於 50 週均線 32.8%、五個抄底組合全成立，處於底部區分批建倉期，但新資金與交易所籌碼未止血",
+ "summary": "清算偏下、交易所轉入、Fed 鷹派，CPI 後下掃 45,800",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多 3.30 億／空 1.27 億、比 2.59；下方 45,750 多單 1.61 億（-6.5%）；近 24 小時已清空單 1.91 億",
+   "claim": "下方多單較多且上方空單已先清一輪，短線較可能先往下掃"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流入 13,871 BTC（一年 91% 百分位）；ETF 30 日 -92,275 BTC（p30 0.9%）、穩定幣 30 天 -2.9%",
+   "claim": "空頭中交易所大量轉入是賣壓，新資金未止血"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 104.64、30 天 +2.73%；實質利率 30 天 +15 基點；Fed 12/09 升息至 4.00–4.25% 並暗示 2027 年再升 2 碼",
+   "claim": "美元與利率走強，總經逆風壓抑反彈"
+  }
+ ],
+ "invalidation": {
+  "above": 52300,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-10T02:10:11.885Z",
+  "price": 48923,
+  "near5": {
+   "long": 3.3,
+   "short": 1.27,
+   "ratio": 2.59
+  },
+  "near10": {
+   "long": 10.09,
+   "short": 8.43,
+   "ratio": 1.2
+  },
+  "h24": {
+   "long": 0.74,
+   "short": 1.91
+  },
+  "longZones": [
+   {
+    "price": 45750,
+    "usd": 1.61,
+    "dist": -6.5
+   },
+   {
+    "price": 45500,
+    "usd": 1.32,
+    "dist": -7
+   },
+   {
+    "price": 42750,
+    "usd": 1.3,
+    "dist": -12.6
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 52000,
+    "usd": 1.53,
+    "dist": 6.3
+   },
+   {
+    "price": 51750,
+    "usd": 1.12,
+    "dist": 5.8
+   },
+   {
+    "price": 52750,
+    "usd": 1.1,
+    "dist": 7.8
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 1,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "偏空"
+  }
+ },
+ "system": {
+  "decision": "執行第三批・深度加碼（第 7/7 天）",
+  "floor": 85,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "槓桿出清",
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "Fed 一致通過升息 1 碼至 4.00%–4.25%",
+   "source": "Federal Reserve",
+   "date": "2026-12-09",
+   "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+   "impact": "偏空",
+   "note": "緊縮週期延續，與美元走強、實質利率上升同向"
+  },
+  {
+   "title": "點陣圖暗示 2027 年再升息 2 碼，BTC 決議後跌破 50,000 再收回",
+   "source": "CoinDesk",
+   "date": "2026-12-09",
+   "url": "https://www.coindesk.com/tech/2026/12/09/live-updates-bitcoin-challenges-usd50-000-ahead-of-fed-rate-hike",
+   "impact": "偏空",
+   "note": "利率路徑偏鷹，CPI 偏熱會放大壓力"
+  },
+  {
+   "title": "Fed 決議前後 24 小時 BTC 清算 2.71 億美元，空單佔 2.14 億",
+   "source": "Bitcoin.com News",
+   "date": "2026-12-09",
+   "url": "https://news.bitcoin.com/market-updates/bitcoin-price-slips-below-50k-after-fed-rate-hike-crypto-liquidations-471m/",
+   "impact": "中性",
+   "note": "空單已大量清掉，向上擠空燃料減少"
+  },
+  {
+   "title": "GameStop 賣出全部約 3,858 BTC，較成本低近 20%",
+   "source": "CoinDesk",
+   "date": "2026-12-08",
+   "url": "https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price",
+   "impact": "偏空",
+   "note": "持幣公司認賠出場，加深企業財庫賣幣擔憂"
+  },
+  {
+   "title": "SEC 提案允許券商自營商託管 BTC 等非證券加密資產",
+   "source": "Bitcoin Magazine",
+   "date": "2026-12-08",
+   "url": "https://bitcoinmagazine.com/news/sec-proposes-rules-letting-broker-dealers",
+   "impact": "偏多",
+   "note": "長期降低機構進場門檻，短線影響有限"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/15MteoXX1OnhOoF-3jDpDtCvQjeOBoeH7wU-6gELASlE/edit"
+}
