@@ -2,340 +2,335 @@
  "step": 250,
  "buckets": [
   {
-   "price": 56250,
-   "long": 0,
-   "short": 348229
-  },
-  {
    "price": 56000,
    "long": 0,
-   "short": 36294647
+   "short": 34895297
   },
   {
    "price": 55750,
    "long": 0,
-   "short": 64013058
+   "short": 63143940
   },
   {
    "price": 55500,
    "long": 0,
-   "short": 43953279
+   "short": 43369422
   },
   {
    "price": 55250,
    "long": 0,
-   "short": 53642509
+   "short": 52912961
   },
   {
    "price": 55000,
    "long": 0,
-   "short": 74599307
+   "short": 73660038
   },
   {
    "price": 54750,
    "long": 0,
-   "short": 20726280
+   "short": 20479134
   },
   {
    "price": 54500,
    "long": 0,
-   "short": 4255966
+   "short": 4213163
   },
   {
    "price": 54250,
    "long": 0,
-   "short": 9479340
+   "short": 9314543
   },
   {
    "price": 54000,
    "long": 0,
-   "short": 41585339
+   "short": 40929392
   },
   {
    "price": 53750,
    "long": 0,
-   "short": 19697772
+   "short": 19526411
   },
   {
    "price": 53500,
    "long": 0,
-   "short": 45156552
+   "short": 47762350
   },
   {
    "price": 53250,
    "long": 0,
-   "short": 10764008
+   "short": 10839822
   },
   {
    "price": 53000,
    "long": 0,
-   "short": 55309043
+   "short": 54523023
   },
   {
    "price": 52750,
    "long": 0,
-   "short": 110178335
+   "short": 108544872
   },
   {
    "price": 52500,
    "long": 0,
-   "short": 99381174
+   "short": 97802585
   },
   {
    "price": 52250,
    "long": 0,
-   "short": 59815374
+   "short": 58858486
   },
   {
    "price": 52000,
    "long": 0,
-   "short": 153250755
+   "short": 151175883
   },
   {
    "price": 51750,
    "long": 0,
-   "short": 111847932
+   "short": 110226693
   },
   {
    "price": 51500,
    "long": 0,
-   "short": 50163624
+   "short": 49453075
   },
   {
    "price": 51250,
    "long": 0,
-   "short": 54183544
+   "short": 53390244
   },
   {
    "price": 51000,
    "long": 0,
-   "short": 49232765
+   "short": 48537752
   },
   {
    "price": 50750,
    "long": 0,
-   "short": 9659082
+   "short": 9542246
   },
   {
    "price": 50500,
    "long": 0,
-   "short": 8894487
+   "short": 11959938
+  },
+  {
+   "price": 50250,
+   "long": 0,
+   "short": 255988
   },
   {
    "price": 49750,
    "long": 0,
-   "short": 52766
+   "short": 2600984
   },
   {
    "price": 49500,
    "long": 0,
-   "short": 3145727
+   "short": 2141716
   },
   {
    "price": 49250,
    "long": 0,
-   "short": 35178
+   "short": 1861983
   },
   {
    "price": 49000,
    "long": 0,
-   "short": 2097152
-  },
-  {
-   "price": 48750,
-   "long": 30157,
-   "short": 0
+   "short": 1513140
   },
   {
    "price": 48500,
-   "long": 12281734,
+   "long": 8735349,
    "short": 0
   },
   {
    "price": 48250,
-   "long": 87381412,
+   "long": 86193145,
    "short": 0
   },
   {
    "price": 48000,
-   "long": 40957960,
+   "long": 42903701,
    "short": 0
   },
   {
    "price": 47750,
-   "long": 26913669,
+   "long": 26556780,
    "short": 0
   },
   {
    "price": 47500,
-   "long": 38185089,
+   "long": 37488016,
    "short": 0
   },
   {
    "price": 47250,
-   "long": 49032888,
+   "long": 48402526,
    "short": 0
   },
   {
    "price": 47000,
-   "long": 10287395,
+   "long": 15059969,
    "short": 0
   },
   {
    "price": 46750,
-   "long": 25461332,
+   "long": 25231579,
    "short": 0
   },
   {
    "price": 46500,
-   "long": 39708667,
+   "long": 39076521,
    "short": 0
   },
   {
    "price": 46250,
-   "long": 44219082,
+   "long": 43537621,
    "short": 0
   },
   {
    "price": 46000,
-   "long": 27467304,
+   "long": 27190804,
    "short": 0
   },
   {
    "price": 45750,
-   "long": 160856020,
+   "long": 158428297,
    "short": 0
   },
   {
    "price": 45500,
-   "long": 131585734,
+   "long": 129698904,
    "short": 0
   },
   {
    "price": 45250,
-   "long": 96081447,
+   "long": 94767526,
    "short": 0
   },
   {
    "price": 45000,
-   "long": 62146552,
+   "long": 61318155,
    "short": 0
   },
   {
    "price": 44750,
-   "long": 39340968,
+   "long": 38831834,
    "short": 0
   },
   {
    "price": 44500,
-   "long": 108974626,
+   "long": 107446203,
    "short": 0
   },
   {
    "price": 44250,
-   "long": 8152898,
+   "long": 16554735,
    "short": 0
   },
   {
    "price": 44000,
-   "long": 23950630,
+   "long": 20285523,
    "short": 0
   },
   {
    "price": 43750,
-   "long": 15434639,
+   "long": 15165766,
    "short": 0
   },
   {
    "price": 43500,
-   "long": 110630976,
+   "long": 108914311,
    "short": 0
   },
   {
    "price": 43250,
-   "long": 62031082,
+   "long": 61058500,
    "short": 0
   },
   {
    "price": 43000,
-   "long": 129496036,
+   "long": 127765130,
    "short": 0
   },
   {
    "price": 42750,
-   "long": 129691577,
+   "long": 127758934,
    "short": 0
   },
   {
    "price": 42500,
-   "long": 112397706,
+   "long": 110849725,
    "short": 0
   },
   {
    "price": 42250,
-   "long": 103520802,
+   "long": 102060589,
    "short": 0
   },
   {
    "price": 42000,
-   "long": 65008681,
+   "long": 64153865,
    "short": 0
   },
   {
    "price": 41750,
-   "long": 66474264,
+   "long": 65581727,
    "short": 0
   },
   {
    "price": 41500,
-   "long": 20307549,
+   "long": 21352084,
    "short": 0
   }
  ],
  "near5": {
-  "long": 330240303,
-  "short": 127300701
+  "long": 329647586,
+  "short": 78413747
  },
  "near10": {
-  "long": 1009064934,
-  "short": 842865270
+  "long": 1027707188,
+  "short": 820990780
  },
  "topLong": [
   {
    "price": 45750,
-   "usd": 160856020,
-   "dist": -6.5
+   "usd": 158428297,
+   "dist": -6.2
   },
   {
    "price": 45500,
-   "usd": 131585734,
-   "dist": -7
+   "usd": 129698904,
+   "dist": -6.7
   },
   {
-   "price": 42750,
-   "usd": 129691577,
-   "dist": -12.6
+   "price": 43000,
+   "usd": 127765130,
+   "dist": -11.9
   }
  ],
  "topShort": [
   {
    "price": 52000,
-   "usd": 153250755,
-   "dist": 6.3
+   "usd": 151175883,
+   "dist": 6.6
   },
   {
    "price": 51750,
-   "usd": 111847932,
-   "dist": 5.8
+   "usd": 110226693,
+   "dist": 6.1
   },
   {
    "price": 52750,
-   "usd": 110178335,
-   "dist": 7.8
+   "usd": 108544872,
+   "dist": 8.1
   }
  ],
- "generatedAt": "2026-12-10T02:10:11.885Z",
- "price": 48923,
+ "generatedAt": "2026-12-10T05:07:41.413Z",
+ "price": 48790,
  "hours": 720,
  "method": "coinalyze",
  "exchanges": [
@@ -359,12 +354,12 @@
  ],
  "realized": {
   "h24": {
-   "long": 74101697,
-   "short": 191301410
+   "long": 74456158,
+   "short": 189015135
   },
   "d7": {
-   "long": 2936975315,
-   "short": 1140804040
+   "long": 2796304317,
+   "short": 1141038103
   },
   "top": [
    {
@@ -384,8 +379,8 @@
    },
    {
     "price": 48750,
-    "long": 320463774,
-    "short": 24488949
+    "long": 323123401,
+    "short": 25583638
    },
    {
     "price": 51250,
