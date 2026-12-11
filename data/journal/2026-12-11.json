@@ -1,0 +1,166 @@
+{
+ "date": "2026-12-11",
+ "snapshotAt": "2026-12-11T02:12:18.845Z",
+ "price": 46950,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 2,
+ "horizonReason": "目標是下方 2.6%–3.1% 的多單清算密集區，短線掃單通常 1–3 天內發生",
+ "target": {
+  "price": 45500
+ },
+ "cycleCall": "週期指數 5.9 深度低估、5 個抄底組合成立，位置已在週期底部區，但空頭中新資金與交易所籌碼尚未止血",
+ "summary": "清算極度偏下、交易所轉入，2 天內下掃 45,500",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 6.48 億、空單 1.15 億，多空比 5.63；最近多單區 $45,750（1.72 億）、$45,500（1.33 億）",
+   "claim": "下方多單清算壓倒性偏重，短線較可能先往下掃"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流入 13,871 BTC，一年 91.1 百分位",
+   "claim": "空頭趨勢中大量轉入交易所代表賣壓"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 104.89（30 天 +3.06%）；Fed 升息至 4.00%–4.25%、核心 CPI 2.9%",
+   "claim": "美元走強與鷹派 Fed 對 BTC 形成逆風"
+  }
+ ],
+ "invalidation": {
+  "above": 49700,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-11T02:14:42.059Z",
+  "price": 46965,
+  "near5": {
+   "long": 6.48,
+   "short": 1.15,
+   "ratio": 5.63
+  },
+  "near10": {
+   "long": 13.88,
+   "short": 3.26,
+   "ratio": 4.25
+  },
+  "h24": {
+   "long": 1.29,
+   "short": 0.28
+  },
+  "longZones": [
+   {
+    "price": 45750,
+    "usd": 1.72,
+    "dist": -2.6
+   },
+   {
+    "price": 42750,
+    "usd": 1.53,
+    "dist": -9
+   },
+   {
+    "price": 45500,
+    "usd": 1.33,
+    "dist": -3.1
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 52000,
+    "usd": 1.63,
+    "dist": 10.7
+   },
+   {
+    "price": 51750,
+    "usd": 1.15,
+    "dist": 10.2
+   },
+   {
+    "price": 52750,
+    "usd": 1.07,
+    "dist": 12.3
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 1,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "偏空"
+  }
+ },
+ "system": {
+  "decision": "執行第四批・終極底部（第 1/3 天）",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "槓桿出清",
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "Fed 一致升息 1 碼至 4.00%–4.25%，暗示 2027 年再升兩次",
+   "source": "CoinDesk",
+   "date": "2026-12-10",
+   "url": "https://www.coindesk.com/business/2026/12/10/live-updates-bitcoin-slips-under-usd48-000-as-traders-brace-for-cpi-after-fed-hike",
+   "impact": "偏空",
+   "note": "升息循環延續，壓抑風險資產"
+  },
+  {
+   "title": "11 月 CPI 年增 3.7%，核心 CPI 回升至 2.9%",
+   "source": "Motley Fool",
+   "date": "2026-12-10",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/crypto-market-today-dec-10-bitcoin-falls-back-below-usd50-000-as-sticky-inflation-and-quantum-computing-fears-rattle-crypto/",
+   "impact": "偏空",
+   "note": "核心通膨回升支持 Fed 續升息"
+  },
+  {
+   "title": "美股重挫近 3%，美元指數升至 105.36",
+   "source": "CoinDesk",
+   "date": "2026-12-10",
+   "url": "https://www.coindesk.com/business/2026/12/10/live-updates-bitcoin-slips-under-usd48-000-as-traders-brace-for-cpi-after-fed-hike",
+   "impact": "偏空",
+   "note": "美元走強、風險偏好轉弱"
+  },
+  {
+   "title": "現貨 BTC ETF 連 3 日淨流入 8.09 億美元",
+   "source": "Invezz",
+   "date": "2026-12-10",
+   "url": "https://invezz.com/news/2026/12/10/bitcoin-price-today-etfs-add-809m-in-three-days-as-btc-slides-after-fed/",
+   "impact": "偏多",
+   "note": "機構資金出現止血跡象"
+  },
+  {
+   "title": "第四季 BTC 多單清算 99.7 億美元，史上第二高",
+   "source": "The Block",
+   "date": "2026-12-10",
+   "url": "https://theblock.co/news/markets/2026-12-10-bitcoin-long-liquidations-near-10-billion-q4-second-highest-on-record-454274",
+   "impact": "中性",
+   "note": "槓桿大量出清，但 OI 回升顯示尚未完全結束"
+  },
+  {
+   "title": "Saylor 稱量子拋售為「量子恐慌」，Strategy 股價一月跌近五成",
+   "source": "Yahoo Finance",
+   "date": "2026-12-09",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/saylor-walks-back-lost-coins-133558503.html",
+   "impact": "偏空",
+   "note": "量子疑慮壓抑情緒、持幣公司融資能力轉弱"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1hTrCnbYU_w4CLUY1GlY5MTeo_ZjPZQyeSZIQV9BXW-0/edit"
+}
