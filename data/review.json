@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T04:26:14.180Z",
+ "generatedAt": "2026-12-11T07:13:37.103Z",
  "date": "2026-12-11",
  "horizonDays": 7,
  "journal": {
@@ -188,7 +188,7 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -0.2,
+    "ret7": -0.4,
     "ret1": null,
     "ret3": null,
     "mfe": 1.3,
@@ -217,8 +217,8 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -4.4,
-    "ret1": -4.4,
+    "ret7": -4.6,
+    "ret1": -4.6,
     "ret3": null,
     "mfe": 5.4,
     "mae": 0.3,
@@ -246,7 +246,7 @@
     "resolvedAt": "2026-12-09",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": -1.6,
+    "ret7": -1.8,
     "ret1": -1.6,
     "ret3": null,
     "mfe": 7.2,
@@ -275,9 +275,9 @@
     "resolvedAt": "2026-12-09",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": -0.1,
+    "ret7": -0.3,
     "ret1": 7.5,
-    "ret3": -0.1,
+    "ret3": -0.3,
     "mfe": 1.6,
     "mae": 8.9,
     "hi": 51077.8,
@@ -834,7 +834,7 @@
    "band": "恐慌升溫",
    "tone": "buy",
    "n": 1,
-   "avg7": 3.2,
+   "avg7": 2.9,
    "up7": 100
   },
   {
@@ -852,7 +852,7 @@
    "band": "恐慌避險",
    "tone": "buy",
    "n": 19,
-   "avg7": -9.8,
+   "avg7": -9.9,
    "up7": 10.5
   },
   {
@@ -870,7 +870,7 @@
    "band": "避險升溫",
    "tone": "buy",
    "n": 13,
-   "avg7": -10.1,
+   "avg7": -10.2,
    "up7": 15.4
   },
   {
@@ -906,7 +906,7 @@
    "band": "偏低",
    "tone": "neutral",
    "n": 18,
-   "avg7": -9,
+   "avg7": -9.1,
    "up7": 11.1
   },
   {
@@ -942,7 +942,7 @@
    "band": "持平",
    "tone": "neutral",
    "n": 2,
-   "avg7": -4,
+   "avg7": -4.1,
    "up7": 50
   }
  ],
@@ -986,7 +986,7 @@
     "band": "恐慌避險",
     "tone": "buy",
     "n": 19,
-    "avg7": -9.8,
+    "avg7": -9.9,
     "up7": 10.5,
     "agree": false
    },
@@ -996,7 +996,7 @@
     "band": "避險升溫",
     "tone": "buy",
     "n": 13,
-    "avg7": -10.1,
+    "avg7": -10.2,
     "up7": 15.4,
     "agree": false
    },
@@ -1024,12 +1024,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 2.986,
+  "multiple": 2.981,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 38.4,
+  "drawdownNow": 38.6,
   "spotWeight": 100,
-  "price": 46868
+  "price": 46767
  },
  "ledger": [
   {
@@ -1092,7 +1092,7 @@
    "date": "2026-12-11",
    "type": "buy",
    "label": "第四批・終極底部",
-   "price": 46868,
+   "price": 46767,
    "target": 100
   }
  ],
