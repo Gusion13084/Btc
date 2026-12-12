@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T04:13:51.185Z",
+ "generatedAt": "2026-12-12T07:09:38.211Z",
  "date": "2026-12-12",
  "horizonDays": 7,
  "journal": {
@@ -188,12 +188,12 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": 0.1,
+    "ret7": 0.3,
     "ret1": null,
     "ret3": null,
     "mfe": 0.1,
-    "mae": 0.3,
-    "hi": 47543.8,
+    "mae": 0.6,
+    "hi": 47723,
     "lo": 47354.2,
     "hit": null,
     "invalidated": false,
@@ -217,12 +217,12 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": 1.1,
-    "ret1": 1.1,
+    "ret7": 1.3,
+    "ret1": 1.3,
     "ret3": null,
     "mfe": 2.8,
-    "mae": 1.4,
-    "hi": 47619.4,
+    "mae": 1.6,
+    "hi": 47723,
     "lo": 45623.8,
     "hit": null,
     "invalidated": false,
@@ -246,7 +246,7 @@
     "resolvedAt": "2026-12-11",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": -3.1,
+    "ret7": -3,
     "ret1": -4.3,
     "ret3": null,
     "mfe": 6.9,
@@ -277,7 +277,7 @@
     "matured": true,
     "ret7": -1.5,
     "ret1": -1.6,
-    "ret3": -0.3,
+    "ret3": -0.2,
     "mfe": 7.2,
     "mae": 4.2,
     "hi": 51077.8,
@@ -304,7 +304,7 @@
     "resolvedAt": "2026-12-09",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 1.2,
+    "ret7": 1.3,
     "ret1": 7.5,
     "ret3": 0,
     "mfe": 2.8,
@@ -843,7 +843,7 @@
    "band": "極度恐慌",
    "tone": "buy",
    "n": 1,
-   "avg7": 10.4,
+   "avg7": 10.5,
    "up7": 100
   },
   {
@@ -951,7 +951,7 @@
    "band": "持平",
    "tone": "neutral",
    "n": 3,
-   "avg7": 0.8,
+   "avg7": 0.9,
    "up7": 66.7
   }
  ],
@@ -1033,12 +1033,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 3.025,
+  "multiple": 3.029,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
   "drawdownNow": 37.6,
   "spotWeight": 100,
-  "price": 47482
+  "price": 47545
  },
  "ledger": [
   {
