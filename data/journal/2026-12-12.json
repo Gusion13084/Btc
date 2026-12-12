@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-12",
+ "snapshotAt": "2026-12-12T02:12:07.354Z",
+ "price": 47424,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "週末流動性薄，預期 1–3 天內回測下方 45,000 多單清算區，7 天內無重大總經事件",
+ "target": {
+  "price": 45000
+ },
+ "cycleCall": "週期指數 5.5 深度低估、MVRV Z 與 NUPL 在近 4 年最低 1%，屬底部區分批累積期，但趨勢仍是空頭",
+ "summary": "傳統市場轉緊張、美元走強，3 天內回測 45,000",
+ "reasons": [
+  {
+   "id": "tradfi",
+   "value": "VIX 26.23、高收益債利差 3.76%（30 天 +0.46）、那斯達克 30 天 -6.9%",
+   "claim": "行情狀態轉為傳統市場緊張，壓力傳導到 BTC，偏空"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 105.19、30 天 +2.53%；Fed 12/9 升息至 4.00–4.25%",
+   "claim": "美元與利率逆風，偏空"
+  },
+  {
+   "id": "liq",
+   "value": "±5% 多單 2.60 億／空單 2.93 億（比 0.89，接近平衡）；±10% 多空比 1.24，下方 45,000 有 1.35 億多單",
+   "claim": "±10% 下方多單較厚，短線較可能先往下掃 45,000"
+  }
+ ],
+ "invalidation": {
+  "above": 50000,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-12T02:14:23.662Z",
+  "price": 47421,
+  "near5": {
+   "long": 2.6,
+   "short": 2.93,
+   "ratio": 0.89
+  },
+  "near10": {
+   "long": 10.72,
+   "short": 8.64,
+   "ratio": 1.24
+  },
+  "h24": {
+   "long": 0.55,
+   "short": 0.53
+  },
+  "longZones": [
+   {
+    "price": 42750,
+    "usd": 1.56,
+    "dist": -9.9
+   },
+   {
+    "price": 42250,
+    "usd": 1.45,
+    "dist": -10.9
+   },
+   {
+    "price": 45000,
+    "usd": 1.35,
+    "dist": -5.1
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 52000,
+    "usd": 1.51,
+    "dist": 9.7
+   },
+   {
+    "price": 51750,
+    "usd": 1.16,
+    "dist": 9.1
+   },
+   {
+    "price": 52750,
+    "usd": 0.98,
+    "dist": 11.2
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-tense",
+  "bull": 2,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "偏空",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "執行第四批・終極底部（第 2/3 天）",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "槓桿出清",
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "Fed 升息至 4.00–4.25% 後 BTC 回落逾 8%，ETH 質押退出佇列增至約 139.7 萬 ETH",
+   "source": "CoinStats",
+   "date": "2026-12-11",
+   "url": "https://coinstats.app/news/395a74deb6e84eb309803badba34457aa16510b350fba75953eec45cbd2574e7_Crypto-market-December-11-2026-Bitcoin-at-46700-after-Fed-hike-Ether-exit-queue-swells/",
+   "impact": "偏空",
+   "note": "升息與美元走強是目前主要壓力，ETH 退出佇列代表潛在賣壓"
+  },
+  {
+   "title": "BTC 現貨 ETF 12/7–9 淨流入約 8.09 億美元，12/10 轉為淨流出約 4,080 萬美元",
+   "source": "The Crypto Times",
+   "date": "2026-12-11",
+   "url": "https://www.cryptotimes.io/2026/12/11/bitcoin-etfs-end-month-long-selling-streak-with-three-days-of-buying/",
+   "impact": "中性",
+   "note": "機構賣壓暫歇但流入未延續"
+  },
+  {
+   "title": "Goldman 警告持幣公司可能被迫賣幣，Strategy mNAV 約 1.03 倍",
+   "source": "BigBreakingWire",
+   "date": "2026-12-11",
+   "url": "https://bigbreakingwire.in/bitcoin-etf-outflows-corporate-crypto-treasury-risks/",
+   "impact": "偏空",
+   "note": "持幣公司買盤放緩，溢價跌破 1 倍可能出現賣壓"
+  },
+  {
+   "title": "FDIC 定案 GENIUS 法案穩定幣規則，CLARITY 法案停滯、SEC 與 CFTC 改以行政規則推進",
+   "source": "Crypto Briefing",
+   "date": "2026-12-11",
+   "url": "https://cryptobriefing.com/sec-cftc-advance-crypto-rules-2027/",
+   "impact": "中性",
+   "note": "長期監管框架落地，短期不影響資金面"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/18G_Elh0s-xL97VUm7TzNXxgaIuVwWTj34PnRmhu_TZM/edit"
+}
