@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-12T02:14:35.187Z",
+ "generatedAt": "2026-12-12T04:13:51.185Z",
  "date": "2026-12-12",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
-  "total": 22,
+  "total": 23,
   "matured": 21,
   "scored": 21,
   "hitRate": 66.7,
@@ -14,7 +14,7 @@
    "未達": 2,
    "同日觸及": 0,
    "第 0 天待確認": 0,
-   "進行中": 1
+   "進行中": 2
   },
   "invalidatedRate": 33.3,
   "byBias": {
@@ -172,6 +172,35 @@
   ],
   "recent": [
    {
+    "date": "2026-12-12",
+    "bias": "偏空",
+    "confidence": "低",
+    "price": 47424,
+    "summary": "傳統市場轉緊張、美元走強，3 天內回測 45,000",
+    "horizonDays": 3,
+    "endDate": "2026-12-15",
+    "target": 45000,
+    "invalidation": {
+     "above": 50000,
+     "below": null
+    },
+    "status": "進行中",
+    "resolvedAt": null,
+    "daysToResolve": null,
+    "matured": false,
+    "ret7": 0.1,
+    "ret1": null,
+    "ret3": null,
+    "mfe": 0.1,
+    "mae": 0.3,
+    "hi": 47543.8,
+    "lo": 47354.2,
+    "hit": null,
+    "invalidated": false,
+    "intraday": true,
+    "day0": "hourly"
+   },
+   {
     "date": "2026-12-11",
     "bias": "偏空",
     "confidence": "低",
@@ -188,8 +217,8 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": 1,
-    "ret1": 1,
+    "ret7": 1.1,
+    "ret1": 1.1,
     "ret3": null,
     "mfe": 2.8,
     "mae": 1.4,
@@ -217,7 +246,7 @@
     "resolvedAt": "2026-12-11",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": -3.3,
+    "ret7": -3.1,
     "ret1": -4.3,
     "ret3": null,
     "mfe": 6.9,
@@ -248,7 +277,7 @@
     "matured": true,
     "ret7": -1.5,
     "ret1": -1.6,
-    "ret3": -0.5,
+    "ret3": -0.3,
     "mfe": 7.2,
     "mae": 4.2,
     "hi": 51077.8,
@@ -275,7 +304,7 @@
     "resolvedAt": "2026-12-09",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 1.1,
+    "ret7": 1.2,
     "ret1": 7.5,
     "ret3": 0,
     "mfe": 2.8,
@@ -750,35 +779,6 @@
     "invalidated": false,
     "intraday": true,
     "day0": "hourly"
-   },
-   {
-    "date": "2026-11-21",
-    "bias": "中性",
-    "confidence": "低",
-    "price": 58905,
-    "summary": "槓桿已清但總經逆風，55,800–63,900 震盪築底",
-    "horizonDays": 7,
-    "endDate": "2026-11-28",
-    "target": null,
-    "invalidation": {
-     "above": 63900,
-     "below": 55000
-    },
-    "status": "失誤",
-    "resolvedAt": "2026-11-23",
-    "daysToResolve": 2,
-    "matured": true,
-    "ret7": 0.7,
-    "ret1": 3.8,
-    "ret3": 1.4,
-    "mfe": null,
-    "mae": null,
-    "hi": 64520.3,
-    "lo": 55100,
-    "hit": false,
-    "invalidated": true,
-    "intraday": true,
-    "day0": "hourly"
    }
   ]
  },
@@ -843,7 +843,7 @@
    "band": "極度恐慌",
    "tone": "buy",
    "n": 1,
-   "avg7": 10.2,
+   "avg7": 10.4,
    "up7": 100
   },
   {
@@ -1033,12 +1033,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 3.021,
+  "multiple": 3.025,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 37.7,
+  "drawdownNow": 37.6,
   "spotWeight": 100,
-  "price": 47424
+  "price": 47482
  },
  "ledger": [
   {
