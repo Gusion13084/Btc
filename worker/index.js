@@ -4,14 +4,21 @@
 // - 推播條件：每日快照（指標變化摘要）、價格急漲急跌、穿越 50 週均線、打到最大清算區、快照逾時未更新
 // - 狀態（上次快照、近 26 小時價格、冷卻時間）存在 Durable Object
 // 需要在 Cloudflare 設定兩個 Secret：TG_BOT_TOKEN、TG_CHAT_ID
+// 盤中更新（2026-12-13 起）：沿用每 15 分鐘的排程，在台灣 13:15、16:15、19:15、22:15 那一次呼叫 GitHub workflow_dispatch（intraday=true），
+// 需要 Secret GH_DISPATCH_TOKEN（GitHub 細粒度權杖，只給 Btc 儲存庫 Actions 讀寫）；沒設定就略過，GitHub 自己的排程仍是備援
 const SITE = 'https://btc-radar.btcradar69.workers.dev/';
+// 不另外加 Cron Trigger（免費方案每個帳號的排程數有限），改在既有排程裡判斷 UTC 時間
+const INTRADAY_UTC = [5, 8, 11, 14], INTRADAY_MIN = 15;
+const isIntradaySlot = t => { const d = new Date(t); return INTRADAY_UTC.includes(d.getUTCHours()) && d.getUTCMinutes() === INTRADAY_MIN; };
+const DISPATCH_URL = 'https://api.github.com/repos/Gusion13084/btc/actions/workflows/daily.yml/dispatches';
 const H = 36e5;
 
 export class AlertState {
   constructor(ctx) { this.ctx = ctx; }
   async fetch(req) {
-    if (req.method === 'POST') { await this.ctx.storage.put('s', await req.json()); return new Response('ok'); }
-    return Response.json((await this.ctx.storage.get('s')) || {});
+    const k = new URL(req.url).pathname === '/d' ? 'd' : 's'; // 's'：推播狀態；'d'：盤中更新觸發紀錄
+    if (req.method === 'POST') { await this.ctx.storage.put(k, await req.json()); return new Response('ok'); }
+    return Response.json((await this.ctx.storage.get(k)) || {});
   }
 }
 
@@ -209,13 +216,37 @@ async function run(env) {
   return { sent, price: p };
 }
 
+// 盤中更新：呼叫 GitHub workflow_dispatch，失敗時 10 秒後重試一次；結果記在 Durable Object（/__alert/status 可看）
+async function dispatchIntraday(env) {
+  if (!env.GH_DISPATCH_TOKEN) { console.log('未設定 GH_DISPATCH_TOKEN，略過盤中更新觸發'); return; }
+  const rec = { at: new Date().toISOString(), ok: false, status: null, error: null };
+  for (let i = 0; i < 2 && !rec.ok; i++) {
+    if (i) await new Promise(r => setTimeout(r, 10000));
+    try {
+      const r = await fetch(DISPATCH_URL, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'btc-cycle-radar-worker', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ref: 'main', inputs: { intraday: 'true' } }),
+      });
+      rec.status = r.status; rec.ok = r.status === 204;
+      if (!rec.ok) rec.error = (await r.text()).slice(0, 200);
+    } catch (e) { rec.error = e.message; }
+  }
+  if (!rec.ok) console.error('盤中更新觸發失敗', rec.status, rec.error);
+  await env.STATE.get(env.STATE.idFromName('main')).fetch('https://state/d', { method: 'POST', body: JSON.stringify(rec) });
+}
+
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(run(env).catch(e => console.error('推播失敗', e.message))); },
+  async scheduled(event, env, ctx) {
+    if (isIntradaySlot(event.scheduledTime)) ctx.waitUntil(dispatchIntraday(env).catch(e => console.error('盤中更新觸發失敗', e.message)));
+    ctx.waitUntil(run(env).catch(e => console.error('推播失敗', e.message)));
+  },
   async fetch(req, env) {
     const u = new URL(req.url);
     if (u.pathname === '/__alert/status') {
       const st = await (await env.STATE.get(env.STATE.idFromName('main')).fetch('https://state/')).json();
-      return Response.json({ configured: !!(env.TG_BOT_TOKEN && env.TG_CHAT_ID), chatType: env.TG_CHAT_ID ? (String(env.TG_CHAT_ID).startsWith('-') ? '群組／頻道' : '私人聊天') : null, lastRun: st.lastRun ? new Date(st.lastRun).toISOString() : null, lastPrice: st.lastPrice ?? null, lastSnap: st.lastSnap ?? null, maSide: st.maSide ?? null, cooldowns: Object.keys(st.cool || {}) });
+      const dp = await (await env.STATE.get(env.STATE.idFromName('main')).fetch('https://state/d')).json();
+      return Response.json({ intraday: { configured: !!env.GH_DISPATCH_TOKEN, last: dp.at ? dp : null }, configured: !!(env.TG_BOT_TOKEN && env.TG_CHAT_ID), chatType: env.TG_CHAT_ID ? (String(env.TG_CHAT_ID).startsWith('-') ? '群組／頻道' : '私人聊天') : null, lastRun: st.lastRun ? new Date(st.lastRun).toISOString() : null, lastPrice: st.lastPrice ?? null, lastSnap: st.lastSnap ?? null, maSide: st.maSide ?? null, cooldowns: Object.keys(st.cool || {}) });
     }
     // 測試推播：送一則固定的測試訊息到 TG_CHAT_ID，10 分鐘內只能送一次（避免被濫用洗版）
     if (u.pathname === '/__alert/test') {

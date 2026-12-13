@@ -191,7 +191,7 @@ function scorePanel(side, s, label) {
       ${next ? `<span>距離「${esc(next.name)}」還差 <b class="mono">${next.min - s.score}</b> 分</span>` : '<span>已達最高等級</span>'}
       ${days ? `<span>此等級以上已持續 <b class="mono">${days}</b> 天</span>` : ''}
     </div>
-    ${b ? `<div class="batch"><b>${esc(b.label)}</b>・現貨${side === 'cbs' ? '提高' : '降'}到 ${b.target}%${b.btc ? `（買入部分 BTC ${b.btc}% / ETH ${b.eth}%）` : ''}・分 ${b.days} 天${b.limit ? `・限價 ${esc(b.limit)}` : ''}<br><span class="sub">${esc(b.trigger)}。${esc(b.note)}</span></div>` : ''}
+    ${b ? `<div class="batch"><b>${esc(b.label)}</b>・現貨${side === 'cbs' ? '提高' : '降'}到 ${b.target}%${b.btc ? `（買入部分 BTC ${b.btc}% / ETH ${b.eth}%）` : ''}${b.days > 1 ? `・分 ${b.days} 天` : ''}${b.exec ? `・${esc(b.exec)}` : b.limit ? `・限價 ${esc(b.limit)}` : ''}<br><span class="sub">${esc(b.trigger)}。${esc(b.note)}</span></div>` : ''}
     ${confirmRow(side, s)}
     ${s.extremes.length ? `<div class="extreme">極端${side === 'cbs' ? '底部' : '頂部'}信號：${s.extremes.map(x => esc(x.label)).join('、')}</div>` : ''}
   </section>`;
@@ -653,6 +653,7 @@ function regimePanel() {
       <div><b>降低權重</b><ul>${R.regime.downweight.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     </div>
     <p class="sub"><b>信心加分的條件：</b>${esc(R.regime.confirm)}</p>
+    ${(R.warnings || []).map(w => `<div class="notice" style="margin:8px 0">⚠ ${esc(w)}</div>`).join('')}
     <details><summary>8 個獨立群組：偏多 ${R.count.bull}・偏空 ${R.count.bear}・中性 ${R.count.neutral}（驗證中）</summary>
       <ul class="rg-groups">${R.groups.map(g => `<li><span class="chip band ${vt(g.vote)}">${esc(g.vote)}</span><div><b>${esc(g.name)}</b><span class="sub">${esc(g.text)}</span><span class="sub">成員：${esc(g.members)}</span></div></li>`).join('')}</ul>
       <p class="sub">同一群組裡的指標高度相關，只算一票。群組投票每天記錄，累積約 8 週後用實際走勢驗證，通過前不影響評分與倉位。</p>
@@ -700,6 +701,7 @@ function windOf(ids) {
   for (const id of ids) {
     const def = S.config.indicators.find(d => d.id === id), ind = S.latest.indicators?.[id];
     if (!def || !ind || ind.value == null || !ind.ok) continue;
+    if (ind.fields?.guard) continue; // 交易所數據異常值保護期間（數據待確認）不計入
     const b = bandOf(def, ind); if (!b) continue; n++;
     if (b.tone === 'buy') { up++; why.push(['buy', `${def.name}：${b.label}`]); }
     else if (b.tone === 'sell' || b.tone === 'warn') { dn++; why.push(['sell', `${def.name}：${b.label}`]); }
@@ -1029,8 +1031,8 @@ function viewRules() {
   const batches = side => {
     const B = C.levels[side].filter(l => l.batch);
     const hasCoin = B.some(l => l.batch.btc);
-    return `<table><thead><tr><th>批次</th><th>分數</th><th>目標現貨</th>${hasCoin ? '<th>BTC / ETH</th>' : ''}<th>天數</th>${hasCoin ? '<th>限價單</th>' : ''}<th>觸發條件與備註</th></tr></thead><tbody>${B.map(l => {
-      const b = l.batch; return `<tr><td><b>${esc(b.label)}</b></td><td class="mono">${l.min}+</td><td class="mono">${side === 'cbs' ? '≥ ' : '≤ '}${b.target}%</td>${hasCoin ? `<td class="mono">${b.btc}% / ${b.eth}%</td>` : ''}<td class="mono">${b.days}</td>${hasCoin ? `<td>${esc(b.limit)}</td>` : ''}<td class="wrap">${esc(b.trigger)}。<span class="sub">${esc(b.note)}</span></td></tr>`; }).join('')}</tbody></table>`;
+    return `<table><thead><tr><th>批次</th><th>分數</th><th>目標現貨</th>${hasCoin ? '<th>BTC / ETH</th>' : ''}<th>天數</th>${hasCoin ? '<th>執行方式</th>' : ''}<th>觸發條件與備註</th></tr></thead><tbody>${B.map(l => {
+      const b = l.batch; return `<tr><td><b>${esc(b.label)}</b></td><td class="mono">${l.min}+</td><td class="mono">${side === 'cbs' ? '≥ ' : '≤ '}${b.target}%</td>${hasCoin ? `<td class="mono">${b.btc}% / ${b.eth}%</td>` : ''}<td class="mono">${b.days}</td>${hasCoin ? `<td>${esc(b.exec || (b.limit ? '限價 ' + b.limit : ''))}</td>` : ''}<td class="wrap">${esc(b.trigger)}。<span class="sub">${esc(b.note)}</span></td></tr>`; }).join('')}</tbody></table>`;
   };
   const ext = side => (C.extremes?.[side] || []).map(x => esc(x.label)).join('、');
   const core = C.indicators.filter(d => (d.tier || 'core') === 'core');

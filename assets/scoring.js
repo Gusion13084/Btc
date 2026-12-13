@@ -210,7 +210,8 @@ export function runPlan(config, rows, todayExtra = {}) {
     const execS = st.sell.done && i - st.sell.last < LS.filter(l => l.batch)[st.sell.done - 1].batch.days;
     if (execB) {
       const bb = LB.filter(l => l.batch)[st.buy.done - 1].batch, day = i - st.buy.last + 1;
-      d = { tone: 'buy', title: `執行${bb.label}（第 ${day}/${bb.days} 天）`, action: moveText(st.buy.entry, bb.days, `${ethSplit(rows[st.buy.last], bb)}${bb.limit ? `，限價 ${bb.limit}` : ''}`) };
+      // 2026-12-13 起（使用者核准）：抄底批次觸發當天以市價一次買足，不掛限價（bb.exec）；舊設定的 limit 仍可顯示
+      d = { tone: 'buy', title: `執行${bb.label}${bb.days > 1 ? `（第 ${day}/${bb.days} 天）` : '（今天）'}`, action: moveText(st.buy.entry, bb.days, `${ethSplit(rows[st.buy.last], bb)}${bb.exec ? `；${bb.exec}` : bb.limit ? `，限價 ${bb.limit}` : ''}`) };
     } else if (execS) {
       const sb = LS.filter(l => l.batch)[st.sell.done - 1].batch, day = i - st.sell.last + 1;
       d = { tone: 'sell', title: `執行${sb.label}（第 ${day}/${sb.days} 天）`, action: moveText(st.sell.entry, sb.days, '，換回的穩定幣投入套利') };

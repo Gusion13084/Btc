@@ -3,7 +3,9 @@
 // 2) 判斷行情狀態（趨勢、傳統金融、美元、新資金、槓桿與借貸）與 8 個獨立群組的偏多／偏空，套用 config/regimes.json 的指標選用邏輯
 // 3) 加上 --log（每日上午快照才加）：把當天狀態寫進 data/regime-log.json，並偵測指標異常寫進 data/anomalies.json
 // 群組投票與信心加分屬「驗證中」：只記錄與顯示，不影響評分與倉位。
+// 2026-12-13 起：交易所淨流量異常值保護（scripts/exguard.mjs，暫行）；槓桿群組影子票 leverage_v2（只寫進 regime-log，到 2027-01-31）。
 import { readFile, writeFile } from 'node:fs/promises';
+import { exGuard, exGuardText } from './exguard.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const read = async (p, fb) => { try { return JSON.parse(await readFile(new URL(p, ROOT), 'utf8')); } catch { return fb; } };
@@ -65,6 +67,9 @@ const ndq = await read('data/series/m_ndq.json', []);
 const dxy = await read('data/series/m_dxy.json', []);
 const bt = await read('data/backtest.json', { fields: [], rows: [] });
 const btLast = bt.rows.length ? Object.fromEntries(bt.fields.map((f, i) => [f, bt.rows.at(-1)[i]])) : {};
+// 交易所淨流量異常值保護：單日 |淨流量| ≥ 前一天存量 5% 視為疑似錢包歸類變動，之後 7 天交易所群組投中性
+const exG = exGuard(await read('data/series/m_exNet.json', []), await read('data/series/m_exSply.json', []), today);
+const exGText = exGuardText(exG);
 const chgAt = (ser, d, days) => { const a = valueAt(ser, d), b = valueAt(ser, addDays(d, -days)); return a != null && b ? (a / b - 1) * 100 : null; };
 
 // ---------- 2) 行情狀態 ----------
@@ -111,21 +116,31 @@ const votes = {
   vol: dvP == null ? v('—', '暫無數據') : dvP <= T.dvolLow ? (trend === 'down' ? v('偏空', `DVOL ${I.dvol.value}（${dvP} 百分位）：空頭中波動壓縮常向下突破`) : v('中性', `DVOL ${I.dvol.value}（${dvP} 百分位）：波動壓縮，留意突破`)) : dvP >= T.dvolHigh ? v('中性', `DVOL ${I.dvol.value}（${dvP} 百分位）：恐慌、波動放大`) : v('中性', `DVOL ${I.dvol.value}（${dvP} 百分位）`),
   money: /流出/.test(dims.money.state) ? v('偏空', dims.money.detail) : /流入/.test(dims.money.state) ? v('偏多', dims.money.detail) : v('中性', dims.money.detail),
   leverage: dims.leverage.state === '升溫' ? v('偏空', `${dims.leverage.detail}：槓桿或借貸增加得比價格快，之後跌幅較深`) : dims.leverage.state === '去槓桿中' ? v('中性', `${dims.leverage.detail}：去槓桿進行中，結束後才偏多`) : v('中性', dims.leverage.detail),
-  exchange: exP == null ? v('—', '暫無數據') : exP >= T.exIn ? (trend === 'down' ? v('偏空', `交易所 7 日淨流量 ${I.ex_netflow.value} BTC（${exP} 百分位）：空頭中大量轉入是賣壓`) : v('偏多', `交易所 7 日淨流量 ${I.ex_netflow.value} BTC（${exP} 百分位）：多頭中代表交易活絡`)) : exP <= T.exOut ? v('偏多', `交易所 7 日淨流量 ${I.ex_netflow.value} BTC（${exP} 百分位）：大量提出，籌碼鎖定`) : v('中性', `交易所 7 日淨流量 ${I.ex_netflow.value} BTC（${exP} 百分位）`),
+  exchange: exP == null ? v('—', '暫無數據') : exG.active ? v('中性', `交易所 7 日淨流量 ${I.ex_netflow.value} BTC（${exP} 百分位）：數據待確認，疑似錢包歸類變動（${exG.spikes.map(s => `${s.date.slice(5)} ${s.pct}%`).join('、')}），到 ${exG.until.slice(5)}（含）為止投中性`) : exP >= T.exIn ? (trend === 'down' ? v('偏空', `交易所 7 日淨流量 ${I.ex_netflow.value} BTC（${exP} 百分位）：空頭中大量轉入是賣壓`) : v('偏多', `交易所 7 日淨流量 ${I.ex_netflow.value} BTC（${exP} 百分位）：多頭中代表交易活絡`)) : exP <= T.exOut ? v('偏多', `交易所 7 日淨流量 ${I.ex_netflow.value} BTC（${exP} 百分位）：大量提出，籌碼鎖定`) : v('中性', `交易所 7 日淨流量 ${I.ex_netflow.value} BTC（${exP} 百分位）`),
 };
 const groups = RG.groups.map(g => ({ ...g, ...votes[g.id] }));
+// 影子票（2026-12-13 使用者核准，只寫進 regime-log，不改網站與日報的正式投票）：
+// leverage_v2：未平倉量偏熱時依資金費率正負區分。資金費率 ≥0（多單槓桿）→ 偏空；資金費率 <0（空單擁擠、軋空燃料）→ 中性；其餘同現行
+const SH = RG.shadow || {};
+const oiHot = oiRelP != null && oiRelP >= T.levHot, aaveHot = aaveRelP != null && aaveRelP >= T.levHot;
+const shadow = {};
+if (SH.leverage_v2 && today >= SH.leverage_v2.from && today <= SH.leverage_v2.until) {
+  shadow.leverage_v2 = dims.leverage.state === '升溫' && oiHot && !aaveHot && fundApr != null && fundApr < 0 ? '中性' : votes.leverage.vote;
+}
 const bull = groups.filter(g => g.vote === '偏多').length, bear = groups.filter(g => g.vote === '偏空').length;
 
 const out = {
   generatedAt: new Date().toISOString(), date: today, pending: !!latest.pending, note: RG.note,
   regime, dims, groups, count: { bull, bear, neutral: groups.length - bull - bear, total: groups.length },
+  warnings: exGText ? [exGText] : [], exGuard: exG.spikes.length ? exG : undefined,
   sources,
 };
 
 // ---------- 3) 每日紀錄與異常偵測（只在上午快照執行） ----------
 if (doLog) {
   const log = await read('data/regime-log.json', []);
-  const row = { date: today, price: px, key, dims: Object.fromEntries(Object.entries(dims).map(([k, x]) => [k, x.state])), votes: Object.fromEntries(groups.map(g => [g.id, g.vote])), bull, bear };
+  const row = { date: today, price: px, key, dims: Object.fromEntries(Object.entries(dims).map(([k, x]) => [k, x.state])), votes: Object.fromEntries(groups.map(g => [g.id, g.vote])), bull, bear,
+    ...(exG.active ? { flags: ['ex_guard'] } : {}), ...(Object.keys(shadow).length ? { shadow } : {}) };
   const i = log.findIndex(x => x.date === today); if (i >= 0) log[i] = row; else log.push(row);
   await write('data/regime-log.json', log.sort((a, b) => a.date < b.date ? -1 : 1));
 

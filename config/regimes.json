@@ -9,6 +9,12 @@
   "mvrvCheap": 0.5, "mvrvHot": 5, "fngFear": 20, "fngGreed": 80, "rsiOversold": 35,
   "dvolLow": 20, "dvolHigh": 80, "exIn": 90, "exOut": 10
  },
+ "shadow": {
+  "leverage_v2": { "from": "2026-12-13", "until": "2027-01-31", "rule": "未平倉量相對價格偏熱（≥levHot 百分位）且 Aave 借款不偏熱時：資金費率 ≥0 → 偏空；資金費率 <0 → 中性；其餘同現行槓桿群組。只寫進 regime-log 的 shadow，不改正式投票。", "switchIf": "2027-01-31 群組驗證時，影子票在前瞻 7 天、30 天的方向一致率比現行高 10 個百分點以上，且至少有 5 個資金費率為負的偏熱日" }
+ },
+ "flags": {
+  "ex_guard": "交易所淨流量異常值保護期間（單日 |淨流量| ≥ 前一天存量 5% 後 7 天，疑似錢包歸類變動）。群組驗證時排除這段的交易所群組票；暫行規則，複查日 2027-01-10。"
+ },
  "groups": [
   { "id": "valuation", "name": "估值與成本", "members": "MVRV、NUPL、獲利籌碼" },
   { "id": "momentum", "name": "動能與情緒", "members": "Mayer、週線 RSI、短期持有者成本、週期指數、恐懼貪婪" },

@@ -104,6 +104,17 @@ const dirRate = k => { const a = JJ.filter(x => x[k] != null); return { n: a.len
 const avg = a => a.length ? r1(a.reduce((s, v) => s + v, 0) / a.length) : null;
 const byInd = {};
 for (const j of M) for (const rz of j.reasons || []) { if (!rz.id) continue; (byInd[rz.id] ||= []).push(j); }
+// 依 ±5% 清算多空比分組（2026-12-13 使用者核准，只追蹤、不改判斷規則）：比值＝多單清算額／空單清算額（journal.liqSnap.near5.ratio）
+// ≥1.25 下方多單較厚（偏空吸引）、≤0.8 上方空單較厚（偏多吸引）、兩者之間＝平衡。平衡組累積 8 筆已結算後比較，差 25 個百分點以上再提正式規則
+const LIQ_GROUPS = ['明確且同向', '明確但反向', '明確・中性判斷', '平衡'];
+const liqGroupOf = j => {
+  const x = num(j.liqSnap?.near5?.ratio); if (x == null) return null;
+  if (x > 0.8 && x < 1.25) return '平衡';
+  if (j.bias !== '偏多' && j.bias !== '偏空') return '明確・中性判斷';
+  return (x >= 1.25) === (j.bias === '偏空') ? '明確且同向' : '明確但反向';
+};
+const byLiq5 = Object.fromEntries(LIQ_GROUPS.map(k => { const a = JJ.filter(j => liqGroupOf(j) === k), m = a.filter(j => j.matured);
+  return [k, { n: m.filter(x => x.hit != null).length, hitRate: rate(m), tracking: a.length - m.length, dates: a.map(j => j.date) }]; }));
 const outcomes = Object.fromEntries(['成功', '失誤', '未達', '同日觸及', '第 0 天待確認', '進行中'].map(k => [k, JJ.filter(x => x.status === k).length]));
 const journal = {
   method: 'first-touch',
@@ -111,13 +122,14 @@ const journal = {
   invalidatedRate: M.length ? r1(M.filter(x => x.invalidated).length / M.length * 100) : null,
   byBias: group(M, x => x.bias), byConfidence: group(M, x => x.confidence || '—'),
   byHorizon: group(M, x => x.horizonDays + ' 天'),
+  byLiq5, byLiq5Note: '±5% 清算多空比分組（只追蹤）：明確＝比值 ≥1.25 或 ≤0.8；同向＝比值 ≥1.25 時偏空、≤0.8 時偏多；平衡＝0.8–1.25',
   direction: { d1: dirRate('dir1'), d3: dirRate('dir3'), horizon: dirRate('dirH') },
   avgMfe: avg(M.filter(x => x.mfe != null).map(x => x.mfe)), avgMae: avg(M.filter(x => x.mae != null).map(x => x.mae)),
   avgDaysToResolve: avg(M.filter(x => x.status === '成功' || x.status === '失誤').map(x => x.daysToResolve)),
   byIndicator: Object.entries(byInd).map(([id, a]) => ({ id, name: config.indicators.find(d => d.id === id)?.name || id, n: a.filter(x => x.hit != null).length, hitRate: rate(a) })).sort((a, b) => b.n - a.n),
   recent: JJ.slice(-21).reverse().map(j => ({ date: j.date, bias: j.bias, confidence: j.confidence, price: j.price, summary: j.summary || '', horizonDays: j.horizonDays, endDate: j.endDate, target: j.target, invalidation: j.invalidation || null,
     status: j.status, resolvedAt: j.resolvedAt ?? null, daysToResolve: j.daysToResolve ?? null, matured: j.matured, ret7: j.ret7 ?? null, ret1: j.ret1 ?? null, ret3: j.ret3 ?? null,
-    mfe: j.mfe ?? null, mae: j.mae ?? null, hi: j.hi ?? null, lo: j.lo ?? null, hit: j.hit ?? null, invalidated: j.invalidated ?? null, intraday: j.intraday ?? null, day0: j.day0 ?? null, lastDay: j.lastDay || undefined })),
+    liq5: liqGroupOf(j), mfe: j.mfe ?? null, mae: j.mae ?? null, hi: j.hi ?? null, lo: j.lo ?? null, hit: j.hit ?? null, invalidated: j.invalidated ?? null, intraday: j.intraday ?? null, day0: j.day0 ?? null, lastDay: j.lastDay || undefined })),
 };
 
 // ---------- 2) 指標信號表現（依每日快照的判讀區間） ----------

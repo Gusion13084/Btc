@@ -1,12 +1,17 @@
 // 日報用數據摘要：讀取網站資料檔，輸出當日日報需要的所有數字（JSON）
 // 用法：node scripts/report-data.mjs
 import { readFile } from 'node:fs/promises';
+import { exGuard, exGuardText } from './exguard.mjs';
 const J = async p => JSON.parse(await readFile(new URL('../' + p, import.meta.url), 'utf8'));
 const [l, h, m, c, b] = await Promise.all([J('data/latest.json'), J('data/history.json'), J('data/liqmap.json'), J('config/indicators.json'), J('data/backtest.json')]);
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date());
 const rows = b.rows.map(r => Object.fromEntries(b.fields.map((f, i) => [f, r[i]])));
 const at = n => rows[rows.length - 1 - n];
 const snap = h.at(-1);
+// 交易所淨流量異常值保護（2026-12-13 起，暫行）：疑似錢包歸類變動期間，交易所淨流量與存量不得當日報理由
+const exG = exGuard(await J('data/series/m_exNet.json').catch(() => []), await J('data/series/m_exSply.json').catch(() => []), l.date);
+const exGText = exGuardText(exG);
+const GUARDED = exG.active ? new Set(['ex_netflow', 'ex_reserve']) : new Set();
 const pct = (a, x) => x ? +((a / x - 1) * 100).toFixed(1) : null;
 const prev = h.filter(x => x.date < snap.date && !x.legacy).at(-1) || null;
 const bandOf = (d, v) => { if (!d.bands || v == null || !Number.isFinite(+v)) return null; return d.bands.find(b => b.to == null || +v < b.to) || null; };
@@ -19,7 +24,8 @@ const ind = c.indicators.map(d => {
   return { id: d.id, name: d.name, tier: d.tier || 'core', group: d.group, value: v.display ?? v.value ?? null, p4y: v.fields?.p ?? null,
     band: band ? `${band.label}（${band.tone || 'neu'}）` : null, prevValue: pv, prevBand: pband && band && pband.label !== band.label ? pband.label : undefined,
     prevP4y: prev?.pct?.[d.id] ?? null,
-    fields: v.fields || {}, asOf: v.asOf ?? null, ok: v.ok ?? false, detail: v.detail || '', score: snap.items?.[d.id] ?? null, prevScore: prev?.items?.[d.id] ?? null };
+    fields: v.fields || {}, asOf: v.asOf ?? null, ok: v.ok ?? false, detail: v.detail || '', score: snap.items?.[d.id] ?? null, prevScore: prev?.items?.[d.id] ?? null,
+    ...(GUARDED.has(d.id) ? { doNotCite: `數據待確認（疑似錢包歸類變動，到 ${exG.until} 為止），不得當判斷理由` } : {}) };
 });
 const out = {
   check: {
@@ -27,6 +33,8 @@ const out = {
     // 盤中更新（pending）只要當天上午快照（history 最後一筆是今天）已存在就不影響日報
     isToday: l.date === today && snap.date === today,
     failedSources: Object.entries(l.sources || {}).filter(([, s]) => !s.ok).map(([k, s]) => `${s.name}: ${s.error}`),
+    // 數據警示：日報要照實提到，並遵守其中「不作為判斷理由」的限制
+    warnings: exGText ? [exGText] : [],
   },
   price: { btc: l.btcPrice, eth: l.ethPrice, d1: pct(at(0).price, at(1)?.price), d7: pct(at(0).price, at(7)?.price), d30: pct(at(0).price, at(30)?.price), price30dAgo: at(30)?.price },
   cycleIndex: { value: l.index, zone: l.indexZone, d7: at(7)?.idx != null ? +(l.index - at(7).idx).toFixed(1) : null, d30: at(30)?.idx != null ? +(l.index - at(30).idx).toFixed(1) : null },
@@ -45,7 +53,9 @@ const out = {
       groups: (R.groups || []).map(g => ({ id: g.id, name: g.name, vote: g.vote, text: g.text })), count: R.count, relations: R.relations || [],
       newAnomalies: (A.events || []).filter(e => e.found === today).map(e => ({ type: e.type, date: e.date, name: e.name, text: e.text })) }; } catch { return null; } })(),
   combos: await (async () => { try { const c = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/combos.json', import.meta.url), 'utf8')); return { base: c.base, items: c.combos.map(x => ({ name: x.name, active: x.active, since: x.since, met: x.met, total: x.total, conds: x.conds, stats: x.stats, current: x.current ?? null })) }; } catch { return null; } })(),
-  review: await (async () => { try { const r = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/review.json', import.meta.url), 'utf8')); return { journal: { method: r.journal.method, hitRate: r.journal.hitRate, matured: r.journal.matured, total: r.journal.total, outcomes: r.journal.outcomes, invalidatedRate: r.journal.invalidatedRate, byBias: r.journal.byBias, byHorizon: r.journal.byHorizon, direction: r.journal.direction, avgMfe: r.journal.avgMfe, avgMae: r.journal.avgMae, byIndicator: r.journal.byIndicator, recent: r.journal.recent.slice(0, 7) }, signals: r.signals.filter(x => x.n >= 3), system: r.system, ledgerChanges: r.ledgerChanges }; } catch { return null; } })(),
+  review: await (async () => { try { const r = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/review.json', import.meta.url), 'utf8')); return { journal: { method: r.journal.method, hitRate: r.journal.hitRate, matured: r.journal.matured, total: r.journal.total, outcomes: r.journal.outcomes, invalidatedRate: r.journal.invalidatedRate, byBias: r.journal.byBias, byHorizon: r.journal.byHorizon, byLiq5: r.journal.byLiq5, direction: r.journal.direction, avgMfe: r.journal.avgMfe, avgMae: r.journal.avgMae, byIndicator: r.journal.byIndicator, recent: r.journal.recent.slice(0, 7),
+      // 還沒結算的判斷（2026-12-13 起）：新判斷方向和這些相反時，日報要寫明「取代 MM-DD 判斷」或「與 MM-DD 判斷不同時間尺度，並存」
+      openCalls: r.journal.recent.filter(j => j.status === '進行中').map(j => ({ date: j.date, bias: j.bias, horizonDays: j.horizonDays, endDate: j.endDate, target: j.target, invalidation: j.invalidation, summary: j.summary })) }, signals: r.signals.filter(x => x.n >= 3), system: r.system, ledgerChanges: r.ledgerChanges }; } catch { return null; } })(),
   levels: { cbs: c.levels.cbs.map(x => ({ min: x.min, name: x.name, target: x.batch?.target ?? null })), cts: c.levels.cts.map(x => ({ min: x.min, name: x.name, target: x.batch?.target ?? null })) },
   indicators: ind,
   // 固定清算讀數（2026-11-30 使用者核准）：日報每天照抄這一組，原樣寫入 journal.liqSnap；金額單位：億美元
