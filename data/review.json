@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-12T07:09:38.211Z",
- "date": "2026-12-12",
+ "generatedAt": "2026-12-13T02:14:32.585Z",
+ "date": "2026-12-13",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
@@ -69,16 +69,16 @@
   },
   "direction": {
    "d1": {
-    "n": 16,
-    "rate": 56.3
+    "n": 17,
+    "rate": 52.9
    },
    "d3": {
-    "n": 14,
-    "rate": 64.3
+    "n": 15,
+    "rate": 66.7
    },
    "horizon": {
-    "n": 13,
-    "rate": 69.2
+    "n": 14,
+    "rate": 64.3
    }
   },
   "avgMfe": 12.9,
@@ -188,12 +188,12 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": 0.3,
-    "ret1": null,
+    "ret7": 0.9,
+    "ret1": 0.9,
     "ret3": null,
     "mfe": 0.1,
-    "mae": 0.6,
-    "hi": 47723,
+    "mae": 1.8,
+    "hi": 48259.4,
     "lo": 47354.2,
     "hit": null,
     "invalidated": false,
@@ -217,17 +217,18 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": 1.3,
-    "ret1": 1.3,
+    "ret7": 2,
+    "ret1": 1.4,
     "ret3": null,
     "mfe": 2.8,
-    "mae": 1.6,
-    "hi": 47723,
+    "mae": 2.8,
+    "hi": 48259.4,
     "lo": 45623.8,
     "hit": null,
     "invalidated": false,
     "intraday": true,
-    "day0": "hourly"
+    "day0": "hourly",
+    "lastDay": true
    },
    {
     "date": "2026-12-10",
@@ -246,9 +247,9 @@
     "resolvedAt": "2026-12-11",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": -3,
+    "ret7": -2.3,
     "ret1": -4.3,
-    "ret3": null,
+    "ret3": -2.3,
     "mfe": 6.9,
     "mae": 0.3,
     "hi": 49166.1,
@@ -277,7 +278,7 @@
     "matured": true,
     "ret7": -1.5,
     "ret1": -1.6,
-    "ret3": -0.2,
+    "ret3": -0.1,
     "mfe": 7.2,
     "mae": 4.2,
     "hi": 51077.8,
@@ -304,7 +305,7 @@
     "resolvedAt": "2026-12-09",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 1.3,
+    "ret7": 1.4,
     "ret1": 7.5,
     "ret3": 0,
     "mfe": 2.8,
@@ -806,9 +807,9 @@
    "name": "恐懼貪婪指數",
    "band": "極度恐懼",
    "tone": "buy",
-   "n": 23,
-   "avg7": -8.4,
-   "up7": 13
+   "n": 24,
+   "avg7": -7.9,
+   "up7": 16.7
   },
   {
    "id": "dvol",
@@ -842,8 +843,8 @@
    "name": "DVOL 隱含波動率",
    "band": "極度恐慌",
    "tone": "buy",
-   "n": 1,
-   "avg7": 10.5,
+   "n": 2,
+   "avg7": 6.9,
    "up7": 100
   },
   {
@@ -860,18 +861,18 @@
    "name": "期權偏斜（約 30 天 ±10%）",
    "band": "恐慌避險",
    "tone": "buy",
-   "n": 20,
-   "avg7": -8.8,
-   "up7": 15
+   "n": 21,
+   "avg7": -8.2,
+   "up7": 19
   },
   {
    "id": "pcr",
    "name": "Put/Call 未平倉比",
    "band": "中性",
    "tone": "neutral",
-   "n": 17,
-   "avg7": -10,
-   "up7": 0
+   "n": 18,
+   "avg7": -9.2,
+   "up7": 5.6
   },
   {
    "id": "pcr",
@@ -879,7 +880,7 @@
    "band": "避險升溫",
    "tone": "buy",
    "n": 14,
-   "avg7": -8.7,
+   "avg7": -8.6,
    "up7": 21.4
   },
   {
@@ -901,6 +902,15 @@
    "up7": 18.8
   },
   {
+   "id": "basis",
+   "name": "期現價差年化（基差）",
+   "band": "逆價差，極度悲觀",
+   "tone": "buy",
+   "n": 1,
+   "avg7": 3.2,
+   "up7": 100
+  },
+  {
    "id": "fundapr",
    "name": "資金費率年化（即時）",
    "band": "正常",
@@ -914,27 +924,27 @@
    "name": "資金費率年化（即時）",
    "band": "偏低",
    "tone": "neutral",
-   "n": 19,
-   "avg7": -8,
-   "up7": 15.8
+   "n": 20,
+   "avg7": -7.4,
+   "up7": 20
   },
   {
    "id": "cbprem",
    "name": "Coinbase 溢價",
    "band": "中性",
    "tone": "neutral",
-   "n": 31,
-   "avg7": -9.4,
-   "up7": 9.7
+   "n": 32,
+   "avg7": -9,
+   "up7": 12.5
   },
   {
    "id": "nasdaq",
    "name": "那斯達克 30 日漲跌",
    "band": "走弱",
    "tone": "warn",
-   "n": 10,
-   "avg7": -14.3,
-   "up7": 10
+   "n": 11,
+   "avg7": -12.7,
+   "up7": 18.2
   },
   {
    "id": "nasdaq",
@@ -964,9 +974,9 @@
     "name": "恐懼貪婪指數",
     "band": "極度恐懼",
     "tone": "buy",
-    "n": 23,
-    "avg7": -8.4,
-    "up7": 13,
+    "n": 24,
+    "avg7": -7.9,
+    "up7": 16.7,
     "agree": false
    },
    {
@@ -994,9 +1004,9 @@
     "name": "期權偏斜（約 30 天 ±10%）",
     "band": "恐慌避險",
     "tone": "buy",
-    "n": 20,
-    "avg7": -8.8,
-    "up7": 15,
+    "n": 21,
+    "avg7": -8.2,
+    "up7": 19,
     "agree": false
    },
    {
@@ -1005,7 +1015,7 @@
     "band": "避險升溫",
     "tone": "buy",
     "n": 14,
-    "avg7": -8.7,
+    "avg7": -8.6,
     "up7": 21.4,
     "agree": false
    },
@@ -1014,9 +1024,9 @@
     "name": "那斯達克 30 日漲跌",
     "band": "走弱",
     "tone": "warn",
-    "n": 10,
-    "avg7": -14.3,
-    "up7": 10,
+    "n": 11,
+    "avg7": -12.7,
+    "up7": 18.2,
     "agree": true
    },
    {
@@ -1033,12 +1043,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 3.029,
+  "multiple": 3.049,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 37.6,
+  "drawdownNow": 37.1,
   "spotWeight": 100,
-  "price": 47545
+  "price": 47873
  },
  "ledger": [
   {
