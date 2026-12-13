@@ -1,0 +1,171 @@
+{
+ "date": "2026-12-13",
+ "snapshotAt": "2026-12-13T02:12:01.561Z",
+ "price": 47873,
+ "bias": "中性",
+ "confidence": "低",
+ "horizonDays": 5,
+ "horizonReason": "週末且到 1/8 非農前無重大事件、年底流動性變薄，預期延續 45,600–51,100 區間整理約 5 天",
+ "target": null,
+ "cycleCall": "深度低估的空頭築底期：週期指數 6.2、7 項核心指標在近 4 年最低 10%、5 個抄底組合成立，數月期望偏正但 30 天內仍可能再探底",
+ "summary": "總經逆風壓上方、槓桿出清托下方，5 天區間震盪",
+ "reasons": [
+  {
+   "id": "tradfi",
+   "value": "VIX 26.23、高收益債利差 3.76%（30 天 +0.46）",
+   "claim": "傳統金融緊張壓住上方，但未到 VIX≥30 的恐慌拋售，不支持再急跌 10%"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 105.19，30 天 +2.53%",
+   "claim": "美元走強限制反彈空間，難以突破 52,900"
+  },
+  {
+   "id": "fundapr",
+   "value": "資金費率年化 −1.47%，未平倉量比 90 日高點 −39.8%",
+   "claim": "空方付費、槓桿已出清，下殺燃料有限，下方有支撐"
+  },
+  {
+   "id": "combo",
+   "value": "槓桿出清成立（6 次，90 天平均 +21.6%，30 天內跌幅平均 −6.3%／最差 −9.3%）",
+   "claim": "數月期望偏正，但不代表短線見底，僅支持下方不易再急跌"
+  },
+  {
+   "id": "liq",
+   "value": "±5% 多單 3.59 億／空單 4.04 億，多空比 0.89；最大清算區在 ±8% 以外",
+   "claim": "清算地圖接近平衡，近端沒有明顯掃單方向，支持區間"
+  },
+  {
+   "id": "dvol",
+   "value": "DVOL 68.2（7 天前 88.8）",
+   "claim": "恐慌消退，與區間整理一致"
+  }
+ ],
+ "invalidation": {
+  "above": 52900,
+  "below": 42800
+ },
+ "liqSnap": {
+  "at": "2026-12-13T02:14:20.649Z",
+  "price": 47890,
+  "near5": {
+   "long": 3.59,
+   "short": 4.04,
+   "ratio": 0.89
+  },
+  "near10": {
+   "long": 10.57,
+   "short": 12.23,
+   "ratio": 0.86
+  },
+  "h24": {
+   "long": 0.08,
+   "short": 0.23
+  },
+  "longZones": [
+   {
+    "price": 42750,
+    "usd": 1.69,
+    "dist": -10.7
+   },
+   {
+    "price": 43000,
+    "usd": 1.66,
+    "dist": -10.2
+   },
+   {
+    "price": 42250,
+    "usd": 1.39,
+    "dist": -11.8
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 52000,
+    "usd": 1.8,
+    "dist": 8.6
+   },
+   {
+    "price": 52500,
+    "usd": 1.46,
+    "dist": 9.6
+   },
+   {
+    "price": 51750,
+    "usd": 1.13,
+    "dist": 8.1
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-tense",
+  "bull": 2,
+  "bear": 4,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "偏空",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "偏空",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "執行第四批・終極底部（第 3/3 天）",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "槓桿出清",
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "美國現貨比特幣 ETF 12/11 淨流出 1.97 億美元",
+   "source": "KuCoin 每日簡報",
+   "date": "2026-12-12",
+   "url": "https://www.kucoin.com/news/insight/BTC/6b1d41cdfe7b0a0007ed0d9e",
+   "impact": "偏空",
+   "note": "機構資金持續流出，新資金尚未回流"
+  },
+  {
+   "title": "礦工收益比 2022 熊市低點再低 63%",
+   "source": "The Block",
+   "date": "2026-12-11",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-11-bitcoin-miners-face-revenue-squeeze-hashprice-falls-63-below-2022-bear-market-lows-454729",
+   "impact": "偏空",
+   "note": "礦工可能被迫賣幣，短線形成賣壓"
+  },
+  {
+   "title": "FDIC 通過 GENIUS Act 穩定幣最終規則",
+   "source": "The Block",
+   "date": "2026-12-11",
+   "url": "https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693",
+   "impact": "偏多",
+   "note": "穩定幣監管落地，長期有利資金管道"
+  },
+  {
+   "title": "Ledger 舊版 Bitcoin App 漏洞，Taproot 用戶需轉移資金",
+   "source": "The Block",
+   "date": "2026-12-11",
+   "url": "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711",
+   "impact": "中性",
+   "note": "量級小，但加重市場安全焦慮"
+  },
+  {
+   "title": "TD Cowen 下調 2027 年底 BTC 目標至 10.4 萬美元",
+   "source": "The Block",
+   "date": "2026-12-11",
+   "url": "https://www.theblock.co/news/markets/2026-12-11-td-cowen-cuts-year-end-2027-bitcoin-forecast-to-104000-lowers-crypto-treasury-stock-targets-after-quantum-selloff-454733",
+   "impact": "中性",
+   "note": "機構下修預期，但目標仍遠高於現價"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/15zeTuH0mgsurix4nX17fDZCEwfjJOzoA3Xmjce8WLD8/edit"
+}
