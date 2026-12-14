@@ -1,0 +1,181 @@
+{
+ "date": "2026-12-14",
+ "snapshotAt": "2026-12-14T02:11:57.008Z",
+ "price": 47231,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "清算地圖偏下屬短線掃單型走勢，且本週有 PPI、零售銷售數據，3 天內就會見分曉",
+ "target": {
+  "price": 45000
+ },
+ "cycleCall": "深度低估的空頭築底期：週期指數 5.9、7 項核心指標在近 4 年最低 10%、5 個抄底組合成立，數月期望偏正但 30 天內仍可能再探底",
+ "summary": "美元與傳統金融壓力、清算偏下，3 天內下探 45,000",
+ "reasons": [
+  {
+   "id": "tradfi",
+   "value": "VIX 26.23、高收益債利差 3.76%（30 天 +0.46）",
+   "claim": "空頭＋傳統市場緊張行情下，傳統金融壓力傳導到 BTC，上方承壓"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 105.19（30 天 +2.53%），Kashkari 12-13 重申 2027 年再升息",
+   "claim": "美元走強與 Fed 鷹派壓抑反彈"
+  },
+  {
+   "id": "liq",
+   "value": "±5% 多單 6.29 億／空單 3.65 億，多空比 1.72；下方 43,000 多單清算區 1.79 億",
+   "claim": "近端下方多單較多，較可能先往下掃"
+  },
+  {
+   "id": "etf_flow",
+   "value": "ETF 30 日淨流量 -85,822 BTC（1.4% 百分位），最近一日 -4,201 BTC；基差 1.95% 低於套利門檻",
+   "claim": "新資金仍流出，但部分可能是基差套利平倉，權重較低"
+  },
+  {
+   "id": "fundapr",
+   "value": "資金費率年化 -1.76%、OI 比 90 日高點 -43.1%（反方證據）",
+   "claim": "空方付費、槓桿已出清，有軋空風險，因此信心只給低"
+  },
+  {
+   "id": "news",
+   "value": "BTC 週線收 $47,587 結束 9 週連跌（Crypto Briefing 12-14）",
+   "claim": "止跌訊號但 2022 年同型連跌結束後又急跌，不足以推翻偏空"
+  }
+ ],
+ "invalidation": {
+  "above": 50000,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-14T02:14:17.237Z",
+  "price": 47295,
+  "near5": {
+   "long": 6.29,
+   "short": 3.65,
+   "ratio": 1.72
+  },
+  "near10": {
+   "long": 14.54,
+   "short": 9.83,
+   "ratio": 1.48
+  },
+  "h24": {
+   "long": 0.32,
+   "short": 0.43
+  },
+  "longZones": [
+   {
+    "price": 43000,
+    "usd": 1.79,
+    "dist": -9.1
+   },
+   {
+    "price": 42750,
+    "usd": 1.55,
+    "dist": -9.6
+   },
+   {
+    "price": 43250,
+    "usd": 1.51,
+    "dist": -8.6
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 52000,
+    "usd": 1.77,
+    "dist": 9.9
+   },
+   {
+    "price": 52500,
+    "usd": 1.48,
+    "dist": 11
+   },
+   {
+    "price": 52250,
+    "usd": 1.35,
+    "dist": 10.5
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-tense",
+  "bull": 1,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "偏空",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "中性"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "槓桿出清",
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "BTC 週線收在約 $47,587，結束 9 週連跌",
+   "source": "Crypto Briefing",
+   "date": "2026-12-14",
+   "url": "https://cryptobriefing.com/bitcoin-ends-nine-week-losing-streak/",
+   "impact": "中性",
+   "note": "止跌訊號初現，但 2022 年同型連跌結束後又急跌"
+  },
+  {
+   "title": "Kashkari：通膨仍太高，2027 年預期再升息兩次",
+   "source": "investingLive",
+   "date": "2026-12-13",
+   "url": "https://investinglive.com/central-banks/fed-s-kashkari-says-inflation-is-still-way-too-high-after-two-hikes-more-seen-in-2027/",
+   "impact": "偏空",
+   "note": "鷹派支撐美元與短率，壓抑風險資產"
+  },
+  {
+   "title": "現貨 BTC ETF 12-11 淨流出 1.97 億美元，全週淨流入 5.71 億",
+   "source": "Motley Fool",
+   "date": "2026-12-13",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/13/crypto-market-today-dec-13-bitcoin-hovers-near-usd48-000-as-historic-10-week-losing-streak-looms/",
+   "impact": "中性",
+   "note": "週流入轉正但最後兩天轉流出"
+  },
+  {
+   "title": "Strategy 持有 853,000 BTC，帳面虧損約 240 億美元",
+   "source": "Bacoor News",
+   "date": "2026-12-13",
+   "url": "https://news.bacoor.io/market/2026-12-12/",
+   "impact": "偏空",
+   "note": "最大持幣公司深度套牢，限制再融資買幣"
+  },
+  {
+   "title": "第四季 BTC 多單清算累計超過 100 億美元，史上第二高",
+   "source": "Bacoor News",
+   "date": "2026-12-13",
+   "url": "https://news.bacoor.io/market/2026-12-12/",
+   "impact": "中性",
+   "note": "槓桿大量出清，下殺燃料減少"
+  },
+  {
+   "title": "美國參議院通過撥款法案，避免政府關門至 2027-03-19",
+   "source": "Bacoor News",
+   "date": "2026-12-13",
+   "url": "https://news.bacoor.io/market/2026-12-12/",
+   "impact": "中性",
+   "note": "移除年底停擺風險"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1433EsrLEn73dEw8VgbaXaN_7e8q-yzjSLcTtoCO3EFc/edit?usp=drivesdk"
+}
