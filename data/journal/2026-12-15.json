@@ -1,0 +1,158 @@
+{
+ "date": "2026-12-15",
+ "snapshotAt": "2026-12-15T02:11:52.296Z",
+ "price": 45561,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 4,
+ "horizonReason": "PPI、零售銷售與歐洲、英國、日本央行決議集中在 12-15 至 12-18，下方清算區掃單預期應在央行週內兌現",
+ "target": {
+  "price": 43000
+ },
+ "cycleCall": "週期指數 5.5 深度低估、MVRV Z -0.13、五個抄底組合成立，處於週期底部區，但價格低於 50 週均線 37%，空頭築底中",
+ "summary": "清算偏下、美元強勢，4 天內下探 43,000",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "near5 多單 4.43 億／空單 1.34 億，ratio 3.32；near10 ratio 2.24；下方多單區 42,250–43,000",
+   "claim": "下方多單清算遠多於上方空單，短線較可能先往下掃"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 105.81、30 天 +2.49%；Musalem 稱升息到春季、1 月升息機率 80–85%",
+   "claim": "美元與利率群組偏空，本週多家央行升息，總經壓力難在 4 天內緩解"
+  },
+  {
+   "id": "etf_flow",
+   "value": "ETF 近 30 日 -85,822 BTC（p30 1.4%）、最近一日 -4,201 BTC；穩定幣 30 天 -1.89%",
+   "claim": "新資金仍未止血（基差 1.73% 低，部分可能是基差平倉，降權當輔助）"
+  }
+ ],
+ "invalidation": {
+  "above": 49000,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-15T02:14:12.634Z",
+  "price": 45541,
+  "near5": {
+   "long": 4.43,
+   "short": 1.34,
+   "ratio": 3.32
+  },
+  "near10": {
+   "long": 14.77,
+   "short": 6.61,
+   "ratio": 2.24
+  },
+  "h24": {
+   "long": 1.81,
+   "short": 0.11
+  },
+  "longZones": [
+   {
+    "price": 42750,
+    "usd": 1.76,
+    "dist": -6.1
+   },
+   {
+    "price": 43000,
+    "usd": 1.61,
+    "dist": -5.6
+   },
+   {
+    "price": 42250,
+    "usd": 1.57,
+    "dist": -7.2
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 52000,
+    "usd": 1.8,
+    "dist": 14.2
+   },
+   {
+    "price": 51750,
+    "usd": 1.08,
+    "dist": 13.6
+   },
+   {
+    "price": 51000,
+    "usd": 0.94,
+    "dist": 12
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 1,
+  "bear": 2,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "中性"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "槓桿出清",
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "美股收低後 BTC 急跌至 45,000，一小時多單清算 2,247 萬美元",
+   "source": "Bitcoin Magazine",
+   "date": "2026-12-14",
+   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-to-45000",
+   "impact": "偏空",
+   "note": "下方多單仍是被掃對象，美股轉弱傳導到 BTC"
+  },
+  {
+   "title": "Fed Musalem：升息須持續到春季，1 月升息機率約 80–85%",
+   "source": "CoinDesk",
+   "date": "2026-12-14",
+   "url": "https://www.coindesk.com/tech/2026/12/14/bitcoin-slips-below-usd47-000-after-snapping-a-nine-week-losing-streak",
+   "impact": "偏空",
+   "note": "升息循環與強美元是 BTC 主要總經壓力"
+  },
+  {
+   "title": "現貨 BTC ETF 12/7–11 週淨流入 5.713 億美元，結束連 6 週流出，但週五流出 1.972 億",
+   "source": "Bitcoin Magazine",
+   "date": "2026-12-14",
+   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-to-45000",
+   "impact": "中性",
+   "note": "新資金有止血跡象但尚未確認轉向"
+  },
+  {
+   "title": "Strategy 買進 500 BTC，持有 853,500 BTC、平均成本 75,392 美元",
+   "source": "CoinDesk",
+   "date": "2026-12-14",
+   "url": "https://www.coindesk.com/tech/2026/12/14/bitcoin-slips-below-usd47-000-after-snapping-a-nine-week-losing-streak",
+   "impact": "中性",
+   "note": "最大持幣公司仍小額買進，支撐有限"
+  },
+  {
+   "title": "量子疑慮：一週逾 300 億美元 BTC 移出量子脆弱地址，開發者提議遷移後量子標準",
+   "source": "Bytes Europe",
+   "date": "2026-12-15",
+   "url": "https://www.byteseu.com/2588958/",
+   "impact": "中性",
+   "note": "地址遷移可能解釋交易所數據異常，非實際拋售"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1Ym9ph83DxsvdqYCPdZWRHZlM5hQ5W8oh4FY0z6CI-yM/edit"
+}
