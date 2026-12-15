@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T05:14:48.552Z",
+ "generatedAt": "2026-12-15T08:41:35.330Z",
  "date": "2026-12-15",
  "horizonDays": 7,
  "journal": {
@@ -125,7 +125,7 @@
     "rate": 62.5
    }
   },
-  "avgMfe": 11.6,
+  "avgMfe": 11.8,
   "avgMae": 3.4,
   "avgDaysToResolve": 1.9,
   "byIndicator": [
@@ -238,14 +238,14 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -1.8,
+    "ret7": -3.3,
     "ret1": null,
     "ret3": null,
     "liq5": "明確且同向",
-    "mfe": 2.6,
+    "mfe": 4.2,
     "mae": 0,
     "hi": 45450.9,
-    "lo": 44398.3,
+    "lo": 43636.7,
     "hit": null,
     "invalidated": false,
     "intraday": true,
@@ -268,14 +268,14 @@
     "resolvedAt": "2026-12-15",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": -5.2,
-    "ret1": -5.2,
+    "ret7": -6.7,
+    "ret1": -6.7,
     "ret3": null,
     "liq5": "明確且同向",
-    "mfe": 6,
+    "mfe": 7.6,
     "mae": 0.9,
     "hi": 47659.2,
-    "lo": 44398.3,
+    "lo": 43636.7,
     "hit": true,
     "invalidated": false,
     "intraday": true,
@@ -298,14 +298,14 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -6.5,
+    "ret7": -8,
     "ret1": -4.5,
     "ret3": null,
     "liq5": "平衡",
     "mfe": null,
     "mae": null,
     "hi": 48700,
-    "lo": 44398.3,
+    "lo": 43636.7,
     "hit": null,
     "invalidated": false,
     "intraday": true,
@@ -328,14 +328,14 @@
     "resolvedAt": "2026-12-15",
     "daysToResolve": 3,
     "matured": true,
-    "ret7": -5.6,
+    "ret7": -7.1,
     "ret1": 0.3,
-    "ret3": -5.6,
+    "ret3": -7.1,
     "liq5": "平衡",
-    "mfe": 6.4,
+    "mfe": 8,
     "mae": 2.7,
     "hi": 48700,
-    "lo": 44398.3,
+    "lo": 43636.7,
     "hit": true,
     "invalidated": false,
     "intraday": true,
@@ -914,7 +914,7 @@
    "band": "極度恐慌",
    "tone": "buy",
    "n": 4,
-   "avg7": 1.1,
+   "avg7": 0.7,
    "up7": 50
   },
   {
@@ -932,7 +932,7 @@
    "band": "恐慌避險",
    "tone": "buy",
    "n": 23,
-   "avg7": -7.9,
+   "avg7": -8,
    "up7": 17.4
   },
   {
@@ -941,7 +941,7 @@
    "band": "中性",
    "tone": "neutral",
    "n": 20,
-   "avg7": -8.8,
+   "avg7": -8.9,
    "up7": 5
   },
   {
@@ -968,7 +968,7 @@
    "band": "偏低",
    "tone": "neutral",
    "n": 18,
-   "avg7": -8.6,
+   "avg7": -8.7,
    "up7": 16.7
   },
   {
@@ -995,7 +995,7 @@
    "band": "偏低",
    "tone": "neutral",
    "n": 22,
-   "avg7": -7.2,
+   "avg7": -7.3,
    "up7": 18.2
   },
   {
@@ -1004,7 +1004,7 @@
    "band": "中性",
    "tone": "neutral",
    "n": 34,
-   "avg7": -8.7,
+   "avg7": -8.8,
    "up7": 11.8
   },
   {
@@ -1013,7 +1013,7 @@
    "band": "走弱",
    "tone": "warn",
    "n": 13,
-   "avg7": -11.5,
+   "avg7": -11.6,
    "up7": 15.4
   },
   {
@@ -1065,7 +1065,7 @@
     "band": "極度恐慌",
     "tone": "buy",
     "n": 4,
-    "avg7": 1.1,
+    "avg7": 0.7,
     "up7": 50,
     "agree": true
    },
@@ -1085,7 +1085,7 @@
     "band": "恐慌避險",
     "tone": "buy",
     "n": 23,
-    "avg7": -7.9,
+    "avg7": -8,
     "up7": 17.4,
     "agree": false
    },
@@ -1105,7 +1105,7 @@
     "band": "走弱",
     "tone": "warn",
     "n": 13,
-    "avg7": -11.5,
+    "avg7": -11.6,
     "up7": 15.4,
     "agree": true
    },
@@ -1123,12 +1123,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 2.851,
+  "multiple": 2.807,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 41.2,
+  "drawdownNow": 42.1,
   "spotWeight": 100,
-  "price": 44757
+  "price": 44063
  },
  "ledger": [
   {
