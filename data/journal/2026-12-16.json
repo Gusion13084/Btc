@@ -1,0 +1,163 @@
+{
+ "date": "2026-12-16",
+ "snapshotAt": "2026-12-16T02:12:04.177Z",
+ "price": 44589,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "判斷是先往下掃 42,800–43,000 多單清算區，屬短線掃單，3 天內應見分曉",
+ "target": {
+  "price": 42800
+ },
+ "cycleCall": "週期指數 5.4、核心估值在近 4 年最低 3%、低於 50 週均線 38%，5 個底部組合全成立：已在週期底部區，但空頭未結束、築底需時間",
+ "summary": "清算極度偏下、美元強勢，3 天內下掃 42,800",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 8.36 億、空單 1.62 億，多空比 5.17；最大多單區 42,800（1.82 億，-4.0%）",
+   "claim": "下方多單清算燃料遠多於上方，短線較可能先往下掃"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 106.04、30 天 +2.71%；BTC 與美元 13 週相關 -0.56；Williams 稱明年可能再升息",
+   "claim": "美元與利率壓力持續壓制 BTC"
+  },
+  {
+   "id": "etf_flow",
+   "value": "ETF 30 日 -85,539 BTC（1.7% 百分位）、12-14 淨流出 2.89 億美元連 3 天；基差 1.11% 低於套利門檻",
+   "claim": "新資金持續流出，部分可能是基差平倉，作為補充理由"
+  },
+  {
+   "id": "tradfi",
+   "value": "VIX 24.61、高收益債利差 3.85%（30 天 +0.62）",
+   "claim": "傳統金融緊張，壓力傳導到 BTC"
+  }
+ ],
+ "invalidation": {
+  "above": 47800,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-16T02:14:29.097Z",
+  "price": 44574,
+  "near5": {
+   "long": 8.36,
+   "short": 1.62,
+   "ratio": 5.17
+  },
+  "near10": {
+   "long": 14.39,
+   "short": 6.23,
+   "ratio": 2.31
+  },
+  "h24": {
+   "long": 0.97,
+   "short": 0.84
+  },
+  "longZones": [
+   {
+    "price": 42800,
+    "usd": 1.82,
+    "dist": -4
+   },
+   {
+    "price": 43000,
+    "usd": 1.5,
+    "dist": -3.5
+   },
+   {
+    "price": 42200,
+    "usd": 1.37,
+    "dist": -5.3
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 49600,
+    "usd": 0.88,
+    "dist": 11.3
+   },
+   {
+    "price": 49000,
+    "usd": 0.87,
+    "dist": 9.9
+   },
+   {
+    "price": 49200,
+    "usd": 0.77,
+    "dist": 10.4
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-tense",
+  "bull": 1,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "偏空",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "中性"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "槓桿出清",
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "紐約 Fed 總裁 Williams 稱明年可能需再升息，核心 PPI 高於預期，美元指數站上 106",
+   "source": "CoinDesk",
+   "date": "2026-12-15",
+   "url": "https://www.coindesk.com/markets/2026/12/15/live-news-bitcoin-slides-below-usd45-000-as-dollar-eyes-eighth-weekly-gain",
+   "impact": "偏空",
+   "note": "升息預期與美元走強是本行情主要壓力來源"
+  },
+  {
+   "title": "美國現貨 BTC ETF 週一淨流出 2.89 億美元，連續第 3 天流出",
+   "source": "The Block",
+   "date": "2026-12-15",
+   "url": "https://theblock.co/news/markets/2026-12-15-bitcoin-slides-44000-etf-outflows-455411",
+   "impact": "偏空",
+   "note": "機構需求持續退潮，年底稅損賣出加壓"
+  },
+  {
+   "title": "Strategy 股價跌至 2024 年 2 月以來最低，Saylor 承認 STRC 發行過量",
+   "source": "CoinDesk",
+   "date": "2026-12-15",
+   "url": "https://www.coindesk.com/markets/2026/12/15/live-news-bitcoin-slides-below-usd45-000-as-dollar-eyes-eighth-weekly-gain",
+   "impact": "偏空",
+   "note": "最大持幣公司融資工具承壓，買幣能力受疑"
+  },
+  {
+   "title": "OCC 呼籲穩定幣發行商在 GENIUS Act 1 月 18 日規則前申請牌照豁免",
+   "source": "Bitpredict（彙整 CoinDesk、The Block）",
+   "date": "2026-12-14",
+   "url": "https://www.bitpredict.io/crypto-news/2026-12-15",
+   "impact": "中性",
+   "note": "穩定幣合規期限逼近，長期利於規範化"
+  },
+  {
+   "title": "24 州起訴 CFTC，要求延後預測市場公共利益規則",
+   "source": "Bitpredict（彙整 CoinDesk、The Defiant）",
+   "date": "2026-12-14",
+   "url": "https://www.bitpredict.io/crypto-news/2026-12-15",
+   "impact": "中性",
+   "note": "監管權之爭，對 BTC 直接影響有限"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1aRwHI8FW22-HXG8Lvmp1lq2JOXzP2PtMF9QPMaDH75I/edit"
+}
