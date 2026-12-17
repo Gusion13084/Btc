@@ -1,0 +1,158 @@
+{
+ "date": "2026-12-17",
+ "snapshotAt": "2026-12-17T02:12:04.043Z",
+ "price": 44882,
+ "bias": "偏多",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "判斷是先往上掃 ±5% 內偏重的空單清算，屬短線掃單，3 天內應見分曉",
+ "target": {
+  "price": 46500
+ },
+ "cycleCall": "週期指數 5.5 深度低估、MVRV Z 與 NUPL 在近 4 年最低 3%、五個底部組合成立，屬底部區但空頭趨勢與總經逆風未解除",
+ "summary": "空單清算集中上方、資金費率翻正，3 天內反彈 46,500",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 0.87 億、空單 3.46 億，多空比 0.25；資金費率由 -0.22% 轉為 0.79%",
+   "claim": "近端清算燃料在上方，短線較可能先往上掃空單"
+  },
+  {
+   "id": "combo",
+   "value": "槓桿出清成立（6 次，90 天 +21.6%、上漲 83%；30 天跌幅平均 -6.3%／最差 -9.3%；本次 -26.7%／最大 -29.7%）；OI 較 90 日高點 -43.4%",
+   "claim": "槓桿已出清，連環爆倉的下殺燃料減少（非見底證據）"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 106.31、30 天 +2.74%，BTC 與美元 13 週相關 -0.53；1 月升息機率逾 80%；ETF 4 天流出 7.78 億美元",
+   "claim": "反方證據：總經與新資金偏空，限制反彈幅度，因此只給低信心、目標放在 ±5% 內"
+  }
+ ],
+ "invalidation": {
+  "above": null,
+  "below": 42300
+ },
+ "liqSnap": {
+  "at": "2026-12-17T02:15:00.706Z",
+  "price": 44876,
+  "near5": {
+   "long": 0.87,
+   "short": 3.46,
+   "ratio": 0.25
+  },
+  "near10": {
+   "long": 8.81,
+   "short": 9.43,
+   "ratio": 0.93
+  },
+  "h24": {
+   "long": 1.01,
+   "short": 1.08
+  },
+  "longZones": [
+   {
+    "price": 42200,
+    "usd": 1.64,
+    "dist": -6
+   },
+   {
+    "price": 42000,
+    "usd": 0.98,
+    "dist": -6.4
+   },
+   {
+    "price": 40000,
+    "usd": 0.95,
+    "dist": -10.9
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 49000,
+    "usd": 1,
+    "dist": 9.2
+   },
+   {
+    "price": 51200,
+    "usd": 0.84,
+    "dist": 14.1
+   },
+   {
+    "price": 48600,
+    "usd": 0.82,
+    "dist": 8.3
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-tense",
+  "bull": 1,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "偏空",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "中性"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "槓桿出清",
+  "投降共振",
+  "情緒＋估值",
+  "期權恐慌",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "美國現貨 BTC ETF 連續 4 天淨流出約 7.78 億美元，12-15 單日流出 2.508 億美元",
+   "source": "Bitcoin Magazine",
+   "date": "2026-12-16",
+   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-continues-falling-near-43000",
+   "impact": "偏空",
+   "note": "機構需求持續退潮，抵銷 12-07～12-09 的流入"
+  },
+  {
+   "title": "11 月核心 PPI 月增 0.4% 高於預期，1 月 Fed 再升息機率超過 80%",
+   "source": "TokenPost",
+   "date": "2026-12-16",
+   "url": "https://www.tokenpost.com/news/investing/76505",
+   "impact": "偏空",
+   "note": "升息預期推升美元，是本輪空頭主要壓力"
+  },
+  {
+   "title": "Coinbase 開始自家錢包間搬移 BTC，Strategy 相關錢包移動 26,967 BTC",
+   "source": "Bitcoin Magazine",
+   "date": "2026-12-16",
+   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-continues-falling-near-43000",
+   "impact": "中性",
+   "note": "可能解釋交易所數據的錢包歸類異常，不代表真實買賣"
+  },
+  {
+   "title": "量子／AI 破解加密疑慮被列為 BTC 下跌原因之一",
+   "source": "Motley Fool",
+   "date": "2026-12-16",
+   "url": "https://www.fool.com/investing/2026/12/16/why-bitcoin-is-down-again/",
+   "impact": "偏空",
+   "note": "情緒面利空，尚無實證但恐慌期易放大賣壓"
+  },
+  {
+   "title": "美國參議員施壓 OCC 質疑 World Liberty 銀行執照",
+   "source": "The Crypto Desk",
+   "date": "2026-12-15",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-wednesday-16-december",
+   "impact": "中性",
+   "note": "穩定幣監管與政治風險事件，對 BTC 直接影響有限"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1A0jzYhZsmGdkm6Mq4yDLXrUb4dqFNhiz6odJNN4nLMM/edit"
+}
