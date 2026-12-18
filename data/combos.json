@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-17T15:09:54.854Z",
- "date": "2026-12-17",
+ "generatedAt": "2026-12-18T02:15:28.036Z",
+ "date": "2026-12-18",
  "from": "2023-01-30",
  "base": {
-  "avg30": 2.9,
+  "avg30": 2.8,
   "avg90": 10.2,
   "up90": 59
  },
@@ -17,17 +17,17 @@
     {
      "label": "資金費率年化 ≤ 1%",
      "met": false,
-     "value": "1.1%"
+     "value": "1.5%"
     },
     {
      "label": "未平倉量比 90 日高點少 20% 以上",
      "met": true,
-     "value": "−43.4%"
+     "value": "−46.1%"
     },
     {
      "label": "30 天跌幅超過 10%",
      "met": true,
-     "value": "-29.5%"
+     "value": "-28.7%"
     }
    ],
    "met": 2,
@@ -47,8 +47,8 @@
    "current": {
     "date": "2026-11-23",
     "price": 61214,
-    "days": 24,
-    "ret": -25.3,
+    "days": 25,
+    "ret": -26.6,
     "maxDD": -29.7
    },
    "events": [
@@ -110,7 +110,7 @@
     {
      "label": "獲利籌碼 < 55%",
      "met": true,
-     "value": "38.4%"
+     "value": "39.1%"
     },
     {
      "label": "恐懼貪婪 ≤ 20",
@@ -123,20 +123,20 @@
    "active": true,
    "since": "2026-11-18",
    "stats": {
-    "events": 3,
-    "avg7": 1.6,
-    "avg30": 4.5,
+    "events": 4,
+    "avg7": 0.2,
+    "avg30": -3.8,
     "avg90": 9.3,
     "up90": 67,
-    "mae30": -5.3,
-    "worst30": -8.3,
+    "mae30": -11.9,
+    "worst30": -31.7,
     "small": true
    },
    "current": {
     "date": "2026-11-18",
     "price": 62985,
-    "days": 29,
-    "ret": -27.4,
+    "days": 30,
+    "ret": -28.7,
     "maxDD": -31.7
    },
    "events": [
@@ -161,7 +161,7 @@
     {
      "date": "2026-11-18",
      "price": 62985,
-     "r30": null,
+     "r30": -28.7,
      "r90": null
     }
    ]
@@ -180,7 +180,7 @@
     {
      "label": "MVRV Z-Score ≤ 1",
      "met": true,
-     "value": "-0.14"
+     "value": "-0.13"
     }
    ],
    "met": 2,
@@ -200,8 +200,8 @@
    "current": {
     "date": "2026-11-14",
     "price": 64115,
-    "days": 33,
-    "ret": -28.7,
+    "days": 34,
+    "ret": -29.9,
     "maxDD": -32.9
    },
    "events": [
@@ -234,18 +234,18 @@
     {
      "label": "DVOL 在一年 80% 百分位以上",
      "met": true,
-     "value": "95.9%"
+     "value": "95.6%"
     },
     {
      "label": "14 天跌幅超過 10%",
-     "met": true,
-     "value": "-13.3%"
+     "met": false,
+     "value": "-1.1%"
     }
    ],
-   "met": 2,
+   "met": 1,
    "total": 2,
-   "active": true,
-   "since": "2026-12-03",
+   "active": false,
+   "since": null,
    "stats": {
     "events": 4,
     "avg7": 0.5,
@@ -259,8 +259,8 @@
    "current": {
     "date": "2026-11-20",
     "price": 58806,
-    "days": 27,
-    "ret": -22.2,
+    "days": 28,
+    "ret": -23.6,
     "maxDD": -26.8
    },
    "events": [
@@ -305,12 +305,12 @@
     {
      "label": "ETF 30 日淨流量百分位 ≤ 10",
      "met": true,
-     "value": "1.1%"
+     "value": "0.6%"
     },
     {
      "label": "週期指數 < 20",
      "met": true,
-     "value": "5.7"
+     "value": "5.3"
     }
    ],
    "met": 2,
@@ -330,8 +330,8 @@
    "current": {
     "date": "2026-11-20",
     "price": 58806,
-    "days": 27,
-    "ret": -22.2,
+    "days": 28,
+    "ret": -23.6,
     "maxDD": -26.8
    },
    "events": [
