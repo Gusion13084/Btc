@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-18",
+ "snapshotAt": "2026-12-18T02:12:08.242Z",
+ "price": 44931,
+ "bias": "偏多",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "依據上方空單清算的短線掃單，這類走勢通常 1–3 天內發生或失效",
+ "target": {
+  "price": 47200
+ },
+ "cycleCall": "空頭後段深度低估（週期指數 5.3、MVRV Z -0.13、低於 50 週均線 37.6%），三個低估組合成立屬築底階段，但新資金仍流出、底部時間未確認",
+ "summary": "空單清算集中上方、槓桿已出清，3 天內反彈 47,200",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 0.95 億、空單 4.21 億，多空比 0.23",
+   "claim": "上方空單是下方 4 倍多，價格較可能先往上掃"
+  },
+  {
+   "id": "leverage",
+   "value": "OI 較 90 日高點 -46.1%、資金費率年化 1.51%、多空帳戶比 2.85→2.15、12-17 清算 87% 為空單",
+   "claim": "槓桿已出清且空方擁擠，空單回補提供反彈燃料"
+  },
+  {
+   "id": "tradfi",
+   "value": "12-17 那斯達克期貨 +1.9%、美元指數回落 0.3% 至 106.24；BTC 與美元 13 週相關 -0.54",
+   "claim": "美股反彈與美元喘息短線利於 BTC 反彈（但美元、傳統金融、新資金群組仍偏空，信心低）"
+  }
+ ],
+ "invalidation": {
+  "above": null,
+  "below": 41900
+ },
+ "liqSnap": {
+  "at": "2026-12-18T02:15:27.263Z",
+  "price": 44997,
+  "near5": {
+   "long": 0.95,
+   "short": 4.21,
+   "ratio": 0.23
+  },
+  "near10": {
+   "long": 8.02,
+   "short": 9.82,
+   "ratio": 0.82
+  },
+  "h24": {
+   "long": 0,
+   "short": 0
+  },
+  "longZones": [
+   {
+    "price": 42200,
+    "usd": 1.61,
+    "dist": -6.2
+   },
+   {
+    "price": 42000,
+    "usd": 0.97,
+    "dist": -6.7
+   },
+   {
+    "price": 40000,
+    "usd": 0.83,
+    "dist": -11.1
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 49000,
+    "usd": 0.9,
+    "dist": 8.9
+   },
+   {
+    "price": 51200,
+    "usd": 0.83,
+    "dist": 13.8
+   },
+   {
+    "price": 48600,
+    "usd": 0.8,
+    "dist": 8
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-tense",
+  "bull": 1,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "偏空",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "中性"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "美國現貨 BTC ETF 連續 5 天淨流出約 10.6 億美元，持倉降至 2025 年 5 月以來最低",
+   "source": "Invezz／Longbridge",
+   "date": "2026-12-17",
+   "url": "https://invezz.com/news/2026/12/17/bitcoin-price-today-rebounds-highest-since-tuesday-despite-etf-outflows/",
+   "impact": "偏空",
+   "note": "機構資金持續撤出，新資金尚未回流"
+  },
+  {
+   "title": "美元指數創 21 個月新高，Fed 上週升息 1 碼且點陣圖暗示 2027 再升",
+   "source": "FXStreet",
+   "date": "2026-12-17",
+   "url": "https://fxstreet.com/cryptocurrencies/news/bitcoin-price-forecast-etf-outflows-and-usd-strength-keep-btc-bulls-on-the-defensive-202612171111",
+   "impact": "偏空",
+   "note": "強美元與緊縮預期是本輪下跌主因之一"
+  },
+  {
+   "title": "Strategy 錢包轉移約 26,967 BTC，MSTR 跌 5.5% 創新低（無出售證據）",
+   "source": "The Motley Fool",
+   "date": "2026-12-16",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-strategy-stock-hits-fresh-lows-as-a-usd1-18-billion-bitcoin-transfer-raises-questions/?.tsrc=rss",
+   "impact": "偏空",
+   "note": "市場擔心最大持幣公司被迫賣幣"
+  },
+  {
+   "title": "美中晶片合作跡象帶動那斯達克期貨 +1.9%，BTC 空單清算佔 87%",
+   "source": "Invezz",
+   "date": "2026-12-17",
+   "url": "https://invezz.com/news/2026/12/17/bitcoin-price-today-rebounds-highest-since-tuesday-despite-etf-outflows/",
+   "impact": "偏多",
+   "note": "風險偏好回升、空單回補推動反彈"
+  },
+  {
+   "title": "CFTC 召開 24/7 衍生品清算圓桌會，討論代幣化抵押品",
+   "source": "Blockhead",
+   "date": "2026-12-17",
+   "url": "https://www.blockhead.co/2026/12/17/cftc-asks-if-tokenised-collateral-can-make-24-7-derivatives-clearing-work/",
+   "impact": "中性",
+   "note": "長期利於基礎建設，短線影響有限"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1fjym0XqrIoe60KNLTohmMZE4frATLTDvqB_ucEaSqWM/edit"
+}
