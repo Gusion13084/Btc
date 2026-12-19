@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-19",
+ "snapshotAt": "2026-12-19T02:12:08.376Z",
+ "price": 47051,
+ "bias": "偏多",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "判斷是上方空單清算區被逐步掃掉的短線掃單行情，通常 1–3 天內完成，週末流動性低易放大掃單",
+ "target": {
+  "price": 49000
+ },
+ "cycleCall": "週期指數 7.0 深度低估、核心估值指標全在近 4 年最低 3%、三個底部組合成立，數月尺度偏多但空頭趨勢未扭轉仍可能再探底",
+ "summary": "空單清算極度集中上方，3 天內上掃 49,000",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 1.04 億、空單 9.18 億、多空比 0.11；±10% 多空比 0.37；上方空單區 47,250、49,000",
+   "claim": "上方空單是下方多單約 9 倍，短線最可能往上掃空單"
+  },
+  {
+   "id": "leverage",
+   "value": "資金費率年化 2.35%、OI 較 90 日高點 -46.2%、期權偏斜 10.3（恐慌避險）",
+   "claim": "槓桿已出清、多頭不擁擠而空方付避險成本，軋空燃料充足"
+  },
+  {
+   "id": "tradfi",
+   "value": "VIX 12/18 回落 14.7% 至 17.39、S&P 500 +1.46%（新聞）；網站 VIX 20.38（12-17）",
+   "claim": "此行情優先看的傳統金融壓力短線緩和，減輕對 BTC 的壓力"
+  }
+ ],
+ "invalidation": {
+  "above": null,
+  "below": 44300
+ },
+ "liqSnap": {
+  "at": "2026-12-19T02:15:12.566Z",
+  "price": 47157,
+  "near5": {
+   "long": 1.04,
+   "short": 9.18,
+   "ratio": 0.11
+  },
+  "near10": {
+   "long": 5.58,
+   "short": 15.26,
+   "ratio": 0.37
+  },
+  "h24": {
+   "long": 0.44,
+   "short": 1.12
+  },
+  "longZones": [
+   {
+    "price": 42250,
+    "usd": 2,
+    "dist": -10.4
+   },
+   {
+    "price": 41250,
+    "usd": 1.49,
+    "dist": -12.5
+   },
+   {
+    "price": 40750,
+    "usd": 1.36,
+    "dist": -13.6
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 47250,
+    "usd": 1.34,
+    "dist": 0.2
+   },
+   {
+    "price": 49000,
+    "usd": 1.28,
+    "dist": 3.9
+   },
+   {
+    "price": 52000,
+    "usd": 1.27,
+    "dist": 10.3
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-tense",
+  "bull": 2,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "偏空",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "日本央行意外升息一碼，引發日圓套利平倉疑慮，BTC 回落至約 44,700",
+   "source": "Finexus／Rio Times",
+   "date": "2026-12-18",
+   "url": "https://api.finexus.net/api/news/earnings/139563/html",
+   "impact": "偏空",
+   "note": "便宜日圓融資曾支撐風險資產，升息可能抽走槓桿資金"
+  },
+  {
+   "title": "美國 10 年期殖利率 4.98%、美元指數 106.44；VIX 回落至 17.39",
+   "source": "Rio Times",
+   "date": "2026-12-18",
+   "url": "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-december-18-2026",
+   "impact": "偏空",
+   "note": "高殖利率與強美元壓制無息資產，VIX 回落略為抵銷"
+  },
+  {
+   "title": "美國現貨 BTC ETF 12/17 淨流出 8,935 萬美元，連續第 6 日流出",
+   "source": "Crypto Briefing",
+   "date": "2026-12-18",
+   "url": "https://cryptobriefing.com/ether-etfs-inflows-bitcoin-etfs-outflows",
+   "impact": "偏空",
+   "note": "機構資金持續撤出"
+  },
+  {
+   "title": "CryptoQuant：12/17 單日已實現虧損創紀錄 96 億美元，但不到 1% 轉入交易所",
+   "source": "CoinMarketCap",
+   "date": "2026-12-18",
+   "url": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-18-2026",
+   "impact": "中性",
+   "note": "典型投降換手，但賣出的幣多數未進交易所"
+  },
+  {
+   "title": "Strategy 股價大漲 9.6%，853,500 BTC 帳面虧損約 262 億美元",
+   "source": "Startup Fortune",
+   "date": "2026-12-18",
+   "url": "https://startupfortune.com/strategy-stock-jumps-96-on-a-bitcoin-bounce-while-its-coins-sit-26-billion-under-water/",
+   "impact": "中性",
+   "note": "最大企業持有者未見拋售，但長期償債壓力是潛在風險"
+  },
+  {
+   "title": "Chainalysis：2026 年加密貨幣被盜創紀錄 100 億美元；BTC 抗量子提案修訂",
+   "source": "CoinMarketCap",
+   "date": "2026-12-18",
+   "url": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-18-2026",
+   "impact": "中性",
+   "note": "安全事件拖累信心，抗量子進展降低疑慮"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1ywX3uMH4mQ1BDQd-YOu-zdgU0xjxqUO7mBHvfgyskOs/edit"
+}
