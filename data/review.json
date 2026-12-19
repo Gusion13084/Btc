@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-19T02:15:23.332Z",
+ "generatedAt": "2026-12-19T10:53:49.327Z",
  "date": "2026-12-19",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
-  "total": 29,
+  "total": 30,
   "matured": 29,
   "scored": 29,
   "hitRate": 69,
@@ -14,7 +14,7 @@
    "未達": 3,
    "同日觸及": 0,
    "第 0 天待確認": 0,
-   "進行中": 0
+   "進行中": 1
   },
   "invalidatedRate": 27.6,
   "byBias": {
@@ -71,7 +71,7 @@
    "明確且同向": {
     "n": 14,
     "hitRate": 92.9,
-    "tracking": 0,
+    "tracking": 1,
     "dates": [
      "2026-12-02",
      "2026-12-03",
@@ -86,7 +86,8 @@
      "2026-12-15",
      "2026-12-16",
      "2026-12-17",
-     "2026-12-18"
+     "2026-12-18",
+     "2026-12-19"
     ]
    },
    "明確但反向": {
@@ -231,6 +232,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-19",
+    "bias": "偏多",
+    "confidence": "低",
+    "price": 47051,
+    "summary": "空單清算極度集中上方，3 天內上掃 49,000",
+    "horizonDays": 3,
+    "endDate": "2026-12-22",
+    "target": 49000,
+    "invalidation": {
+     "above": null,
+     "below": 44300
+    },
+    "status": "進行中",
+    "resolvedAt": null,
+    "daysToResolve": null,
+    "matured": false,
+    "ret7": -0.2,
+    "ret1": null,
+    "ret3": null,
+    "liq5": "明確且同向",
+    "mfe": 0.8,
+    "mae": 0.9,
+    "hi": 47445.4,
+    "lo": 46627.7,
+    "hit": null,
+    "invalidated": false,
+    "intraday": true,
+    "day0": "hourly"
+   },
+   {
     "date": "2026-12-18",
     "bias": "偏多",
     "confidence": "低",
@@ -247,13 +278,13 @@
     "resolvedAt": "2026-12-19",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 4.7,
-    "ret1": 4.7,
+    "ret7": 4.5,
+    "ret1": 4.5,
     "ret3": null,
     "liq5": "明確且同向",
-    "mfe": 5.1,
+    "mfe": 5.6,
     "mae": 2.6,
-    "hi": 47230,
+    "hi": 47445.4,
     "lo": 43772.8,
     "hit": true,
     "invalidated": false,
@@ -277,13 +308,13 @@
     "resolvedAt": "2026-12-19",
     "daysToResolve": 2,
     "matured": true,
-    "ret7": 4.8,
+    "ret7": 4.6,
     "ret1": 1.8,
     "ret3": null,
     "liq5": "明確且同向",
-    "mfe": 5.2,
+    "mfe": 5.7,
     "mae": 2.5,
-    "hi": 47230,
+    "hi": 47445.4,
     "lo": 43772.8,
     "hit": true,
     "invalidated": false,
@@ -307,13 +338,13 @@
     "resolvedAt": "2026-12-16",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": 5.5,
+    "ret7": 5.3,
     "ret1": 0.4,
-    "ret3": 5.5,
+    "ret3": 5.3,
     "liq5": "明確且同向",
     "mfe": 4.8,
-    "mae": 5.9,
-    "hi": 47230,
+    "mae": 6.4,
+    "hi": 47445.4,
     "lo": 42450.8,
     "hit": true,
     "invalidated": false,
@@ -337,13 +368,13 @@
     "resolvedAt": "2026-12-16",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 3.3,
+    "ret7": 3.1,
     "ret1": -3.5,
     "ret3": 0.3,
     "liq5": "明確且同向",
     "mfe": 6.8,
-    "mae": 3.7,
-    "hi": 47230,
+    "mae": 4.1,
+    "hi": 47445.4,
     "lo": 42450.8,
     "hit": true,
     "invalidated": false,
@@ -829,36 +860,6 @@
     "invalidated": false,
     "intraday": true,
     "day0": "hourly"
-   },
-   {
-    "date": "2026-11-28",
-    "bias": "偏空",
-    "confidence": "低",
-    "price": 60115,
-    "summary": "ETF 流出、升息預期壓頂，6 天內下探 56,700",
-    "horizonDays": 6,
-    "endDate": "2026-12-04",
-    "target": 56700,
-    "invalidation": {
-     "above": 63600,
-     "below": null
-    },
-    "status": "成功",
-    "resolvedAt": "2026-12-03",
-    "daysToResolve": 5,
-    "matured": true,
-    "ret7": -24.4,
-    "ret1": -0.3,
-    "ret3": -0.8,
-    "liq5": null,
-    "mfe": 29.3,
-    "mae": 2.2,
-    "hi": 61457.4,
-    "lo": 42500,
-    "hit": true,
-    "invalidated": false,
-    "intraday": true,
-    "day0": "hourly"
    }
   ]
  },
@@ -914,7 +915,7 @@
    "band": "恐慌升溫",
    "tone": "buy",
    "n": 5,
-   "avg7": -3.5,
+   "avg7": -3.6,
    "up7": 20
   },
   {
@@ -1013,7 +1014,7 @@
    "band": "空頭付費，空頭擁擠",
    "tone": "buy",
    "n": 3,
-   "avg7": -2.7,
+   "avg7": -2.8,
    "up7": 0
   },
   {
@@ -1083,7 +1084,7 @@
     "band": "恐慌升溫",
     "tone": "buy",
     "n": 5,
-    "avg7": -3.5,
+    "avg7": -3.6,
     "up7": 20,
     "agree": false
    },
@@ -1133,7 +1134,7 @@
     "band": "空頭付費，空頭擁擠",
     "tone": "buy",
     "n": 3,
-    "avg7": -2.7,
+    "avg7": -2.8,
     "up7": 0,
     "agree": false
    },
@@ -1161,12 +1162,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 2.997,
+  "multiple": 2.992,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 38.2,
+  "drawdownNow": 38.3,
   "spotWeight": 100,
-  "price": 47051
+  "price": 46963
  },
  "ledger": [
   {
