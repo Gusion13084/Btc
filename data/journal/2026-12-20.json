@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-20",
+ "snapshotAt": "2026-12-20T02:12:16.467Z",
+ "price": 46791,
+ "bias": "偏多",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "判斷是往上掃上方空單清算區，掃單通常 1–3 天內發生，且 12/23 PCE 公布後總經變數改變",
+ "target": {
+  "price": 48500
+ },
+ "cycleCall": "週期指數 7.8 深度低估、MVRV Z 與 NUPL 近 4 年最低 2.5%、3 個底部組合成立，屬週期底部區，但趨勢仍空頭、可能區間築底",
+ "summary": "空單清算集中上方，3 天內上掃 48,500",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 空單 6.75 億、多單 2.82 億、多空比 0.42；上方 48,500 空單 1.64 億",
+   "claim": "上方空單明顯較多，短線較可能先往上掃"
+  },
+  {
+   "id": "news",
+   "value": "12/19 擠空清算逾 3.13 億美元空單；BTC ETF 12/18 淨流入 1,260 萬美元，結束連 6 日流出",
+   "claim": "賣壓暫歇、空單回補動能支持短線上掃，但非新資金回流"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 30 天 +2.29%、高收益債利差 30 天 +0.55、Williams 鷹派",
+   "claim": "總經逆風與 4 個偏空群組限制上漲空間，信心只能低、目標只設最近清算區"
+  }
+ ],
+ "invalidation": {
+  "above": null,
+  "below": 44600
+ },
+ "liqSnap": {
+  "at": "2026-12-20T02:15:51.603Z",
+  "price": 46793,
+  "near5": {
+   "long": 2.82,
+   "short": 6.75,
+   "ratio": 0.42
+  },
+  "near10": {
+   "long": 9.73,
+   "short": 13.85,
+   "ratio": 0.7
+  },
+  "h24": {
+   "long": 0.12,
+   "short": 0.17
+  },
+  "longZones": [
+   {
+    "price": 42250,
+    "usd": 2.37,
+    "dist": -9.7
+   },
+   {
+    "price": 41250,
+    "usd": 1.42,
+    "dist": -11.8
+   },
+   {
+    "price": 40750,
+    "usd": 1.29,
+    "dist": -12.9
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 48500,
+    "usd": 1.64,
+    "dist": 3.6
+   },
+   {
+    "price": 49000,
+    "usd": 1.24,
+    "dist": 4.7
+   },
+   {
+    "price": 52000,
+    "usd": 1.21,
+    "dist": 11.1
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-tense",
+  "bull": 1,
+  "bear": 4,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "偏空",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "偏空",
+   "exchange": "中性"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "BTC 單日漲逾 6% 站上 47,000，BTC＋ETH 空單清算逾 3.13 億美元",
+   "source": "Binance Square",
+   "date": "2026-12-19",
+   "url": "https://www.binance.com/en/square/post/12-19-2026-bitcoin-news-bitcoin-tops-47-000-in-6-jump-as-rally-wipes-out-313-million-in-btc-and-eth-shorts-400572256612313",
+   "impact": "偏多",
+   "note": "反彈主因是空單回補，上方空單仍密集"
+  },
+  {
+   "title": "美國現貨 BTC ETF 12/18 淨流入 1,260 萬美元，結束連 6 日約 11.5 億美元流出",
+   "source": "Binance Square",
+   "date": "2026-12-19",
+   "url": "https://www.binance.com/en/square/post/12-19-2026-bitcoin-news-bitcoin-tops-47-000-in-6-jump-as-rally-wipes-out-313-million-in-btc-and-eth-shorts-400572256612313",
+   "impact": "偏多",
+   "note": "機構賣壓暫歇但金額小"
+  },
+  {
+   "title": "紐約 Fed 總裁 Williams：AI 投資是需求衝擊，可能需要更高利率",
+   "source": "The Crypto Desk",
+   "date": "2026-12-19",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-19-december",
+   "impact": "偏空",
+   "note": "降息預期降溫，支撐美元與實質利率"
+  },
+  {
+   "title": "「遺棄比特幣」訴訟點名地址 45 小時內移動 7,522.59 BTC",
+   "source": "The Crypto Desk",
+   "date": "2026-12-19",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-19-december",
+   "impact": "偏空",
+   "note": "沉睡大額籌碼移動，潛在賣壓"
+  },
+  {
+   "title": "SEC 職員給予 Bullish 與 Equiniti Digital Share Bridge 不採取行動函",
+   "source": "The Crypto Desk",
+   "date": "2026-12-19",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-19-december",
+   "impact": "中性",
+   "note": "監管持續放行，短線影響小"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1oCN3JJFjhsgMpoHZIVmUC-FYQmuqSsPurp9kywC06Gk/edit"
+}
