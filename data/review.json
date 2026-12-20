@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-20T02:16:01.867Z",
+ "generatedAt": "2026-12-20T06:32:37.541Z",
  "date": "2026-12-20",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
-  "total": 30,
+  "total": 31,
   "matured": 29,
   "scored": 29,
   "hitRate": 69,
@@ -14,7 +14,7 @@
    "未達": 3,
    "同日觸及": 0,
    "第 0 天待確認": 0,
-   "進行中": 1
+   "進行中": 2
   },
   "invalidatedRate": 27.6,
   "byBias": {
@@ -71,7 +71,7 @@
    "明確且同向": {
     "n": 14,
     "hitRate": 92.9,
-    "tracking": 1,
+    "tracking": 2,
     "dates": [
      "2026-12-02",
      "2026-12-03",
@@ -87,7 +87,8 @@
      "2026-12-16",
      "2026-12-17",
      "2026-12-18",
-     "2026-12-19"
+     "2026-12-19",
+     "2026-12-20"
     ]
    },
    "明確但反向": {
@@ -232,6 +233,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-20",
+    "bias": "偏多",
+    "confidence": "低",
+    "price": 46791,
+    "summary": "空單清算集中上方，3 天內上掃 48,500",
+    "horizonDays": 3,
+    "endDate": "2026-12-23",
+    "target": 48500,
+    "invalidation": {
+     "above": null,
+     "below": 44600
+    },
+    "status": "進行中",
+    "resolvedAt": null,
+    "daysToResolve": null,
+    "matured": false,
+    "ret7": -0.3,
+    "ret1": null,
+    "ret3": null,
+    "liq5": "明確且同向",
+    "mfe": 0,
+    "mae": 1.4,
+    "hi": 46653.7,
+    "lo": 46118,
+    "hit": null,
+    "invalidated": false,
+    "intraday": true,
+    "day0": "hourly"
+   },
+   {
     "date": "2026-12-19",
     "bias": "偏多",
     "confidence": "低",
@@ -248,14 +279,14 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -0.6,
-    "ret1": -0.6,
+    "ret7": -0.9,
+    "ret1": -0.9,
     "ret3": null,
     "liq5": "明確且同向",
     "mfe": 0.8,
-    "mae": 1.1,
+    "mae": 2,
     "hi": 47445.4,
-    "lo": 46546.5,
+    "lo": 46118,
     "hit": null,
     "invalidated": false,
     "intraday": true,
@@ -278,7 +309,7 @@
     "resolvedAt": "2026-12-19",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 4.1,
+    "ret7": 3.8,
     "ret1": 4.7,
     "ret3": null,
     "liq5": "明確且同向",
@@ -308,9 +339,9 @@
     "resolvedAt": "2026-12-19",
     "daysToResolve": 2,
     "matured": true,
-    "ret7": 4.3,
+    "ret7": 3.9,
     "ret1": 1.8,
-    "ret3": 4.3,
+    "ret3": 3.9,
     "liq5": "明確且同向",
     "mfe": 5.7,
     "mae": 2.5,
@@ -830,36 +861,6 @@
     "invalidated": true,
     "intraday": true,
     "day0": "hourly"
-   },
-   {
-    "date": "2026-11-29",
-    "bias": "偏空",
-    "confidence": "低",
-    "price": 59306,
-    "summary": "下方多單清算較重、ETF 流出，3 天內下掃 57,000",
-    "horizonDays": 3,
-    "endDate": "2026-12-02",
-    "target": 57000,
-    "invalidation": {
-     "above": 62300,
-     "below": null
-    },
-    "status": "未達",
-    "resolvedAt": "2026-12-02",
-    "daysToResolve": 3,
-    "matured": true,
-    "ret7": -0.7,
-    "ret1": 0.4,
-    "ret3": -0.7,
-    "liq5": null,
-    "mfe": 2.6,
-    "mae": 3.6,
-    "hi": 61457.4,
-    "lo": 57756.5,
-    "hit": false,
-    "invalidated": false,
-    "intraday": true,
-    "day0": "hourly"
    }
   ]
  },
@@ -915,7 +916,7 @@
    "band": "恐慌升溫",
    "tone": "buy",
    "n": 6,
-   "avg7": -3.2,
+   "avg7": -3.3,
    "up7": 16.7
   },
   {
@@ -1014,7 +1015,7 @@
    "band": "空頭付費，空頭擁擠",
    "tone": "buy",
    "n": 4,
-   "avg7": -2.5,
+   "avg7": -2.6,
    "up7": 0
   },
   {
@@ -1032,7 +1033,7 @@
    "band": "走弱",
    "tone": "warn",
    "n": 17,
-   "avg7": -9.9,
+   "avg7": -10,
    "up7": 11.8
   },
   {
@@ -1084,7 +1085,7 @@
     "band": "恐慌升溫",
     "tone": "buy",
     "n": 6,
-    "avg7": -3.2,
+    "avg7": -3.3,
     "up7": 16.7,
     "agree": false
    },
@@ -1134,7 +1135,7 @@
     "band": "空頭付費，空頭擁擠",
     "tone": "buy",
     "n": 4,
-    "avg7": -2.5,
+    "avg7": -2.6,
     "up7": 0,
     "agree": false
    },
@@ -1144,7 +1145,7 @@
     "band": "走弱",
     "tone": "warn",
     "n": 17,
-    "avg7": -9.9,
+    "avg7": -10,
     "up7": 11.8,
     "agree": true
    },
@@ -1162,12 +1163,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 2.981,
+  "multiple": 2.971,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 38.6,
+  "drawdownNow": 38.7,
   "spotWeight": 100,
-  "price": 46791
+  "price": 46643
  },
  "ledger": [
   {
