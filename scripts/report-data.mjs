@@ -11,6 +11,8 @@ const snap = h.at(-1);
 // 交易所淨流量異常值保護（2026-12-13 起，暫行）：疑似錢包歸類變動期間，交易所淨流量與存量不得當日報理由
 const exG = exGuard(await J('data/series/m_exNet.json').catch(() => []), await J('data/series/m_exSply.json').catch(() => []), l.date);
 const exGText = exGuardText(exG);
+// 傳統金融數據過期（2026-12-20 起，暫行）：regime.mjs 判定 VIX／利差超過 4 天沒更新時，日報不得把過期數值當成目前狀態引用
+const RGW = await J('data/regime.json').then(R => R.tradfiStale ? (R.warnings || []).filter(w => w.startsWith('傳統金融數據過期')) : []).catch(() => []);
 const GUARDED = exG.active ? new Set(['ex_netflow', 'ex_reserve']) : new Set();
 const pct = (a, x) => x ? +((a / x - 1) * 100).toFixed(1) : null;
 const prev = h.filter(x => x.date < snap.date && !x.legacy).at(-1) || null;
@@ -34,7 +36,7 @@ const out = {
     isToday: l.date === today && snap.date === today,
     failedSources: Object.entries(l.sources || {}).filter(([, s]) => !s.ok).map(([k, s]) => `${s.name}: ${s.error}`),
     // 數據警示：日報要照實提到，並遵守其中「不作為判斷理由」的限制
-    warnings: exGText ? [exGText] : [],
+    warnings: [exGText, ...RGW].filter(Boolean),
   },
   price: { btc: l.btcPrice, eth: l.ethPrice, d1: pct(at(0).price, at(1)?.price), d7: pct(at(0).price, at(7)?.price), d30: pct(at(0).price, at(30)?.price), price30dAgo: at(30)?.price },
   cycleIndex: { value: l.index, zone: l.indexZone, d7: at(7)?.idx != null ? +(l.index - at(7).idx).toFixed(1) : null, d30: at(30)?.idx != null ? +(l.index - at(30).idx).toFixed(1) : null },

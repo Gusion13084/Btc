@@ -4,7 +4,7 @@
 // - 逆回購 RRP：紐約聯準銀行
 // - 10 年期實質利率：美國財政部每日實質殖利率曲線
 // - 美元指數：以歐洲央行匯率（Frankfurter）依 ICE DXY 權重估算
-// - 那斯達克綜合指數：Nasdaq 官方 API
+// - 那斯達克綜合指數：Nasdaq 官方 API（失敗時改用 FRED NASDAQCOM，2026-12-20 起）
 // - 交易所存量與流量：Coin Metrics 社群版
 // - 企業、ETF、國家持倉：bitbo（BitcoinTreasuries）每日快照，系統自行累積歷史
 import { exGuard, exGuardText } from './exguard.mjs';
@@ -78,7 +78,17 @@ export async function fetchMacro({ today, priceSeries = [], treasury = [], fredK
       const rows = j.data?.tradesTable?.rows || [];
       S.ndq = rows.map(x => { const [m, d, y] = x.date.split('/'); return [`${y}-${m}-${d}`, num(x.close)]; }).filter(x => x[1] != null).sort((a, b) => a[0] < b[0] ? -1 : 1);
       if (S.ndq.length < 60) throw new Error('那斯達克資料不足');
-    })().catch(e => { errs.nasdaq = e.message; }),
+    })().catch(async e => {
+      // 2026-12-20 起（使用者核准提案 1）：官方 API 失敗時改用 FRED 的 NASDAQCOM（同一把金鑰）
+      if (!fredKey) { errs.nasdaq = e.message; return; }
+      try {
+        const j = await get(`https://api.stlouisfed.org/fred/series/observations?series_id=NASDAQCOM&file_type=json&observation_start=${addDays(today, -400)}&api_key=${fredKey}`);
+        const rows = (j.observations || []).map(o => [o.date, num(o.value)]).filter(x => x[1] != null).sort((a, b) => a[0] < b[0] ? -1 : 1);
+        if (rows.length < 60) throw new Error('資料不足');
+        S.ndq = rows;
+        out.ndqVia = `FRED NASDAQCOM（官方 API 失敗：${e.message}）`;
+      } catch (e2) { errs.nasdaq = `${e.message}；FRED 備援 ${e2.message}`; }
+    }),
     // ---- 交易所存量與流量（日）----
     (async () => {
       const rows = [];
@@ -133,7 +143,7 @@ export async function fetchMacro({ today, priceSeries = [], treasury = [], fredK
     for (let i = 1; i < S.ndq.length; i++) { const [d0, a0] = S.ndq[i - 1], [d1, a1] = S.ndq[i]; const b0 = pm.get(d0), b1 = pm.get(d1); if (b0 && b1) rets.push([Math.log(a1 / a0), Math.log(b1 / b0)]); }
     const w = rets.slice(-60); let corr = null;
     if (w.length >= 40) { const mx = w.reduce((s, x) => s + x[0], 0) / w.length, my = w.reduce((s, x) => s + x[1], 0) / w.length; let sxy = 0, sx = 0, sy = 0; for (const [x, y] of w) { sxy += (x - mx) * (y - my); sx += (x - mx) ** 2; sy += (y - my) ** 2; } corr = sxy / Math.sqrt(sx * sy); }
-    ind.nasdaq = { value: r(c, 2), fields: { close: L[1], corr60: r(corr, 2) }, asOf: L[0], detail: `那斯達克 ${L[1].toLocaleString('en-US')}・30 天 ${c >= 0 ? '+' : ''}${c?.toFixed(1)}%${corr != null ? `・與 BTC 60 日相關係數 ${corr.toFixed(2)}` : ''}` };
+    ind.nasdaq = { value: r(c, 2), fields: { close: L[1], corr60: r(corr, 2) }, asOf: L[0], detail: `那斯達克 ${L[1].toLocaleString('en-US')}・30 天 ${c >= 0 ? '+' : ''}${c?.toFixed(1)}%${corr != null ? `・與 BTC 60 日相關係數 ${corr.toFixed(2)}` : ''}${out.ndqVia ? '（官方 API 失敗，改用 FRED 數據）' : ''}` };
   }
   if (S.exSply?.length) {
     const L = lastOf(S.exSply), c = chg(S.exSply, 30);

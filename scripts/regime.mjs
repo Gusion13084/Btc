@@ -4,6 +4,7 @@
 // 3) 加上 --log（每日上午快照才加）：把當天狀態寫進 data/regime-log.json，並偵測指標異常寫進 data/anomalies.json
 // 群組投票與信心加分屬「驗證中」：只記錄與顯示，不影響評分與倉位。
 // 2026-12-13 起：交易所淨流量異常值保護（scripts/exguard.mjs，暫行）；槓桿群組影子票 leverage_v2（只寫進 regime-log，到 2027-01-31）。
+// 2026-12-20 起：FRED 改用金鑰 API（公開 CSV 備援）；VIX／利差超過 4 天未更新時傳統金融投中性、狀態沿用前一天（暫行，複查日 2027-01-10）。
 import { readFile, writeFile } from 'node:fs/promises';
 import { exGuard, exGuardText } from './exguard.mjs';
 
@@ -37,12 +38,30 @@ const SER = { vix: 'm_vix', hy: 'm_hy', nfci: 'm_nfci', aave: 'aave_borrow' };
 const S = {};
 for (const [k, f] of Object.entries(SER)) S[k] = await read(`data/series/${f}.json`, []);
 if (!noFetch) {
-  const fred = async (key, id) => {
+  // 2026-12-20 起（使用者核准提案 1）：FRED 改用金鑰 API（api.stlouisfed.org，FRED_API_KEY）；公開 CSV 從 12-19 起對 GitHub Actions 回 403，只留作備援
+  const fredKey = process.env.FRED_API_KEY || null;
+  const fredRows = async id => {
+    const errs = [];
+    if (fredKey) {
+      try {
+        const j = await get(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&file_type=json&observation_start=${addDays(today, -1500)}&api_key=${fredKey}`);
+        const rows = (j.observations || []).map(o => [o.date, o.value === '.' || o.value === '' ? null : +o.value]).filter(x => x[1] != null && Number.isFinite(x[1]));
+        if (rows.length < 20) throw new Error('資料不足');
+        return { rows, via: 'api' };
+      } catch (e) { errs.push(`API ${e.message}`); }
+    } else errs.push('未設定 FRED 金鑰');
     try {
       const t = await get(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${addDays(today, -1500)}`, 'text');
       const rows = t.trim().split(/\r?\n/).slice(1).map(l => l.split(',')).map(([d, v]) => [d, v === '.' || v === '' ? null : +v]).filter(x => x[1] != null && Number.isFinite(x[1]));
       if (rows.length < 20) throw new Error('資料不足');
-      S[key] = merge(S[key], rows); sources[key] = { ok: true, last: lastOf(S[key])[0] };
+      return { rows, via: 'csv', note: errs.join('；') };
+    } catch (e) { errs.push(`公開 CSV ${e.message}`); }
+    throw new Error(errs.join('；'));
+  };
+  const fred = async (key, id) => {
+    try {
+      const { rows, via, note } = await fredRows(id);
+      S[key] = merge(S[key], rows); sources[key] = { ok: true, via, last: lastOf(S[key])[0], ...(note ? { note } : {}) };
     } catch (e) { sources[key] = { ok: false, error: e.message, last: lastOf(S[key])?.[0] ?? null }; }
   };
   await Promise.all([
@@ -77,8 +96,17 @@ const px = latest.btcPrice, ma = btLast.ma50w;
 const trend = ma ? (px >= ma ? 'up' : 'down') : null;
 const vix = lastOf(S.vix), hy = lastOf(S.hy), nfci = lastOf(S.nfci);
 const hy30 = hy ? hy[1] - (valueAt(S.hy, addDays(hy[0], -30)) ?? hy[1]) : null;
-const tense = (vix && vix[1] >= T.vixTense) || (nfci && nfci[1] > T.nfciTense) || (hy30 != null && hy30 > T.hyWiden30);
-const panic = vix && vix[1] >= T.vixPanic;
+// 過期規則（2026-12-20 起，暫行，複查日 2027-01-10）：VIX 或高收益債利差最新數據距今超過 STALE_DAYS 個日曆天（正常延遲 1–3 天），
+// 傳統金融維度顯示「數據過期」、群組投中性，行情狀態的緊張／平穩沿用前一天的紀錄，regime-log 加 flag tradfi_stale
+const STALE_DAYS = 4;
+const ageOf = x => x ? Math.round((Date.parse(today) - Date.parse(x[0])) / D) : Infinity;
+const staleParts = [['VIX', vix], ['高收益債利差', hy]].filter(([, x]) => ageOf(x) > STALE_DAYS);
+const tradfiStale = staleParts.length > 0;
+const tradfiStaleText = tradfiStale ? `傳統金融數據過期：${staleParts.map(([n, x]) => `${n}最新 ${x ? x[0] : '無'}（${x ? ageOf(x) + ' 天前' : '—'}）`).join('、')}，超過 ${STALE_DAYS} 天沒有更新。傳統金融群組暫投中性、行情狀態沿用前一天，過期數值不得當成目前狀態引用` : null;
+const prevLogKey = tradfiStale ? (await read('data/regime-log.json', [])).filter(x => x.date < today && x.key).at(-1)?.key ?? null : null;
+const freshTense = (vix && vix[1] >= T.vixTense) || (nfci && nfci[1] > T.nfciTense) || (hy30 != null && hy30 > T.hyWiden30);
+const tense = tradfiStale ? /-tense$/.test(prevLogKey || '') : freshTense;
+const panic = !tradfiStale && vix && vix[1] >= T.vixPanic;
 const dxy30 = I.dxy?.fields?.chg30 ?? chgAt(dxy, lastOf(dxy)?.[0], 30);
 const real30 = I.realrate?.fields?.chg30 ?? null;
 const etfP30 = I.etf_flow?.fields?.p30 ?? null;
@@ -94,7 +122,7 @@ const aave7 = lastOf(S.aave) ? chgAt(S.aave, lastOf(S.aave)[0], 7) : null;
 
 const dims = {
   trend: { label: '趨勢', state: trend === 'up' ? '多頭' : trend === 'down' ? '空頭' : '—', detail: ma ? `價格 $${Math.round(px).toLocaleString('en-US')}，50 週均線 $${Math.round(ma).toLocaleString('en-US')}（${r((px / ma - 1) * 100)}%）` : '均線資料不足' },
-  tradfi: { label: '傳統金融', state: panic ? '恐慌' : tense ? '緊張' : '平穩', detail: [vix && `VIX ${vix[1]}（${vix[0]}）`, hy && `高收益債利差 ${hy[1]}%（30 天 ${hy30 >= 0 ? '+' : ''}${r(hy30, 2)}）`, nfci && `NFCI ${nfci[1]}`].filter(Boolean).join('・') || '暫無數據' },
+  tradfi: { label: '傳統金融', state: tradfiStale ? '數據過期' : panic ? '恐慌' : tense ? '緊張' : '平穩', detail: [vix && `VIX ${vix[1]}（${vix[0]}）`, hy && `高收益債利差 ${hy[1]}%（${hy[0]}，30 天 ${hy30 >= 0 ? '+' : ''}${r(hy30, 2)}）`, nfci && `NFCI ${nfci[1]}（${nfci[0]}）`].filter(Boolean).join('・') + (tradfiStale ? `；數據過期，行情狀態沿用前一天（${tense ? '緊張' : '平穩'}）` : '') || '暫無數據' },
   dollar: { label: '美元與利率', state: dxy30 == null ? '—' : dxy30 > T.dxyStrong ? '走強' : dxy30 < T.dxyWeak ? '走弱' : '持平', detail: `美元指數 30 天 ${r(dxy30)}%${real30 != null ? `・實質利率 30 天 ${real30 >= 0 ? '+' : ''}${real30} 基點` : ''}` },
   money: { label: '新資金', state: (() => { const o = etfP30 != null && etfP30 <= T.etfOut, s = st30 != null && st30 < T.stableShrink, i = etfP30 != null && etfP30 >= T.etfIn, g = st30 != null && st30 > T.stableGrow; return o && s ? '流出' : i && g ? '流入' : o || s ? '偏流出' : i || g ? '偏流入' : '持平'; })(), detail: `ETF 30 日流量百分位 ${etfP30 ?? '—'}%・穩定幣 30 天 ${r(st30)}%${etfP30 != null && etfP30 <= T.etfOut && basis != null && basis < T.basisArb ? `・基差 ${basis}%（低於套利門檻，部分流出可能是基差套利平倉）` : ''}` },
   leverage: { label: '槓桿與借貸', state: aave7 != null && aave7 <= T.aaveDelever ? '去槓桿中' : (oiRelP != null && oiRelP >= T.levHot) || (aaveRelP != null && aaveRelP >= T.levHot) || (fundApr != null && fundApr > T.fundHot) ? '升溫' : '正常', detail: [oiRelP != null && `未平倉量相對價格 ${r(oiRelP, 0)} 百分位`, aaveRelP != null && `Aave 借款相對 ETH ${r(aaveRelP, 0)} 百分位`, aave7 != null && `Aave 借款 7 天 ${r(aave7)}%`, fundApr != null && `資金費率年化 ${fundApr}%`].filter(Boolean).join('・') },
@@ -111,7 +139,7 @@ const votes = {
     if (over) return trend === 'down' ? v('中性', `${t}：超賣，但空頭中不可靠（極度恐懼後 90 天 +2.1%，基準 +7.1%）`) : v('偏多', `${t}：多頭中的回檔超賣`);
     if (hot) return trend === 'up' ? v('偏多', `${t}：貪婪代表動能（之後 30 天 +19.9%）`) : v('中性', t);
     return v('中性', t); })(),
-  tradfi: panic ? v('偏多', `${dims.tradfi.detail}：傳統市場恐慌（VIX ≥30 之後 30 天平均 +9.8%）`) : tense ? v('偏空', `${dims.tradfi.detail}：壓力會傳導到 BTC`) : v('中性', dims.tradfi.detail),
+  tradfi: tradfiStale ? v('中性', dims.tradfi.detail) : panic ? v('偏多', `${dims.tradfi.detail}：傳統市場恐慌（VIX ≥30 之後 30 天平均 +9.8%）`) : tense ? v('偏空', `${dims.tradfi.detail}：壓力會傳導到 BTC`) : v('中性', dims.tradfi.detail),
   dollar: dims.dollar.state === '走強' ? v('偏空', dims.dollar.detail) : dims.dollar.state === '走弱' ? v('偏多', dims.dollar.detail) : v('中性', dims.dollar.detail),
   vol: dvP == null ? v('—', '暫無數據') : dvP <= T.dvolLow ? (trend === 'down' ? v('偏空', `DVOL ${I.dvol.value}（${dvP} 百分位）：空頭中波動壓縮常向下突破`) : v('中性', `DVOL ${I.dvol.value}（${dvP} 百分位）：波動壓縮，留意突破`)) : dvP >= T.dvolHigh ? v('中性', `DVOL ${I.dvol.value}（${dvP} 百分位）：恐慌、波動放大`) : v('中性', `DVOL ${I.dvol.value}（${dvP} 百分位）`),
   money: /流出/.test(dims.money.state) ? v('偏空', dims.money.detail) : /流入/.test(dims.money.state) ? v('偏多', dims.money.detail) : v('中性', dims.money.detail),
@@ -132,7 +160,8 @@ const bull = groups.filter(g => g.vote === '偏多').length, bear = groups.filte
 const out = {
   generatedAt: new Date().toISOString(), date: today, pending: !!latest.pending, note: RG.note,
   regime, dims, groups, count: { bull, bear, neutral: groups.length - bull - bear, total: groups.length },
-  warnings: exGText ? [exGText] : [], exGuard: exG.spikes.length ? exG : undefined,
+  warnings: [exGText, tradfiStaleText].filter(Boolean), exGuard: exG.spikes.length ? exG : undefined,
+  tradfiStale: tradfiStale || undefined,
   sources,
 };
 
@@ -140,7 +169,7 @@ const out = {
 if (doLog) {
   const log = await read('data/regime-log.json', []);
   const row = { date: today, price: px, key, dims: Object.fromEntries(Object.entries(dims).map(([k, x]) => [k, x.state])), votes: Object.fromEntries(groups.map(g => [g.id, g.vote])), bull, bear,
-    ...(exG.active ? { flags: ['ex_guard'] } : {}), ...(Object.keys(shadow).length ? { shadow } : {}) };
+    ...((exG.active || tradfiStale) ? { flags: [exG.active && 'ex_guard', tradfiStale && 'tradfi_stale'].filter(Boolean) } : {}), ...(Object.keys(shadow).length ? { shadow } : {}) };
   const i = log.findIndex(x => x.date === today); if (i >= 0) log[i] = row; else log.push(row);
   await write('data/regime-log.json', log.sort((a, b) => a.date < b.date ? -1 : 1));
 
