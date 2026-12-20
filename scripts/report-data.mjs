@@ -1,19 +1,20 @@
 // 日報用數據摘要：讀取網站資料檔，輸出當日日報需要的所有數字（JSON）
 // 用法：node scripts/report-data.mjs
 import { readFile } from 'node:fs/promises';
-import { exGuard, exGuardText } from './exguard.mjs';
+import { exEvents, exEventText } from './exevents.mjs';
 const J = async p => JSON.parse(await readFile(new URL('../' + p, import.meta.url), 'utf8'));
 const [l, h, m, c, b] = await Promise.all([J('data/latest.json'), J('data/history.json'), J('data/liqmap.json'), J('config/indicators.json'), J('data/backtest.json')]);
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date());
 const rows = b.rows.map(r => Object.fromEntries(b.fields.map((f, i) => [f, r[i]])));
 const at = n => rows[rows.length - 1 - n];
 const snap = h.at(-1);
-// 交易所淨流量異常值保護（2026-12-13 起，暫行）：疑似錢包歸類變動期間，交易所淨流量與存量不得當日報理由
-const exG = exGuard(await J('data/series/m_exNet.json').catch(() => []), await J('data/series/m_exSply.json').catch(() => []), l.date);
-const exGText = exGuardText(exG);
+// 交易所大額移動事件（2026-12-20 起，取代 12-13 的保護）：數值可以引用，但事件後 7 天要列為觀察項，並同時寫出兩種解讀
+const exG = await J('data/ex-events.json').then(E => { const t = l.date, from = new Date(Date.parse(t + 'T00:00:00Z') - E.rule.recentDays * 864e5).toISOString().slice(0, 10); const recent = E.events.filter(e => e.date >= from && e.date <= t); return { active: recent.length > 0, recent, events: E.events, stats: E.stats, rule: E.rule }; })
+  .catch(async () => exEvents(await J('data/series/m_exNet.json').catch(() => []), await J('data/series/m_exSply.json').catch(() => []), l.date));
+const exGText = exEventText(exG);
 // 傳統金融數據過期（2026-12-20 起，暫行）：regime.mjs 判定 VIX／利差超過 4 天沒更新時，日報不得把過期數值當成目前狀態引用
 const RGW = await J('data/regime.json').then(R => R.tradfiStale ? (R.warnings || []).filter(w => w.startsWith('傳統金融數據過期')) : []).catch(() => []);
-const GUARDED = exG.active ? new Set(['ex_netflow', 'ex_reserve']) : new Set();
+const WATCHED = exG.active ? new Set(['ex_netflow', 'ex_reserve']) : new Set();
 const pct = (a, x) => x ? +((a / x - 1) * 100).toFixed(1) : null;
 const prev = h.filter(x => x.date < snap.date && !x.legacy).at(-1) || null;
 const bandOf = (d, v) => { if (!d.bands || v == null || !Number.isFinite(+v)) return null; return d.bands.find(b => b.to == null || +v < b.to) || null; };
@@ -27,7 +28,7 @@ const ind = c.indicators.map(d => {
     band: band ? `${band.label}（${band.tone || 'neu'}）` : null, prevValue: pv, prevBand: pband && band && pband.label !== band.label ? pband.label : undefined,
     prevP4y: prev?.pct?.[d.id] ?? null,
     fields: v.fields || {}, asOf: v.asOf ?? null, ok: v.ok ?? false, detail: v.detail || '', score: snap.items?.[d.id] ?? null, prevScore: prev?.items?.[d.id] ?? null,
-    ...(GUARDED.has(d.id) ? { doNotCite: `數據待確認（疑似錢包歸類變動，到 ${exG.until} 為止），不得當判斷理由` } : {}) };
+    ...(WATCHED.has(d.id) ? { watch: '近 7 天有交易所大額移動：可以引用，但要同時寫出「真實資金移動」與「交易所整理錢包」兩種解讀（見 check.warnings、exEvents）' } : {}) };
 });
 const out = {
   check: {
@@ -60,6 +61,8 @@ const out = {
       openCalls: r.journal.recent.filter(j => j.status === '進行中').map(j => ({ date: j.date, bias: j.bias, horizonDays: j.horizonDays, endDate: j.endDate, target: j.target, invalidation: j.invalidation, summary: j.summary })) }, signals: r.signals.filter(x => x.n >= 3), system: r.system, ledgerChanges: r.ledgerChanges }; } catch { return null; } })(),
   levels: { cbs: c.levels.cbs.map(x => ({ min: x.min, name: x.name, target: x.batch?.target ?? null })), cts: c.levels.cts.map(x => ({ min: x.min, name: x.name, target: x.batch?.target ?? null })) },
   indicators: ind,
+  // 交易所大額移動事件（觀察項，2026-12-20 起）
+  exEvents: exG.active ? { recent: exG.recent, stats: exG.stats } : null,
   // 固定清算讀數（2026-11-30 使用者核准）：日報每天照抄這一組，原樣寫入 journal.liqSnap；金額單位：億美元
   liqSnap: (() => {
     const e = v => v == null ? null : +(v / 1e8).toFixed(2), ratio = x => x?.long && x?.short ? +(x.long / x.short).toFixed(2) : null;

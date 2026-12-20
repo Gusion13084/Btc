@@ -7,7 +7,7 @@
 // - 那斯達克綜合指數：Nasdaq 官方 API（失敗時改用 FRED NASDAQCOM，2026-12-20 起）
 // - 交易所存量與流量：Coin Metrics 社群版
 // - 企業、ETF、國家持倉：bitbo（BitcoinTreasuries）每日快照，系統自行累積歷史
-import { exGuard, exGuardText } from './exguard.mjs';
+import { exEvents, EX_EVENT } from './exevents.mjs';
 const UA = { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36', Accept: 'application/json, text/csv, text/html, */*' };
 const D = 864e5;
 const iso = t => new Date(t).toISOString().slice(0, 10);
@@ -156,12 +156,12 @@ export async function fetchMacro({ today, priceSeries = [], treasury = [], fredK
     const p = pctRank(hist, cur);
     ind.ex_netflow = { value: Math.round(cur), fields: { pct: r(p, 1) }, asOf: S.exNet[n - 1][0], detail: `近 7 日淨${cur >= 0 ? '流入交易所' : '流出交易所'} ${Math.abs(Math.round(cur)).toLocaleString('en-US')} BTC・一年百分位 ${p.toFixed(0)}%` };
   }
-  // 交易所淨流量異常值保護（暫行，2026-12-13 使用者核准）：疑似錢包歸類變動時，存量與淨流量都加上警示
+  // 交易所大額移動事件（2026-12-20 起，取代 12-13 的保護）：數值照常使用，事件後 7 天加上觀察提示
   if (S.exNet?.length && S.exSply?.length) {
-    const G = exGuard(S.exNet, S.exSply, today);
+    const G = exEvents(S.exNet, S.exSply, today);
     if (G.active) for (const k of ['ex_netflow', 'ex_reserve']) if (ind[k]) {
-      ind[k].fields = { ...ind[k].fields, guard: 1, guardUntil: G.until };
-      ind[k].detail += `・⚠ ${exGuardText(G)}`;
+      ind[k].fields = { ...ind[k].fields, exEvent: 1 };
+      ind[k].detail += `・觀察中：近 ${EX_EVENT.recentDays} 天有交易所大額移動（${G.recent.map(e => `${e.date.slice(5)} ${e.pct > 0 ? '+' : ''}${e.pct}%`).join('、')}），可能是真實資金移動，也可能是交易所整理錢包`;
     }
   }
   const T = out.treasury || treasury;
