@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T07:08:27.415Z",
+ "generatedAt": "2026-12-20T10:57:40.090Z",
  "date": "2026-12-20",
  "horizonDays": 7,
  "journal": {
@@ -249,7 +249,7 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -0.8,
+    "ret7": -1,
     "ret1": null,
     "ret3": null,
     "liq5": "明確且同向",
@@ -279,8 +279,8 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -1.4,
-    "ret1": -1.4,
+    "ret7": -1.5,
+    "ret1": -1.5,
     "ret3": null,
     "liq5": "明確且同向",
     "mfe": 0.8,
@@ -309,7 +309,7 @@
     "resolvedAt": "2026-12-19",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 3.3,
+    "ret7": 3.1,
     "ret1": 4.7,
     "ret3": null,
     "liq5": "明確且同向",
@@ -339,9 +339,9 @@
     "resolvedAt": "2026-12-19",
     "daysToResolve": 2,
     "matured": true,
-    "ret7": 3.4,
+    "ret7": 3.2,
     "ret1": 1.8,
-    "ret3": 3.4,
+    "ret3": 3.2,
     "liq5": "明確且同向",
     "mfe": 5.7,
     "mae": 2.5,
@@ -1024,7 +1024,7 @@
    "band": "中性",
    "tone": "neutral",
    "n": 39,
-   "avg7": -8.2,
+   "avg7": -8.3,
    "up7": 10.3
   },
   {
@@ -1163,12 +1163,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 2.956,
+  "multiple": 2.951,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 39,
+  "drawdownNow": 39.2,
   "spotWeight": 100,
-  "price": 46412
+  "price": 46333
  },
  "ledger": [
   {
