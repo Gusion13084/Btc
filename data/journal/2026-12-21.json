@@ -1,0 +1,161 @@
+{
+ "date": "2026-12-21",
+ "snapshotAt": "2026-12-21T02:12:18.496Z",
+ "price": 46131,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "預期先往下掃 45,250 多單清算區屬短線掃單，3 天並涵蓋 12-23 PCE",
+ "target": {
+  "price": 44800
+ },
+ "cycleCall": "週期深度低估、底部區間已到但未確認：週期指數 6.6、MVRV Z -0.16、價格低於 50 週均線 35.6%，新資金仍未止血",
+ "summary": "新資金流出、美元走強，3 天內下掃 44,800",
+ "reasons": [
+  {
+   "id": "etf_flow",
+   "value": "ETF 30 日淨流量 -90,892 BTC（p30 1.4%）、一週流出 9.02 億美元；穩定幣 30 天 -0.9%",
+   "claim": "新資金未止血，流出仍是淨壓力（基差 2.66% 低於門檻，部分可能是套利平倉）"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 106.18、30 天 +2.29%；BTC 與美元 13 週相關 -0.53",
+   "claim": "美元與全球緊縮（1 月升息機率 83%、日本央行升息）壓制 BTC"
+  },
+  {
+   "id": "liq",
+   "value": "near5 多單 4.71 億、空單 3.94 億、ratio 1.2；最近多單區 45,250（-1.8%）；近 24 小時多單清算 0.78 億對空單 0.26 億",
+   "claim": "清算地圖接近平衡但略偏下方，下方清算區較近且多單正在被掃"
+  },
+  {
+   "id": "news",
+   "value": "Fed 1 月升息機率 83%、12-23 PCE；BTC ETF 一週淨流出 9.02 億美元",
+   "claim": "消息面偏空，事件風險偏下方"
+  }
+ ],
+ "invalidation": {
+  "above": 48600,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-21T02:15:25.343Z",
+  "price": 46089,
+  "near5": {
+   "long": 4.71,
+   "short": 3.94,
+   "ratio": 1.2
+  },
+  "near10": {
+   "long": 13.98,
+   "short": 12.71,
+   "ratio": 1.1
+  },
+  "h24": {
+   "long": 0.78,
+   "short": 0.26
+  },
+  "longZones": [
+   {
+    "price": 42250,
+    "usd": 2.67,
+    "dist": -8.3
+   },
+   {
+    "price": 42000,
+    "usd": 1.34,
+    "dist": -8.9
+   },
+   {
+    "price": 45250,
+    "usd": 1.33,
+    "dist": -1.8
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 48500,
+    "usd": 1.88,
+    "dist": 5.2
+   },
+   {
+    "price": 51250,
+    "usd": 1.3,
+    "dist": 11.2
+   },
+   {
+    "price": 47750,
+    "usd": 1.2,
+    "dist": 3.6
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 2,
+  "bear": 2,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "市場定價 1 月 FOMC 再升息機率約 83%，11 月 PCE 12-23 公布",
+   "source": "Coinpaper",
+   "date": "2026-12-21",
+   "url": "https://coinpaper.com/40925/markets-price-in-an-83-chance-of-a-january-fed-rate-hike-what-s-driving-it",
+   "impact": "偏空",
+   "note": "利率預期壓制風險資產，PCE 是本週事件風險"
+  },
+  {
+   "title": "日本央行升息至約 1.5%（12-21 生效）、歐洲央行升息，BTC 週六高點 47,478",
+   "source": "The Sunday Crypto Desk",
+   "date": "2026-12-20",
+   "url": "https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-20-december",
+   "impact": "偏空",
+   "note": "全球主要央行同步緊縮，配合美元走強不利 BTC"
+  },
+  {
+   "title": "美國 BTC 現貨 ETF 一週淨流出 9.024 億美元",
+   "source": "Cryptonomist",
+   "date": "2026-12-19",
+   "url": "https://en.cryptonomist.ch/2026/12/19/us-crypto-etf-flows/",
+   "impact": "偏空",
+   "note": "機構資金連續流出，新資金未止血"
+  },
+  {
+   "title": "Saylor 暗示 Strategy 聖誕前再買比特幣",
+   "source": "Bitcoin.com News",
+   "date": "2026-12-20",
+   "url": "https://news.bitcoin.com/featured/michael-saylor-hints-at-another-strategy-bitcoin-buy-before-christmas/",
+   "impact": "偏多",
+   "note": "每週約 500 BTC，規模遠小於 ETF 流出"
+  },
+  {
+   "title": "參議院確認 4 位 SEC 與 CFTC 委員",
+   "source": "The Block",
+   "date": "2026-12-20",
+   "url": "https://theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179",
+   "impact": "中性",
+   "note": "監管機構恢復兩黨組成，規則制定可能放慢"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1mp6FDt9RPue0AWnQxoGEO8P4Ot-7MXtsTF1tEhsa7kw/edit"
+}
