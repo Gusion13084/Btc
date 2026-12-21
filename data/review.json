@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T02:41:30.772Z",
+ "generatedAt": "2026-12-21T13:11:23.398Z",
  "date": "2026-12-21",
  "horizonDays": 7,
  "journal": {
@@ -250,18 +250,18 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -0.6,
+    "ret7": -2.2,
     "ret1": null,
     "ret3": null,
     "liq5": "平衡",
-    "mfe": 0.8,
-    "mae": 0.7,
-    "hi": 46433,
-    "lo": 45745.5,
+    "mfe": 2.7,
+    "mae": 0,
+    "hi": 46047.5,
+    "lo": 44871.8,
     "hit": null,
     "invalidated": false,
     "intraday": true,
-    "day0": "daily"
+    "day0": "hourly"
    },
    {
     "date": "2026-12-20",
@@ -280,14 +280,14 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -2,
-    "ret1": -2,
+    "ret7": -3.6,
+    "ret1": -3.6,
     "ret3": null,
     "liq5": "明確且同向",
     "mfe": 1.4,
-    "mae": 2.4,
+    "mae": 4.1,
     "hi": 47445,
-    "lo": 45688,
+    "lo": 44871.8,
     "hit": null,
     "invalidated": false,
     "intraday": true,
@@ -310,14 +310,14 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -2.5,
+    "ret7": -4.1,
     "ret1": -1.4,
     "ret3": null,
     "liq5": "明確且同向",
     "mfe": 0.8,
-    "mae": 2.9,
+    "mae": 4.6,
     "hi": 47445.4,
-    "lo": 45688,
+    "lo": 44871.8,
     "hit": null,
     "invalidated": false,
     "intraday": true,
@@ -340,9 +340,9 @@
     "resolvedAt": "2026-12-19",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 2.1,
+    "ret7": 0.4,
     "ret1": 4.7,
-    "ret3": 2.1,
+    "ret3": 0.4,
     "liq5": "明確且同向",
     "mfe": 5.6,
     "mae": 2.6,
@@ -891,7 +891,7 @@
    "tone": "buy",
    "n": 32,
    "avg7": -7,
-   "up7": 15.6
+   "up7": 12.5
   },
   {
    "id": "dvol",
@@ -917,8 +917,8 @@
    "band": "恐慌升溫",
    "tone": "buy",
    "n": 7,
-   "avg7": -2.8,
-   "up7": 28.6
+   "avg7": -3.1,
+   "up7": 14.3
   },
   {
    "id": "dvol",
@@ -944,8 +944,8 @@
    "band": "恐慌避險",
    "tone": "buy",
    "n": 29,
-   "avg7": -7.1,
-   "up7": 17.2
+   "avg7": -7.2,
+   "up7": 13.8
   },
   {
    "id": "pcr",
@@ -953,8 +953,8 @@
    "band": "中性",
    "tone": "neutral",
    "n": 26,
-   "avg7": -7.7,
-   "up7": 7.7
+   "avg7": -7.8,
+   "up7": 3.8
   },
   {
    "id": "pcr",
@@ -980,8 +980,8 @@
    "band": "偏低",
    "tone": "neutral",
    "n": 24,
-   "avg7": -7.5,
-   "up7": 16.7
+   "avg7": -7.6,
+   "up7": 12.5
   },
   {
    "id": "basis",
@@ -1016,8 +1016,8 @@
    "band": "空頭付費，空頭擁擠",
    "tone": "buy",
    "n": 5,
-   "avg7": -2.1,
-   "up7": 20
+   "avg7": -2.4,
+   "up7": 0
   },
   {
    "id": "cbprem",
@@ -1025,8 +1025,8 @@
    "band": "中性",
    "tone": "neutral",
    "n": 40,
-   "avg7": -8,
-   "up7": 12.5
+   "avg7": -8.1,
+   "up7": 10
   },
   {
    "id": "nasdaq",
@@ -1034,8 +1034,8 @@
    "band": "走弱",
    "tone": "warn",
    "n": 18,
-   "avg7": -9.4,
-   "up7": 16.7
+   "avg7": -9.5,
+   "up7": 11.1
   },
   {
    "id": "nasdaq",
@@ -1067,7 +1067,7 @@
     "tone": "buy",
     "n": 32,
     "avg7": -7,
-    "up7": 15.6,
+    "up7": 12.5,
     "agree": false
    },
    {
@@ -1086,8 +1086,8 @@
     "band": "恐慌升溫",
     "tone": "buy",
     "n": 7,
-    "avg7": -2.8,
-    "up7": 28.6,
+    "avg7": -3.1,
+    "up7": 14.3,
     "agree": false
    },
    {
@@ -1116,8 +1116,8 @@
     "band": "恐慌避險",
     "tone": "buy",
     "n": 29,
-    "avg7": -7.1,
-    "up7": 17.2,
+    "avg7": -7.2,
+    "up7": 13.8,
     "agree": false
    },
    {
@@ -1136,8 +1136,8 @@
     "band": "空頭付費，空頭擁擠",
     "tone": "buy",
     "n": 5,
-    "avg7": -2.1,
-    "up7": 20,
+    "avg7": -2.4,
+    "up7": 0,
     "agree": false
    },
    {
@@ -1146,8 +1146,8 @@
     "band": "走弱",
     "tone": "warn",
     "n": 18,
-    "avg7": -9.4,
-    "up7": 16.7,
+    "avg7": -9.5,
+    "up7": 11.1,
     "agree": true
    },
    {
@@ -1164,12 +1164,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 2.922,
+  "multiple": 2.873,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 39.8,
+  "drawdownNow": 40.8,
   "spotWeight": 100,
-  "price": 45874
+  "price": 45108
  },
  "ledger": [
   {
