@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-21T13:11:22.625Z",
- "date": "2026-12-21",
+ "generatedAt": "2026-12-22T02:15:38.358Z",
+ "date": "2026-12-22",
  "from": "2023-01-30",
  "base": {
   "avg30": 2.8,
@@ -17,17 +17,17 @@
     {
      "label": "資金費率年化 ≤ 1%",
      "met": false,
-     "value": "4.5%"
+     "value": "4.3%"
     },
     {
      "label": "未平倉量比 90 日高點少 20% 以上",
      "met": true,
-     "value": "−45.0%"
+     "value": "−44.2%"
     },
     {
      "label": "30 天跌幅超過 10%",
      "met": true,
-     "value": "-24.9%"
+     "value": "-26.3%"
     }
    ],
    "met": 2,
@@ -47,8 +47,8 @@
    "current": {
     "date": "2026-11-23",
     "price": 61214,
-    "days": 28,
-    "ret": -26.3,
+    "days": 29,
+    "ret": -26.4,
     "maxDD": -29.7
    },
    "events": [
@@ -110,12 +110,12 @@
     {
      "label": "獲利籌碼 < 55%",
      "met": true,
-     "value": "48.2%"
+     "value": "46.0%"
     },
     {
      "label": "恐懼貪婪 ≤ 20",
      "met": true,
-     "value": "14"
+     "value": "12"
     }
    ],
    "met": 3,
@@ -135,8 +135,8 @@
    "current": {
     "date": "2026-11-18",
     "price": 62985,
-    "days": 33,
-    "ret": -28.4,
+    "days": 34,
+    "ret": -28.5,
     "maxDD": -31.7
    },
    "events": [
@@ -175,12 +175,12 @@
     {
      "label": "恐懼貪婪 ≤ 15",
      "met": true,
-     "value": "14"
+     "value": "12"
     },
     {
      "label": "MVRV Z-Score ≤ 1",
      "met": true,
-     "value": "-0.16"
+     "value": "-0.21"
     }
    ],
    "met": 2,
@@ -200,8 +200,8 @@
    "current": {
     "date": "2026-11-14",
     "price": 64115,
-    "days": 37,
-    "ret": -29.6,
+    "days": 38,
+    "ret": -29.7,
     "maxDD": -32.9
    },
    "events": [
@@ -234,12 +234,12 @@
     {
      "label": "DVOL 在一年 80% 百分位以上",
      "met": true,
-     "value": "96.2%"
+     "value": "94.8%"
     },
     {
      "label": "14 天跌幅超過 10%",
      "met": false,
-     "value": "-4.8%"
+     "value": "-4.7%"
     }
    ],
    "met": 1,
@@ -304,7 +304,7 @@
     {
      "label": "週期指數 < 20",
      "met": true,
-     "value": "6.4"
+     "value": "5.6"
     }
    ],
    "met": 2,
@@ -324,8 +324,8 @@
    "current": {
     "date": "2026-11-20",
     "price": 58806,
-    "days": 31,
-    "ret": -23.3,
+    "days": 32,
+    "ret": -23.4,
     "maxDD": -26.8
    },
    "events": [
