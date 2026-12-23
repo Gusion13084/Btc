@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-23",
+ "snapshotAt": "2026-12-23T02:12:38.617Z",
+ "price": 46848,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "今晚 PCE 與 12-25 約 99 億美元期權到期，短線掃多單清算預期在 3 天內發生",
+ "target": {
+  "price": 44700
+ },
+ "cycleCall": "週期指數 5.8 深度低估、MVRV Z 與 NUPL 在近 4 年最低 2%，屬週期底部區但空頭趨勢未扭轉，仍在築底",
+ "summary": "清算極度偏下、資金未止血，3 天內下掃 44,700",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 2.29 億、空單 0.23 億，多空比 10.17",
+   "claim": "下方多單遠多於上方空單，短線較可能先往下掃"
+  },
+  {
+   "id": "etf_flow",
+   "value": "ETF 30 日 -74,926 BTC（p30 3.1%）、12-21 淨流出 1.15–2.17 億美元、穩定幣 30 天 -1.2%",
+   "claim": "新資金未止血，昨天上漲缺乏現貨買盤支撐"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 106.21，30 天 +2.47%；1 月升息機率約 84%，今晚 PCE",
+   "claim": "美元與利率逆風，事件風險偏向下檔"
+  }
+ ],
+ "invalidation": {
+  "above": 49600,
+  "below": 42200
+ },
+ "liqSnap": {
+  "at": "2026-12-23T02:15:54.181Z",
+  "price": 46932,
+  "near5": {
+   "long": 2.29,
+   "short": 0.23,
+   "ratio": 10.17
+  },
+  "near10": {
+   "long": 12.31,
+   "short": 8.09,
+   "ratio": 1.52
+  },
+  "h24": {
+   "long": 0.77,
+   "short": 1.91
+  },
+  "longZones": [
+   {
+    "price": 42250,
+    "usd": 2.19,
+    "dist": -10
+   },
+   {
+    "price": 40750,
+    "usd": 1.78,
+    "dist": -13.2
+   },
+   {
+    "price": 43500,
+    "usd": 1.77,
+    "dist": -7.3
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 52250,
+    "usd": 1.17,
+    "dist": 11.3
+   },
+   {
+    "price": 49750,
+    "usd": 1.14,
+    "dist": 6
+   },
+   {
+    "price": 51250,
+    "usd": 1.08,
+    "dist": 9.2
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 2,
+  "bear": 2,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "中性",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "Anthropic 發布加密貨幣長期安全（量子運算）研究，BTC 盤中大漲",
+   "source": "The Motley Fool",
+   "date": "2026-12-22",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/22/crypto-market-today-dec-22-bitcoin-climbs-10-zcash-surges-nearly-20-as-anthropic-releases-new-crypto-security-research/",
+   "impact": "偏多",
+   "note": "量子疑慮降溫帶動空單回補，效果偏情緒面"
+  },
+  {
+   "title": "美國現貨 BTC ETF 12-21 淨流出 1.15–2.17 億美元，今年累計約 -76 億",
+   "source": "FinanceFeeds",
+   "date": "2026-12-22",
+   "url": "https://financefeeds.com/bitcoin-price-44771-tuesday-etf-outflows-return-fear-index-12-bull-51000-bear-40800/",
+   "impact": "偏空",
+   "note": "機構資金仍未止血"
+  },
+  {
+   "title": "1 月 FOMC 升息機率約 84%，核心 PCE 12-23 公布",
+   "source": "COINOTAG",
+   "date": "2026-12-21",
+   "url": "https://en.coinotag.com/bitcoin-84-fed-hike-odds-jan-27",
+   "impact": "偏空",
+   "note": "PCE 偏熱會強化升息預期與美元"
+  },
+  {
+   "title": "約 99 億美元 BTC 期權 12-25 到期，最大賣權在 $40,000；美國加嚴 AI 晶片限制",
+   "source": "Binance News",
+   "date": "2026-12-22",
+   "url": "https://www.binance.com/en/square/post/12-22-2026-bitcoin-news-bitcoin-stalls-near-45-500-as-asian-chip-stocks-slide-on-new-u-s-curbs-9-9b-options-expiry-looms-401618897801419",
+   "impact": "中性",
+   "note": "到期前後波動容易放大"
+  },
+  {
+   "title": "香港證監會要求持牌券商落實提幣安全措施；DOGE 跨鏈橋被駭約 500 萬美元",
+   "source": "BitPredict",
+   "date": "2026-12-22",
+   "url": "https://www.bitpredict.io/crypto-news/2026-12-22",
+   "impact": "中性",
+   "note": "區域性監管與小型事故，影響有限"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/103bm1mmIeQT6ihpRKP7frBTZzrsUQKvWjobRbxG1oB8/edit"
+}
