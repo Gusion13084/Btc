@@ -1,40 +1,40 @@
 {
- "generatedAt": "2026-12-22T15:57:04.693Z",
- "date": "2026-12-22",
+ "generatedAt": "2026-12-23T02:15:56.205Z",
+ "date": "2026-12-23",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
   "total": 33,
-  "matured": 31,
-  "scored": 31,
-  "hitRate": 67.7,
+  "matured": 33,
+  "scored": 33,
+  "hitRate": 66.7,
   "outcomes": {
-   "成功": 21,
-   "失誤": 7,
+   "成功": 22,
+   "失誤": 8,
    "未達": 3,
    "同日觸及": 0,
    "第 0 天待確認": 0,
-   "進行中": 2
+   "進行中": 0
   },
-  "invalidatedRate": 29,
+  "invalidatedRate": 33.3,
   "byBias": {
    "偏空": {
-    "n": 17,
-    "hitRate": 76.5
+    "n": 18,
+    "hitRate": 72.2
    },
    "中性": {
     "n": 7,
     "hitRate": 28.6
    },
    "偏多": {
-    "n": 7,
-    "hitRate": 85.7
+    "n": 8,
+    "hitRate": 87.5
    }
   },
   "byConfidence": {
    "低": {
-    "n": 30,
-    "hitRate": 70
+    "n": 32,
+    "hitRate": 68.8
    },
    "中": {
     "n": 1,
@@ -47,12 +47,12 @@
     "hitRate": 50
    },
    "4 天": {
-    "n": 6,
-    "hitRate": 66.7
+    "n": 7,
+    "hitRate": 57.1
    },
    "3 天": {
-    "n": 14,
-    "hitRate": 78.6
+    "n": 15,
+    "hitRate": 80
    },
    "6 天": {
     "n": 2,
@@ -69,9 +69,9 @@
   },
   "byLiq5": {
    "明確且同向": {
-    "n": 15,
-    "hitRate": 86.7,
-    "tracking": 2,
+    "n": 17,
+    "hitRate": 82.4,
+    "tracking": 0,
     "dates": [
      "2026-12-02",
      "2026-12-03",
@@ -120,45 +120,45 @@
   "byLiq5Note": "±5% 清算多空比分組（只追蹤）：明確＝比值 ≥1.25 或 ≤0.8；同向＝比值 ≥1.25 時偏空、≤0.8 時偏多；平衡＝0.8–1.25",
   "direction": {
    "d1": {
-    "n": 25,
-    "rate": 56
+    "n": 26,
+    "rate": 50
    },
    "d3": {
-    "n": 23,
-    "rate": 65.2
+    "n": 24,
+    "rate": 70.8
    },
    "horizon": {
-    "n": 22,
-    "rate": 63.6
+    "n": 23,
+    "rate": 65.2
    }
   },
-  "avgMfe": 10.1,
-  "avgMae": 3.4,
+  "avgMfe": 9.8,
+  "avgMae": 4.1,
   "avgDaysToResolve": 1.7,
   "byIndicator": [
    {
     "id": "liq",
     "name": "多空清算",
-    "n": 31,
-    "hitRate": 67.7
+    "n": 33,
+    "hitRate": 66.7
    },
    {
     "id": "dxy",
     "name": "美元指數（估算）",
-    "n": 21,
-    "hitRate": 71.4
+    "n": 22,
+    "hitRate": 68.2
    },
    {
     "id": "etf_flow",
     "name": "現貨 ETF 淨流量",
-    "n": 19,
-    "hitRate": 63.2
+    "n": 20,
+    "hitRate": 60
    },
    {
     "id": "news",
     "name": "news",
-    "n": 18,
-    "hitRate": 66.7
+    "n": 19,
+    "hitRate": 63.2
    },
    {
     "id": "combo",
@@ -181,8 +181,8 @@
    {
     "id": "tradfi",
     "name": "tradfi",
-    "n": 5,
-    "hitRate": 80
+    "n": 6,
+    "hitRate": 83.3
    },
    {
     "id": "fundapr",
@@ -191,16 +191,16 @@
     "hitRate": 75
    },
    {
+    "id": "leverage",
+    "name": "leverage",
+    "n": 3,
+    "hitRate": 100
+   },
+   {
     "id": "fng",
     "name": "恐懼貪婪指數",
     "n": 2,
     "hitRate": 50
-   },
-   {
-    "id": "leverage",
-    "name": "leverage",
-    "n": 2,
-    "hitRate": 100
    },
    {
     "id": "nasdaq",
@@ -247,20 +247,20 @@
      "above": 47500,
      "below": null
     },
-    "status": "進行中",
-    "resolvedAt": null,
-    "daysToResolve": null,
-    "matured": false,
-    "ret7": 1,
-    "ret1": null,
+    "status": "失誤",
+    "resolvedAt": "2026-12-22",
+    "daysToResolve": 0,
+    "matured": true,
+    "ret7": 4,
+    "ret1": 4,
     "ret3": null,
     "liq5": "明確且同向",
     "mfe": 1,
-    "mae": 1.8,
-    "hi": 45854.5,
+    "mae": 9.9,
+    "hi": 49500,
     "lo": 44595.8,
-    "hit": null,
-    "invalidated": false,
+    "hit": false,
+    "invalidated": true,
     "intraday": true,
     "day0": "hourly"
    },
@@ -281,16 +281,16 @@
     "resolvedAt": "2026-12-21",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": -1.4,
-    "ret1": -1.4,
+    "ret7": 1.6,
+    "ret1": 4,
     "ret3": null,
     "liq5": "平衡",
     "mfe": 3.7,
-    "mae": 0,
-    "hi": 46047.5,
+    "mae": 7.3,
+    "hi": 49500,
     "lo": 44422.6,
     "hit": true,
-    "invalidated": false,
+    "invalidated": true,
     "intraday": true,
     "day0": "hourly"
    },
@@ -311,13 +311,13 @@
     "resolvedAt": "2026-12-21",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": -2.8,
+    "ret7": 0.1,
     "ret1": -3.8,
-    "ret3": null,
+    "ret3": 0.1,
     "liq5": "明確且同向",
-    "mfe": 1.4,
+    "mfe": 5.8,
     "mae": 5.1,
-    "hi": 47445,
+    "hi": 49500,
     "lo": 44422.6,
     "hit": false,
     "invalidated": true,
@@ -337,23 +337,22 @@
      "above": null,
      "below": 44300
     },
-    "status": "進行中",
-    "resolvedAt": null,
-    "daysToResolve": null,
-    "matured": false,
-    "ret7": -3.3,
+    "status": "成功",
+    "resolvedAt": "2026-12-22",
+    "daysToResolve": 3,
+    "matured": true,
+    "ret7": 1.9,
     "ret1": -1.4,
-    "ret3": -3.3,
+    "ret3": 1.9,
     "liq5": "明確且同向",
-    "mfe": 0.8,
+    "mfe": 5.2,
     "mae": 5.6,
-    "hi": 47445.4,
+    "hi": 49500,
     "lo": 44422.6,
-    "hit": null,
+    "hit": true,
     "invalidated": false,
     "intraday": true,
-    "day0": "hourly",
-    "lastDay": true
+    "day0": "hourly"
    },
    {
     "date": "2026-12-18",
@@ -891,9 +890,9 @@
    "name": "恐懼貪婪指數",
    "band": "極度恐懼",
    "tone": "buy",
-   "n": 33,
-   "avg7": -6.7,
-   "up7": 15.2
+   "n": 34,
+   "avg7": -6.2,
+   "up7": 17.6
   },
   {
    "id": "dvol",
@@ -918,9 +917,9 @@
    "name": "DVOL 隱含波動率",
    "band": "恐慌升溫",
    "tone": "buy",
-   "n": 8,
-   "avg7": -2.4,
-   "up7": 25
+   "n": 9,
+   "avg7": -0.8,
+   "up7": 33.3
   },
   {
    "id": "dvol",
@@ -945,9 +944,9 @@
    "name": "期權偏斜（約 30 天 ±10%）",
    "band": "恐慌避險",
    "tone": "buy",
-   "n": 30,
-   "avg7": -6.9,
-   "up7": 16.7
+   "n": 31,
+   "avg7": -6.3,
+   "up7": 19.4
   },
   {
    "id": "pcr",
@@ -963,9 +962,9 @@
    "name": "Put/Call 未平倉比",
    "band": "避險升溫",
    "tone": "buy",
-   "n": 15,
-   "avg7": -7.9,
-   "up7": 26.7
+   "n": 16,
+   "avg7": -6.6,
+   "up7": 31.3
   },
   {
    "id": "basis",
@@ -981,9 +980,9 @@
    "name": "期現價差年化（基差）",
    "band": "偏低",
    "tone": "neutral",
-   "n": 25,
-   "avg7": -7.2,
-   "up7": 16
+   "n": 26,
+   "avg7": -6.4,
+   "up7": 19.2
   },
   {
    "id": "basis",
@@ -1017,27 +1016,27 @@
    "name": "資金費率年化（即時）",
    "band": "空頭付費，空頭擁擠",
    "tone": "buy",
-   "n": 6,
-   "avg7": -1.6,
-   "up7": 16.7
+   "n": 7,
+   "avg7": 0.4,
+   "up7": 28.6
   },
   {
    "id": "cbprem",
    "name": "Coinbase 溢價",
    "band": "中性",
    "tone": "neutral",
-   "n": 41,
-   "avg7": -7.8,
-   "up7": 12.2
+   "n": 42,
+   "avg7": -7.3,
+   "up7": 14.3
   },
   {
    "id": "nasdaq",
    "name": "那斯達克 30 日漲跌",
    "band": "走弱",
    "tone": "warn",
-   "n": 19,
-   "avg7": -8.9,
-   "up7": 15.8
+   "n": 20,
+   "avg7": -7.8,
+   "up7": 20
   },
   {
    "id": "nasdaq",
@@ -1060,16 +1059,16 @@
  ],
  "agreement": {
   "n": 10,
-  "agreeRate": 40,
+  "agreeRate": 50,
   "items": [
    {
     "id": "fng",
     "name": "恐懼貪婪指數",
     "band": "極度恐懼",
     "tone": "buy",
-    "n": 33,
-    "avg7": -6.7,
-    "up7": 15.2,
+    "n": 34,
+    "avg7": -6.2,
+    "up7": 17.6,
     "agree": false
    },
    {
@@ -1087,9 +1086,9 @@
     "name": "DVOL 隱含波動率",
     "band": "恐慌升溫",
     "tone": "buy",
-    "n": 8,
-    "avg7": -2.4,
-    "up7": 25,
+    "n": 9,
+    "avg7": -0.8,
+    "up7": 33.3,
     "agree": false
    },
    {
@@ -1117,9 +1116,9 @@
     "name": "期權偏斜（約 30 天 ±10%）",
     "band": "恐慌避險",
     "tone": "buy",
-    "n": 30,
-    "avg7": -6.9,
-    "up7": 16.7,
+    "n": 31,
+    "avg7": -6.3,
+    "up7": 19.4,
     "agree": false
    },
    {
@@ -1127,9 +1126,9 @@
     "name": "Put/Call 未平倉比",
     "band": "避險升溫",
     "tone": "buy",
-    "n": 15,
-    "avg7": -7.9,
-    "up7": 26.7,
+    "n": 16,
+    "avg7": -6.6,
+    "up7": 31.3,
     "agree": false
    },
    {
@@ -1137,19 +1136,19 @@
     "name": "資金費率年化（即時）",
     "band": "空頭付費，空頭擁擠",
     "tone": "buy",
-    "n": 6,
-    "avg7": -1.6,
-    "up7": 16.7,
-    "agree": false
+    "n": 7,
+    "avg7": 0.4,
+    "up7": 28.6,
+    "agree": true
    },
    {
     "id": "nasdaq",
     "name": "那斯達克 30 日漲跌",
     "band": "走弱",
     "tone": "warn",
-    "n": 19,
-    "avg7": -8.9,
-    "up7": 15.8,
+    "n": 20,
+    "avg7": -7.8,
+    "up7": 20,
     "agree": true
    },
    {
@@ -1166,12 +1165,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 2.898,
+  "multiple": 2.984,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 40.3,
+  "drawdownNow": 38.5,
   "spotWeight": 100,
-  "price": 45493
+  "price": 46848
  },
  "ledger": [
   {
