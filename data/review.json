@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-23T02:15:56.205Z",
+ "generatedAt": "2026-12-23T12:29:01.223Z",
  "date": "2026-12-23",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
-  "total": 33,
+  "total": 34,
   "matured": 33,
   "scored": 33,
   "hitRate": 66.7,
@@ -14,7 +14,7 @@
    "未達": 3,
    "同日觸及": 0,
    "第 0 天待確認": 0,
-   "進行中": 0
+   "進行中": 1
   },
   "invalidatedRate": 33.3,
   "byBias": {
@@ -71,7 +71,7 @@
    "明確且同向": {
     "n": 17,
     "hitRate": 82.4,
-    "tracking": 0,
+    "tracking": 1,
     "dates": [
      "2026-12-02",
      "2026-12-03",
@@ -89,7 +89,8 @@
      "2026-12-18",
      "2026-12-19",
      "2026-12-20",
-     "2026-12-22"
+     "2026-12-22",
+     "2026-12-23"
     ]
    },
    "明確但反向": {
@@ -235,6 +236,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-23",
+    "bias": "偏空",
+    "confidence": "低",
+    "price": 46848,
+    "summary": "清算極度偏下、資金未止血，3 天內下掃 44,700",
+    "horizonDays": 3,
+    "endDate": "2026-12-26",
+    "target": 44700,
+    "invalidation": {
+     "above": 49600,
+     "below": 42200
+    },
+    "status": "進行中",
+    "resolvedAt": null,
+    "daysToResolve": null,
+    "matured": false,
+    "ret7": 1,
+    "ret1": null,
+    "ret3": null,
+    "liq5": "明確且同向",
+    "mfe": 0,
+    "mae": 1.3,
+    "hi": 47449.9,
+    "lo": 46881.5,
+    "hit": null,
+    "invalidated": false,
+    "intraday": true,
+    "day0": "hourly"
+   },
+   {
     "date": "2026-12-22",
     "bias": "偏空",
     "confidence": "低",
@@ -251,8 +282,8 @@
     "resolvedAt": "2026-12-22",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": 4,
-    "ret1": 4,
+    "ret7": 5,
+    "ret1": 5,
     "ret3": null,
     "liq5": "明確且同向",
     "mfe": 1,
@@ -281,7 +312,7 @@
     "resolvedAt": "2026-12-21",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": 1.6,
+    "ret7": 2.5,
     "ret1": 4,
     "ret3": null,
     "liq5": "平衡",
@@ -311,9 +342,9 @@
     "resolvedAt": "2026-12-21",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 0.1,
+    "ret7": 1.1,
     "ret1": -3.8,
-    "ret3": 0.1,
+    "ret3": 1.1,
     "liq5": "明確且同向",
     "mfe": 5.8,
     "mae": 5.1,
@@ -833,36 +864,6 @@
     "invalidated": false,
     "intraday": true,
     "day0": "hourly"
-   },
-   {
-    "date": "2026-12-02",
-    "bias": "偏空",
-    "confidence": "低",
-    "price": 59613,
-    "summary": "多單清算偏重、ETF 流出，4 天內下掃 57,000",
-    "horizonDays": 4,
-    "endDate": "2026-12-06",
-    "target": 57000,
-    "invalidation": {
-     "above": 62500,
-     "below": null
-    },
-    "status": "成功",
-    "resolvedAt": "2026-12-03",
-    "daysToResolve": 1,
-    "matured": true,
-    "ret7": -22.2,
-    "ret1": -11.5,
-    "ret3": -27.8,
-    "liq5": "明確且同向",
-    "mfe": 31.7,
-    "mae": 1.8,
-    "hi": 60682.3,
-    "lo": 40702.6,
-    "hit": true,
-    "invalidated": false,
-    "intraday": true,
-    "day0": "hourly"
    }
   ]
  },
@@ -918,7 +919,7 @@
    "band": "恐慌升溫",
    "tone": "buy",
    "n": 9,
-   "avg7": -0.8,
+   "avg7": -0.6,
    "up7": 33.3
   },
   {
@@ -945,7 +946,7 @@
    "band": "恐慌避險",
    "tone": "buy",
    "n": 31,
-   "avg7": -6.3,
+   "avg7": -6.2,
    "up7": 19.4
   },
   {
@@ -1017,7 +1018,7 @@
    "band": "空頭付費，空頭擁擠",
    "tone": "buy",
    "n": 7,
-   "avg7": 0.4,
+   "avg7": 0.5,
    "up7": 28.6
   },
   {
@@ -1087,7 +1088,7 @@
     "band": "恐慌升溫",
     "tone": "buy",
     "n": 9,
-    "avg7": -0.8,
+    "avg7": -0.6,
     "up7": 33.3,
     "agree": false
    },
@@ -1117,7 +1118,7 @@
     "band": "恐慌避險",
     "tone": "buy",
     "n": 31,
-    "avg7": -6.3,
+    "avg7": -6.2,
     "up7": 19.4,
     "agree": false
    },
@@ -1137,7 +1138,7 @@
     "band": "空頭付費，空頭擁擠",
     "tone": "buy",
     "n": 7,
-    "avg7": 0.4,
+    "avg7": 0.5,
     "up7": 28.6,
     "agree": true
    },
@@ -1165,12 +1166,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 2.984,
+  "multiple": 3.013,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 38.5,
+  "drawdownNow": 37.9,
   "spotWeight": 100,
-  "price": 46848
+  "price": 47303
  },
  "ledger": [
   {
