@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-24",
+  "snapshotAt": "2026-12-24T02:12:09.328Z",
+  "price": 47142,
+  "bias": "中性",
+  "confidence": "低",
+  "horizonDays": 6,
+  "horizonReason": "12-25 約 90 億美元期權到期後進入年底薄量，下一個總經事件是 1-08 非農，這段期間較可能區間震盪",
+  "target": null,
+  "cycleCall": "深度低估的週期底部區（週期指數 6.6、MVRV Z -0.16 近 4 年 2%），但價格低於 50 週均線 33.8%、新資金未止血，空頭趨勢未翻轉",
+  "summary": "清算平衡、多空力量抵消，6 天內在 42,000–52,300 區間震盪",
+  "reasons": [
+    {
+      "id": "liq",
+      "value": "±5% 多單 3.25 億、空單 3.39 億，多空比 0.96；±10% 比 0.95；最大清算區 $42,250（-10.5%）與 $51,500（+9.0%）",
+      "claim": "清算地圖兩邊平衡、沒有磁吸方向，區間上下緣設在兩個最大清算區之外"
+    },
+    {
+      "id": "etf_flow",
+      "value": "ETF 30 日 -76,540 BTC（p30 2.9%）、本週兩天流出 2.94 億美元；交易所 7 日淨流出 172,757 BTC（3.4 百分位，含可能的錢包整理）；基差 3% 低於套利門檻",
+      "claim": "新資金流出偏空與交易所籌碼提出偏多互相抵消，且部分 ETF 流出可能是基差套利平倉"
+    },
+    {
+      "id": "dvol",
+      "value": "DVOL 63.6（92.2 百分位，恐慌升溫）；近 14 天收盤 43,981–47,966；12-22 急漲在 49,500 被壓回",
+      "claim": "波動高但價格在區間內，恐慌升溫區間過去 7 天平均 -0.1%，方向性最弱"
+    }
+  ],
+  "invalidation": {
+    "above": 52300,
+    "below": 42000
+  },
+  "liqSnap": {
+    "at": "2026-12-24T02:15:34.017Z",
+    "price": 47230,
+    "near5": {
+      "long": 3.25,
+      "short": 3.39,
+      "ratio": 0.96
+    },
+    "near10": {
+      "long": 11.36,
+      "short": 11.95,
+      "ratio": 0.95
+    },
+    "h24": {
+      "long": 0.28,
+      "short": 0.13
+    },
+    "longZones": [
+      {
+        "price": 42250,
+        "usd": 2.3,
+        "dist": -10.5
+      },
+      {
+        "price": 42000,
+        "usd": 1.82,
+        "dist": -11.1
+      },
+      {
+        "price": 40750,
+        "usd": 1.7,
+        "dist": -13.7
+      }
+    ],
+    "shortZones": [
+      {
+        "price": 51500,
+        "usd": 1.76,
+        "dist": 9
+      },
+      {
+        "price": 51250,
+        "usd": 1.16,
+        "dist": 8.5
+      },
+      {
+        "price": 52250,
+        "usd": 1.12,
+        "dist": 10.6
+      }
+    ]
+  },
+  "regime": {
+    "key": "down-calm",
+    "bull": 2,
+    "bear": 3,
+    "votes": {
+      "valuation": "偏多",
+      "momentum": "中性",
+      "tradfi": "中性",
+      "dollar": "偏空",
+      "vol": "中性",
+      "money": "偏空",
+      "leverage": "偏空",
+      "exchange": "偏多"
+    }
+  },
+  "system": {
+    "decision": "已完成第四批・終極底部",
+    "floor": 100,
+    "cap": null
+  },
+  "macroWind": "逆風",
+  "combosActive": [
+    "投降共振",
+    "情緒＋估值",
+    "機構投降＋低估"
+  ],
+  "news": [
+    {
+      "title": "美國 11 月 PCE 年增 3.8%、核心 3.4%，1 月升息機率 85%",
+      "source": "Cointelegraph",
+      "date": "2026-12-23",
+      "url": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?amp=&amp=",
+      "impact": "偏空",
+      "note": "通膨再升溫、升息預期升高，美元走強壓抑風險資產"
+    },
+    {
+      "title": "美國現貨 BTC ETF 兩個交易日合計淨流出 2.94 億美元",
+      "source": "The Currency Analytics",
+      "date": "2026-12-23",
+      "url": "https://thecurrencyanalytics.com/bitcoin/bitcoin-etf-outflows-50000-test-stalls-316203",
+      "impact": "偏空",
+      "note": "新資金持續流出，價格上漲沒有帶動 ETF 回流"
+    },
+    {
+      "title": "現貨 ETF 2026 年累計淨流出近 80 億美元，12 月逾 20 億",
+      "source": "TipRanks",
+      "date": "2026-12-23",
+      "url": "https://www.tipranks.com/news/bitcoin-confronts-9-billion-in-expiring-deribit-options-on-christmas-as-btc-etf-outflows-near-8-billion",
+      "impact": "偏空",
+      "note": "機構需求全年轉弱，可能是上市以來首次年度淨流出"
+    },
+    {
+      "title": "Deribit 約 90 億美元 BTC 期權 12-25 到期，最大痛點 $60,000",
+      "source": "TipRanks",
+      "date": "2026-12-23",
+      "url": "https://www.tipranks.com/news/bitcoin-confronts-9-billion-in-expiring-deribit-options-on-christmas-as-btc-etf-outflows-near-8-billion",
+      "impact": "中性",
+      "note": "聖誕假期流動性薄，到期前後可能放大波動"
+    },
+    {
+      "title": "Anthropic 抗量子研究筆記引發空單回補，BTC 急拉到 $49,270",
+      "source": "crypto.news",
+      "date": "2026-12-23",
+      "url": "https://crypto.news/why-is-bitcoin-price-up-today-anthropic-quantum",
+      "impact": "中性",
+      "note": "空單回補造成的短線急漲，不是基本面資金流入，之後已回落"
+    }
+  ],
+  "report": "https://docs.google.com/document/d/1ewFvYltg8uJRk8a7uCdHJZylhgyoGEOi6VjLV3BWaLQ/edit?usp=drivesdk"
+}
