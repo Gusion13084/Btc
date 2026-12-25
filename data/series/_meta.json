@@ -1,75 +1,75 @@
 {
  "mvrv": {
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-25",
   "ok": true,
-  "last": "2026-12-17",
+  "last": "2026-12-18",
   "backfilled": true,
   "first": "2022-11-04"
  },
  "nupl": {
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-25",
   "ok": true,
-  "last": "2026-12-17",
+  "last": "2026-12-18",
   "backfilled": true,
   "first": "2022-11-04"
  },
  "puell": {
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-25",
   "ok": true,
-  "last": "2026-12-17",
+  "last": "2026-12-18",
   "backfilled": true,
   "first": "2022-11-04"
  },
  "funding": {
-  "fetched": "2026-12-24",
-  "ok": true,
-  "last": "2026-12-16",
-  "backfilled": true,
-  "first": "2022-11-04"
- },
- "oi": {
-  "fetched": "2026-12-24",
-  "ok": true,
-  "last": "2026-12-21",
-  "backfilled": true,
-  "first": "2022-11-04"
- },
- "etf": {
-  "fetched": "2026-12-24",
-  "ok": true,
-  "last": "2026-12-21",
-  "backfilled": true,
-  "first": "2024-01-11"
- },
- "liq": {
-  "fetched": "2026-12-24",
-  "ok": true,
-  "last": "2026-12-23",
-  "first": "2026-03-01"
- },
- "sthrp": {
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-25",
   "ok": true,
   "last": "2026-12-17",
   "backfilled": true,
   "first": "2022-11-04"
  },
- "whale": {
-  "fetched": "2026-12-24",
+ "oi": {
+  "fetched": "2026-12-25",
   "ok": true,
   "last": "2026-12-22",
+  "backfilled": true,
+  "first": "2022-11-04"
+ },
+ "etf": {
+  "fetched": "2026-12-25",
+  "ok": true,
+  "last": "2026-12-22",
+  "backfilled": true,
+  "first": "2024-01-11"
+ },
+ "liq": {
+  "fetched": "2026-12-25",
+  "ok": true,
+  "last": "2026-12-24",
+  "first": "2026-03-01"
+ },
+ "sthrp": {
+  "fetched": "2026-12-25",
+  "ok": true,
+  "last": "2026-12-18",
+  "backfilled": true,
+  "first": "2022-11-04"
+ },
+ "whale": {
+  "fetched": "2026-12-25",
+  "ok": true,
+  "last": "2026-12-23",
   "backfilled": true,
   "first": "2022-11-04"
  },
  "profit": {
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-25",
   "ok": true,
-  "last": "2026-12-22",
+  "last": "2026-12-23",
   "backfilled": true,
   "first": "2022-11-04"
  },
  "_bgDay": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "calls": 10
  }
 }
