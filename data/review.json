@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T12:24:05.206Z",
+ "generatedAt": "2026-12-25T15:47:58.576Z",
  "date": "2026-12-25",
  "horizonDays": 7,
  "journal": {
@@ -254,14 +254,14 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": 1.5,
+    "ret7": -0.5,
     "ret1": null,
     "ret3": null,
     "liq5": "明確且同向",
     "mfe": 3,
-    "mae": 0.6,
+    "mae": 0.7,
     "hi": 50937.2,
-    "lo": 49158.5,
+    "lo": 49105,
     "hit": null,
     "invalidated": false,
     "intraday": true,
@@ -284,8 +284,8 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": 6.5,
-    "ret1": 6.5,
+    "ret7": 4.4,
+    "ret1": 4.4,
     "ret3": null,
     "liq5": "平衡",
     "mfe": null,
@@ -314,7 +314,7 @@
     "resolvedAt": "2026-12-24",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 7.2,
+    "ret7": 5,
     "ret1": 5,
     "ret3": null,
     "liq5": "明確且同向",
@@ -344,9 +344,9 @@
     "resolvedAt": "2026-12-22",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": 11.4,
+    "ret7": 9.2,
     "ret1": 4.3,
-    "ret3": 11.4,
+    "ret3": 9.2,
     "liq5": "明確且同向",
     "mfe": 1,
     "mae": 13.1,
@@ -921,7 +921,7 @@
    "band": "恐慌升溫",
    "tone": "buy",
    "n": 11,
-   "avg7": 1.2,
+   "avg7": 1,
    "up7": 45.5
   },
   {
@@ -957,7 +957,7 @@
    "band": "中性",
    "tone": "neutral",
    "n": 27,
-   "avg7": -7.1,
+   "avg7": -7.2,
    "up7": 7.4
   },
   {
@@ -984,7 +984,7 @@
    "band": "偏低",
    "tone": "neutral",
    "n": 28,
-   "avg7": -5.2,
+   "avg7": -5.3,
    "up7": 25
   },
   {
@@ -1011,7 +1011,7 @@
    "band": "偏低",
    "tone": "neutral",
    "n": 25,
-   "avg7": -6.1,
+   "avg7": -6.2,
    "up7": 24
   },
   {
@@ -1090,7 +1090,7 @@
     "band": "恐慌升溫",
     "tone": "buy",
     "n": 11,
-    "avg7": 1.2,
+    "avg7": 1,
     "up7": 45.5,
     "agree": true
    },
@@ -1168,12 +1168,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 3.198,
+  "multiple": 3.134,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 34.1,
+  "drawdownNow": 35.4,
   "spotWeight": 100,
-  "price": 50200
+  "price": 49201
  },
  "ledger": [
   {
