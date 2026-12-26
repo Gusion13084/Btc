@@ -1,0 +1,168 @@
+{
+ "date": "2026-12-26",
+ "snapshotAt": "2026-12-26T02:12:07.079Z",
+ "price": 49921,
+ "bias": "偏多",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "上方空單清算區在 +2.6%～+4.1%，屬短線掃單；12-28 美國 ETF 恢復交易是驗證節點",
+ "target": {
+  "price": 51600
+ },
+ "cycleCall": "週期指數 7.9、MVRV Z/NUPL/200 週均線比率皆在近 4 年最低 2.5%，仍是空頭末段底部區，長期持有",
+ "summary": "空單清算集中上方，3 天內上掃 51,600",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 3.62 億、空單 9.87 億，多空比 0.37；最大空單區 51,500（2.16 億，+3.1%）",
+   "claim": "上方空單遠多於下方多單，短線較可能先往上掃"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "7 日淨流出 104,594 BTC（4.2 百分位）；12-23 單日 -52,477 BTC 可能是真實提幣或錢包整理",
+   "claim": "交易所籌碼未出現賣壓，支撐反彈"
+  },
+  {
+   "id": "etf_flow",
+   "value": "12-24 單日 +5,728 BTC（約 2.8 億美元），但 30 日 -57,207 BTC（p30 6%）",
+   "claim": "新資金出現初步止血跡象，輔助理由"
+  },
+  {
+   "id": "news",
+   "value": "Strategy 續買、美中貿易休戰延長至 2027-07-10",
+   "claim": "消息面略偏多，支撐風險偏好"
+  }
+ ],
+ "invalidation": {
+  "above": null,
+  "below": 47800
+ },
+ "liqSnap": {
+  "at": "2026-12-26T02:15:50.308Z",
+  "price": 49944,
+  "near5": {
+   "long": 3.62,
+   "short": 9.87,
+   "ratio": 0.37
+  },
+  "near10": {
+   "long": 9.85,
+   "short": 16.96,
+   "ratio": 0.58
+  },
+  "h24": {
+   "long": 0.29,
+   "short": 0.46
+  },
+  "longZones": [
+   {
+    "price": 43000,
+    "usd": 1.78,
+    "dist": -13.9
+   },
+   {
+    "price": 43500,
+    "usd": 1.65,
+    "dist": -12.9
+   },
+   {
+    "price": 44750,
+    "usd": 1.64,
+    "dist": -10.4
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 51500,
+    "usd": 2.16,
+    "dist": 3.1
+   },
+   {
+    "price": 51250,
+    "usd": 1.58,
+    "dist": 2.6
+   },
+   {
+    "price": 52000,
+    "usd": 1.41,
+    "dist": 4.1
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 2,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "偏空",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "中性",
+ "combosActive": [
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "美國現貨 BTC ETF 12-24 半日淨流入 2.817 億美元",
+   "source": "The Crypto Desk",
+   "date": "2026-12-25",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-friday-25-december",
+   "impact": "偏多",
+   "note": "連續流出後首見像樣流入，新資金止血初步跡象"
+  },
+  {
+   "title": "Deribit 約 90 億美元 BTC 期權耶誕節到期，BTC 測試 5 萬",
+   "source": "FX Leaders",
+   "date": "2026-12-25",
+   "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/",
+   "impact": "中性",
+   "note": "5 萬附近的避險壓制在到期後減弱"
+  },
+  {
+   "title": "川普稱美中貿易休戰延長 6 個月至 2027-07-10",
+   "source": "Seoul Economic Daily",
+   "date": "2026-12-25",
+   "url": "https://en.sedaily.com/finance/2026/12/25/bitcoin-jumps-5-percent-on-christmas-nears-50000",
+   "impact": "偏多",
+   "note": "降低總經尾部風險、支撐風險偏好"
+  },
+  {
+   "title": "Strategy 再度揭露買進 BTC，股價一週 +23%",
+   "source": "24/7 Wall St.",
+   "date": "2026-12-24",
+   "url": "https://247wallst.com/investing/2026/12/24/michael-saylors-strategy-kept-buying-bitcoin-this-week-today-the-stock-is-rising-7-and-is-up-23-in-a-week/",
+   "impact": "偏多",
+   "note": "最大企業持有者仍在買，降低被迫賣幣疑慮"
+  },
+  {
+   "title": "WalletConnect 內部系統遭未授權存取、Butter Network 被盜約 320 萬美元",
+   "source": "The Crypto Desk",
+   "date": "2026-12-25",
+   "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-friday-25-december",
+   "impact": "中性",
+   "note": "基礎設施資安事件，金額有限"
+  },
+  {
+   "title": "BTC 收在 12-09 以來最高，假期薄量放大漲幅",
+   "source": "Rio Times",
+   "date": "2026-12-25",
+   "url": "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-december-25-2026",
+   "impact": "中性",
+   "note": "反彈發生在薄流動性中，12-28 ETF 恢復交易才是檢驗"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/12PBpY0-Bt9trzRZ3bmDojo94MW_vc5fAcW22zuB615k/edit"
+}
