@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-25T15:47:58.576Z",
- "date": "2026-12-25",
+ "generatedAt": "2026-12-26T02:15:52.385Z",
+ "date": "2026-12-26",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
@@ -123,12 +123,12 @@
   "byLiq5Note": "±5% 清算多空比分組（只追蹤）：明確＝比值 ≥1.25 或 ≤0.8；同向＝比值 ≥1.25 時偏空、≤0.8 時偏多；平衡＝0.8–1.25",
   "direction": {
    "d1": {
-    "n": 27,
-    "rate": 48.1
+    "n": 28,
+    "rate": 50
    },
    "d3": {
-    "n": 26,
-    "rate": 65.4
+    "n": 27,
+    "rate": 63
    },
    "horizon": {
     "n": 25,
@@ -254,13 +254,13 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -0.5,
-    "ret1": null,
+    "ret7": 0.9,
+    "ret1": 0.9,
     "ret3": null,
     "liq5": "明確且同向",
-    "mfe": 3,
+    "mfe": 3.8,
     "mae": 0.7,
-    "hi": 50937.2,
+    "hi": 51340,
     "lo": 49105,
     "hit": null,
     "invalidated": false,
@@ -284,13 +284,13 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": 4.4,
-    "ret1": 4.4,
+    "ret7": 5.9,
+    "ret1": 5.8,
     "ret3": null,
     "liq5": "平衡",
     "mfe": null,
     "mae": null,
-    "hi": 50937.2,
+    "hi": 51340,
     "lo": 46943.3,
     "hit": null,
     "invalidated": false,
@@ -314,13 +314,13 @@
     "resolvedAt": "2026-12-24",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 5,
+    "ret7": 6.6,
     "ret1": 5,
-    "ret3": null,
+    "ret3": 6.6,
     "liq5": "明確且同向",
     "mfe": 1.6,
-    "mae": 8.7,
-    "hi": 50937.2,
+    "mae": 9.6,
+    "hi": 51340,
     "lo": 46075.1,
     "hit": false,
     "invalidated": true,
@@ -344,13 +344,13 @@
     "resolvedAt": "2026-12-22",
     "daysToResolve": 0,
     "matured": true,
-    "ret7": 9.2,
+    "ret7": 10.8,
     "ret1": 4.3,
-    "ret3": 9.2,
+    "ret3": 10.7,
     "liq5": "明確且同向",
     "mfe": 1,
-    "mae": 13.1,
-    "hi": 50937.2,
+    "mae": 14,
+    "hi": 51340,
     "lo": 44595.8,
     "hit": false,
     "invalidated": true,
@@ -893,9 +893,9 @@
    "name": "恐懼貪婪指數",
    "band": "極度恐懼",
    "tone": "buy",
-   "n": 36,
-   "avg7": -5.3,
-   "up7": 22.2
+   "n": 37,
+   "avg7": -5,
+   "up7": 24.3
   },
   {
    "id": "dvol",
@@ -920,9 +920,9 @@
    "name": "DVOL 隱含波動率",
    "band": "恐慌升溫",
    "tone": "buy",
-   "n": 11,
-   "avg7": 1,
-   "up7": 45.5
+   "n": 12,
+   "avg7": 1.6,
+   "up7": 50
   },
   {
    "id": "dvol",
@@ -947,18 +947,18 @@
    "name": "期權偏斜（約 30 天 ±10%）",
    "band": "恐慌避險",
    "tone": "buy",
-   "n": 33,
-   "avg7": -5.3,
-   "up7": 24.2
+   "n": 34,
+   "avg7": -5,
+   "up7": 26.5
   },
   {
    "id": "pcr",
    "name": "Put/Call 未平倉比",
    "band": "中性",
    "tone": "neutral",
-   "n": 27,
-   "avg7": -7.2,
-   "up7": 7.4
+   "n": 28,
+   "avg7": -6.7,
+   "up7": 10.7
   },
   {
    "id": "pcr",
@@ -983,9 +983,9 @@
    "name": "期現價差年化（基差）",
    "band": "偏低",
    "tone": "neutral",
-   "n": 28,
-   "avg7": -5.3,
-   "up7": 25
+   "n": 29,
+   "avg7": -4.9,
+   "up7": 27.6
   },
   {
    "id": "basis",
@@ -1010,9 +1010,9 @@
    "name": "資金費率年化（即時）",
    "band": "偏低",
    "tone": "neutral",
-   "n": 25,
-   "avg7": -6.2,
-   "up7": 24
+   "n": 26,
+   "avg7": -5.7,
+   "up7": 26.9
   },
   {
    "id": "fundapr",
@@ -1028,9 +1028,9 @@
    "name": "Coinbase 溢價",
    "band": "中性",
    "tone": "neutral",
-   "n": 44,
-   "avg7": -6.6,
-   "up7": 18.2
+   "n": 45,
+   "avg7": -6.3,
+   "up7": 20
   },
   {
    "id": "nasdaq",
@@ -1069,9 +1069,9 @@
     "name": "恐懼貪婪指數",
     "band": "極度恐懼",
     "tone": "buy",
-    "n": 36,
-    "avg7": -5.3,
-    "up7": 22.2,
+    "n": 37,
+    "avg7": -5,
+    "up7": 24.3,
     "agree": false
    },
    {
@@ -1089,9 +1089,9 @@
     "name": "DVOL 隱含波動率",
     "band": "恐慌升溫",
     "tone": "buy",
-    "n": 11,
-    "avg7": 1,
-    "up7": 45.5,
+    "n": 12,
+    "avg7": 1.6,
+    "up7": 50,
     "agree": true
    },
    {
@@ -1119,9 +1119,9 @@
     "name": "期權偏斜（約 30 天 ±10%）",
     "band": "恐慌避險",
     "tone": "buy",
-    "n": 33,
-    "avg7": -5.3,
-    "up7": 24.2,
+    "n": 34,
+    "avg7": -5,
+    "up7": 26.5,
     "agree": false
    },
    {
@@ -1168,12 +1168,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 3.134,
+  "multiple": 3.18,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 35.4,
+  "drawdownNow": 34.4,
   "spotWeight": 100,
-  "price": 49201
+  "price": 49921
  },
  "ledger": [
   {
