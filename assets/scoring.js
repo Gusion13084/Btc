@@ -317,7 +317,10 @@ export function trendState(config, rows) {
 export function signalBoard(config, rows, { gap = 7 } = {}) {
   const LB = config.levels.cbs.filter(l => l.batch), LS = config.levels.cts.filter(l => l.batch);
   const n = rows.length, i = n - 1; if (!n) return { items: [], active: [], recent: [] };
-  const buyOk = (l, j) => { const x = batchReady(l, rows, j); return x.ok ? (x.byScore ? 'score' : 'index') : null; };
+  // 第四批另有「極端信號」路線（rows[].ext，每日快照記錄），和個人進場時間無關，所以也列入
+  const exFrom = config.extremes?.replayFrom || null, exName = new Map((config.extremes?.cbs || []).map(x => [x.id, x.label]));
+  const hasExt = (l, j) => l === LB.at(-1) && exFrom && rows[j].date >= exFrom && rows[j].ext?.length > 0;
+  const buyOk = (l, j) => { const x = batchReady(l, rows, j); return x.ok ? (x.byScore ? 'score' : 'index') : hasExt(l, j) ? 'extreme' : null; };
   const sellOk = (l, j) => minLast(rows, j, 'cts', 3) >= l.min ? 'score' : null;
   // 依每天是否成立切出「訊號期間」；中斷不超過 gap 天視為同一段
   const episodes = f => { const eps = []; let cur = null;
@@ -333,7 +336,8 @@ export function signalBoard(config, rows, { gap = 7 } = {}) {
     const eps = episodes(j => buyOk(l, j)), now = buyOk(l, i);
     items.push({ side: 'buy', level: k + 1, name: l.name, label: l.batch.label, target: l.batch.target, active: !!now, via: now,
       since: now ? eps.at(-1).start : null, sincePrice: now ? eps.at(-1).price : null,
-      progress: [`CBS ≥ ${l.min}：近 ${cf.of} 天 ${nS}/${cf.n} 天`, ...(ix ? [`週期指數 < ${ix.below}${ix.etfBelow != null ? `＋ETF 最低 ${ix.etfBelow}%` : ''}：近 ${ix.of} 天 ${nI}/${ix.n} 天`] : [])],
+      progress: [`CBS ≥ ${l.min}：近 ${cf.of} 天 ${nS}/${cf.n} 天`, ...(ix ? [`週期指數 < ${ix.below}${ix.etfBelow != null ? `＋ETF 最低 ${ix.etfBelow}%` : ''}：近 ${ix.of} 天 ${nI}/${ix.n} 天`] : []),
+        ...(l === LB.at(-1) && exFrom ? [`極端信號：${rows[i].ext?.length ? rows[i].ext.map(x => exName.get(x) || x).join('、') + ' 成立' : '今天沒有'}`] : [])],
       episodes: eps });
   });
   LS.forEach((l, k) => {
@@ -356,7 +360,7 @@ export function signalBoard(config, rows, { gap = 7 } = {}) {
   // 本輪週期：抄底在「週期指數連續 30 天 ≥ 50」後重算；止盈在「連續 30 天 < 40」後重算（與倉位規則相同）
   const resetAt = f => { let c = 0, at = rows[0].date; for (let j = 0; j < n; j++) { c = f(rows[j]) ? c + 1 : 0; if (c === 30) at = rows[j].date; } return at; };
   const bReset = resetAt(r => (r.idx ?? 0) >= 50), sReset = resetAt(r => r.idx != null && r.idx < 40);
-  const cyc = (side, from) => { const hit = items.filter(x => x.side === side && x.episodes.some(e => e.end >= from)).at(-1); if (!hit) return null; const e = hit.episodes.filter(e => e.end >= from)[0]; return { label: hit.label, target: hit.target, start: e.start, price: e.price, from }; };
+  const cyc = (side, from) => { const hit = items.filter(x => x.side === side && x.episodes.some(e => e.end >= from)).at(-1); if (!hit) return null; const e = hit.episodes.filter(e => e.end >= from)[0]; return { label: hit.label, target: hit.target, start: e.start, end: hit.episodes.filter(e => e.end >= from).at(-1).end, price: e.price, active: hit.active, from }; };
   const cycleBuy = cyc('buy', bReset), cycleSell = cyc('sell', sReset);
   // 近 30 天內出現過、目前已結束的訊號
   const cut = rows[Math.max(0, i - 30)].date;

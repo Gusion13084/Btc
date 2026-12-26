@@ -101,12 +101,12 @@ const SG = { buy: '現貨至少', sell: '現貨降到', trend: '現貨上限' };
 function signalBlock(latest, cur, prev) {
   const on = cur.signals || [], was = new Set((prev?.signals || []).map(x => x.label));
   const fresh = on.filter(x => !was.has(x.label)), ended = (prev?.signals || []).filter(x => !on.some(y => y.label === x.label));
-  const head = fresh.map(x => `🟢 <b>新訊號成立：${esc(x.label)}</b> → ${SG[x.side]} ${x.target}%${x.via === 'index' ? '（機構資金路線）' : ''}`);
+  const head = fresh.map(x => `🟢 <b>新訊號成立：${esc(x.label)}</b> → ${SG[x.side]} ${x.target}%${x.via === 'index' ? '（機構資金路線）' : x.via === 'extreme' ? '（極端信號）' : ''}`);
   const g = latest.signals || {}, L = [];
   if (on.length) L.push(...on.filter(x => was.has(x.label)).map(x => `・${esc(x.label)} 成立中（${x.since} 起）→ ${SG[x.side]} ${x.target}%`));
   if (ended.length) L.push(`・已結束：${ended.map(x => esc(x.label)).join('、')}`);
   if (!on.length) L.push('・目前沒有成立中的訊號');
-  if (g.cycleBuy) L.push(`・本輪抄底最高到${esc(g.cycleBuy.label)}（${g.cycleBuy.start} 起，${usd(g.cycleBuy.price)}）→ 現貨參考至少 ${g.cycleBuy.target}%`);
+  if (g.cycleBuy) L.push(`・本輪抄底最高到${esc(g.cycleBuy.label)}（${g.cycleBuy.start} 起，${usd(g.cycleBuy.price)}，目標 ${g.cycleBuy.target}%）${g.cycleBuy.active === false ? `，條件已在 ${g.cycleBuy.end} 後結束` : ''}`);
   if (g.cycleSell) L.push(`・本輪減倉最高到${esc(g.cycleSell.label)}（${g.cycleSell.start} 起）→ 現貨參考不超過 ${g.cycleSell.target}%`);
   const near = (g.progress || []).filter(x => !x.active).slice(0, 1).concat((g.progress || []).filter(x => !x.active && x.side === 'sell').slice(0, 1));
   if (!on.length && near.length) L.push(...near.map(x => `・${esc(x.label)}進度：${x.progress.map(esc).join('；')}`));

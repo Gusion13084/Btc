@@ -261,8 +261,15 @@ function indCard(def) {
   </article>`;
 }
 
-function tierBlock(tier, title, sub) {
-  const defs = S.config.indicators.filter(d => (d.tier || 'core') === tier);
+// 有訊號：核心／輔助有得分，其餘看判讀區間偏多或偏空，或落在近 4 年最低／最高 5%
+function hasSignal(d) {
+  const ind = S.latest.indicators?.[d.id]; if (!ind || ind.value == null) return false;
+  if (S.sc.cbs.items[d.id]?.pts > 0 || S.sc.cts.items[d.id]?.pts > 0) return true;
+  const p = ind.fields?.p; if (p != null && (p <= 5 || p >= 95)) return true;
+  const b = noScore(d) ? bandOf(d, ind) : null; return !!b && toneCls(b.tone) !== 'neu';
+}
+function tierBlock(tier, title, sub, only = false) {
+  const defs = S.config.indicators.filter(d => (d.tier || 'core') === tier && (!only || hasSignal(d)));
   if (!defs.length) return '';
   const groups = [...new Set(defs.map(d => d.group))];
   return `<section class="tier-block">
@@ -284,41 +291,63 @@ function introHint() {
   return seen ? '' : `<div class="intro" id="intro"><span>第一次使用？先看三分鐘的<a href="#guide">使用說明 →</a></span><button type="button" aria-label="不再顯示" onclick="try{localStorage.setItem('radar.intro','1')}catch(e){};this.parentNode.remove()">×</button></div>`;
 }
 
+// 可收合區塊：標題列就看得到摘要，展開狀態記在瀏覽器
+function fold(id, title, summary, body, open = false) {
+  if (!body) return '';
+  let o = open; try { const v = localStorage.getItem('radar.fold.' + id); if (v != null) o = v === '1'; } catch {}
+  return `<details class="fold" data-fold="${id}" ${o ? 'open' : ''}><summary><span class="fold-t">${title}</span><span class="fold-s">${summary}</span>${CHEV}</summary><div class="fold-b">${body}</div></details>`;
+}
+document.addEventListener('toggle', e => { const d = e.target; if (d.dataset?.fold) try { localStorage.setItem('radar.fold.' + d.dataset.fold, d.open ? '1' : '0'); } catch {} }, true);
+
+// 新進場的人看今天成立中的條件：買入取最高一級的下限，減倉／趨勢保護取最低的上限
+function newcomer() {
+  const act = (S.sig?.items || []).filter(x => x.active);
+  const buy = act.filter(x => x.side === 'buy').at(-1), cut = act.filter(x => x.side !== 'buy' && x.target != null).sort((a, b) => a.target - b.target)[0];
+  return cut ? { pct: cut.target, pre: '最多', x: cut } : buy ? { pct: buy.target, pre: '至少', x: buy } : null;
+}
 function decisionCard() {
   const d = S.dec; if (!d) return '';
   const tone = { buy: 'buy', sell: 'sell', wait: 'wait', hold: 'hold' }[d.tone];
-  const last = d.position?.last;
-  const tgt = d.target && (d.target.floor != null || d.target.cap != null) ? (d.target.cap ?? d.target.floor) : null;
+  const t = d.target || {}, last = d.position?.last, active = t.cap ?? t.floor;
+  const spot = active ?? last?.target ?? S.config.position?.start ?? 30;
+  const n = newcomer(), ps = S.ps;
   return `<section class="decision ${tone}" aria-label="今日操作建議">
     <div class="eyebrow">今日操作建議</div>
     <h2>${esc(d.title)}</h2>
+    <div class="who">
+      <div class="who-k"><span>一路跟單的人</span><b class="mono">${spot}%</b><span class="sub">現貨${t.cap != null ? '上限' : active != null ? '下限' : '維持'}・套利池 ${100 - spot}%</span></div>
+      <div class="who-k alt"><span>現在才進場的人</span><b class="mono">${n ? `<small>${n.pre}</small>${n.pct}%` : '先觀望'}</b><span class="sub">${n ? `${esc(n.x.label.split('・')[0])}條件成立中` : '今天沒有成立中的條件'}</span></div>
+    </div>
+    ${ps ? `<div class="pos-cost"><span>持倉均價 <b class="mono">${usd(ps.avg)}</b></span><span>盈虧 <b class="mono ${pnlNow() >= 0 ? 'up-c' : 'dn-c'}">${pnlNow() > 0 ? '+' : ''}${pnlNow().toFixed(1)}%</b></span></div>` : ''}
+    <a class="calc-link" href="#calc">換算我要買賣多少 →</a>
+    ${fold('dec', '為什麼、各批次條件', '', decisionDetail(d))}
+  </section>`;
+}
+const pnlNow = () => (S.latest.btcPrice / S.ps.avg - 1) * 100;
+function decisionDetail(d) {
+  const g = S.sig, act = (g?.items || []).filter(x => x.active);
+  const via = x => x.via === 'index' ? '・機構資金路線' : x.via === 'extreme' ? '・極端信號' : '';
+  const line = x => `<li class="sg-on ${SGS[x.side][1]}"><b>${esc(x.label)}</b><span class="sub">${esc(md(x.since))} 起・${usd(x.sincePrice)}${via(x)}</span><span class="sg-t">${SGS[x.side][2]} ${x.target}%</span></li>`;
+  const cyc = (c, nm) => c ? `<p class="sg-cyc">本輪${nm}最高到 <b>${esc(c.label)}</b>（${esc(c.start)} 起，約 ${usd(c.price)}，目標 ${c.target}%）${c.active ? '，條件仍成立' : `，條件已在 ${esc(md(c.end))} 後結束`}。</p>` : '';
+  const prog = (g?.items || []).filter(x => !x.active && x.side !== 'trend');
+  return `<h4>一路跟單的人</h4>
     <p class="dec-action">${esc(d.action)}</p>
     ${d.notes.length ? `<ul class="dec-notes">${d.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
-    ${posBlock(d)}
-    <p class="sub">依手冊分批規則自動判斷，僅供參考，不構成投資建議。</p>
-  </section>`;
+    <p class="sub">從 ${esc(S.ps?.from || '2022')} 起照每一次訊號操作的結果，已買過的批次不重複。${resetHint(d)}均價與盈虧也依全部操作計算。</p>
+    ${g ? `<h4>現在才進場的人</h4>
+    <p class="sub">不管之前買過沒有，只看今天哪些條件成立，對照自己的倉位補到該比例。</p>
+    ${act.length ? `<ul class="sg-list">${act.map(line).join('')}</ul>` : '<p class="sg-none">目前沒有成立中的進出場訊號。</p>'}
+    ${g.recent.length ? `<p class="sub">近 30 天曾成立：${g.recent.map(e => `${esc(e.label)}（${esc(md(e.start))}–${esc(md(e.end))}${via({ via: e.via.includes('extreme') ? 'extreme' : '' })}）`).join('、')}</p>` : ''}
+    ${cyc(g.cycleBuy, '抄底')}${cyc(g.cycleSell, '減倉')}
+    <h4>其他批次的進度</h4>
+    <ul class="sg-p">${prog.map(x => `<li><span class="dec-tag ${SGS[x.side][1]}">${esc(x.label)}</span><span>${x.progress.map(esc).join('；')}</span></li>`).join('')}</ul>
+    <p class="sub">「較第一批再跌 20%／30%」要看個人進場價，不列在這裡。</p>` : ''}
+    <p class="sub">依手冊分批規則自動判斷，僅供參考，不構成投資建議。</p>`;
 }
 
 // 進出場訊號：不分進場時間，只看今天各級條件是否成立（分享給其他人時，各自對照自己的倉位）
 const SGS = { buy: ['抄底', 'buy', '現貨至少'], sell: ['減倉', 'sell', '現貨降到'], trend: ['趨勢保護', 'sell', '現貨上限'] };
 const md = d => d ? d.slice(5).replace('-', '/') : '';
-function signalsCard() {
-  const g = S.sig; if (!g) return '';
-  const act = g.items.filter(x => x.active);
-  const line = x => `<li class="sg-on ${SGS[x.side][1]}"><b>${esc(x.label)}</b> 條件成立中<span class="sub">（${esc(md(x.since))} 起・${usd(x.sincePrice)}${x.via === 'index' ? '・機構資金路線' : ''}）</span><span class="sg-t">→ ${SGS[x.side][2]} ${x.target}%</span></li>`;
-  const cyc = [];
-  if (g.cycleBuy) cyc.push(`本輪抄底週期最高到 <b>${esc(g.cycleBuy.label)}</b>（${esc(g.cycleBuy.start)} 起，約 ${usd(g.cycleBuy.price)}），現貨參考至少 <b>${g.cycleBuy.target}%</b>`);
-  if (g.cycleSell) cyc.push(`本輪減倉週期最高到 <b>${esc(g.cycleSell.label)}</b>（${esc(g.cycleSell.start)} 起，約 ${usd(g.cycleSell.price)}），現貨參考不超過 <b>${g.cycleSell.target}%</b>`);
-  const prog = g.items.filter(x => !x.active && x.side !== 'trend' && x.level <= 2);
-  return `<section class="panel sg" aria-label="進出場訊號">
-    <div class="panel-head"><h3 style="font-size:16px">進出場訊號</h3><span class="sub">不分進場時間・條件成立就顯示</span></div>
-    ${act.length ? `<ul class="sg-list">${act.map(line).join('')}</ul>` : '<p class="sg-none">目前沒有成立中的進出場訊號。</p>'}
-    ${g.recent.length ? `<p class="sub">近 30 天曾成立：${g.recent.map(e => `${esc(e.label)}（${esc(md(e.start))}–${esc(md(e.end))}）`).join('、')}</p>` : ''}
-    ${cyc.length ? `<p class="sg-cyc">${cyc.join('<br>')}</p>` : ''}
-    <details class="sg-prog"><summary>各批次條件進度</summary><ul>${prog.map(x => `<li><span class="dec-tag ${SGS[x.side][1]}">${esc(x.label)}</span> ${x.progress.map(esc).join('；')}</li>`).join('')}</ul></details>
-    <p class="sub">上方「今日操作建議」是平台從 2022 年起連續執行的進度（已買過的批次不重複提示）；這裡只看今天的條件，給不同時間進場的人對照自己的倉位。「較第一批再跌 20%／30%」依個人進場價而定，不列入。</p>
-  </section>`;
-}
 function signalHistory() {
   const g = S.sig; if (!g) return '';
   const eps = g.items.flatMap(x => x.episodes.map(e => ({ ...e, side: x.side, label: x.label, target: x.target }))).sort((a, b) => b.start.localeCompare(a.start));
@@ -326,34 +355,12 @@ function signalHistory() {
   return `<section class="panel">
     <div class="panel-head"><h3 style="font-size:16px">歷次進出場訊號</h3><span class="sub">每一段條件成立的期間（中斷 7 天內視為同一段）</span></div>
     <div class="tbl-wrap"><table class="ledger"><thead><tr><th>期間</th><th>訊號</th><th>開始時 BTC</th><th>目標現貨</th></tr></thead><tbody>
-    ${eps.map(e => `<tr><td class="mono">${esc(e.start)}${e.end !== e.start ? ` – ${esc(e.end)}` : ''}${e.ongoing ? ' <b>成立中</b>' : ''}<div class="sub">${e.days} 天</div></td><td><span class="dec-tag ${SGS[e.side][1]}">${esc(e.label)}</span>${e.via.includes('index') ? '<div class="sub">機構資金路線</div>' : ''}</td><td class="mono">${usd(e.price)}</td><td class="mono"><b>${SGS[e.side][2]} ${e.target}%</b></td></tr>`).join('')}
+    ${eps.map(e => `<tr><td class="mono">${esc(e.start)}${e.end !== e.start ? ` – ${esc(e.end)}` : ''}${e.ongoing ? ' <b>成立中</b>' : ''}<div class="sub">${e.days} 天</div></td><td><span class="dec-tag ${SGS[e.side][1]}">${esc(e.label)}</span>${e.via.includes('index') ? '<div class="sub">機構資金路線</div>' : ''}${e.via.includes('extreme') ? '<div class="sub">極端信號</div>' : ''}</td><td class="mono">${usd(e.price)}</td><td class="mono"><b>${SGS[e.side][2]} ${e.target}%</b></td></tr>`).join('')}
     </tbody></table></div>
     <p class="sub">和「操作紀錄」的差別：操作紀錄是平台連續執行的結果（批次之間要間隔 7 天、同一批不重複）；這裡列出每一次條件成立，給不同時間進場的人參考。</p>
   </section>`;
 }
 
-function posBlock(d) {
-  const t = d.target || {}, last = d.position?.last;
-  const active = t.cap ?? t.floor;
-  const spot = active ?? last?.target ?? S.config.position?.start ?? 30;
-  const pool = 100 - spot;
-  const src = active != null
-    ? `生效中：${esc(targetText(t))}`
-    : last ? `依據 ${esc(last.date)} ${esc(last.label)}；目前沒有新信號，維持此比例` : '尚未出現任何信號，使用起始比例';
-  return `<div class="pos big">
-      <div class="eyebrow">建議總倉位（佔策略資金）</div>
-      <div class="pos-nums">
-        <div class="pn spot"><span>現貨</span><b class="mono">${spot}%</b></div>
-        <div class="pn pool"><span>套利池</span><b class="mono">${pool}%</b></div>
-      </div>
-      <div class="pos-bar2"><i class="s" style="width:${spot}%"></i><i class="p" style="width:${pool}%"></i></div>
-      <div class="pos-src">${src}</div>
-      ${S.ps ? `<div class="pos-cost"><span>指標持倉均價 <b class="mono">$${S.ps.avg.toLocaleString('en-US')}</b></span><span>持倉盈虧 <b class="mono ${S.ps.pnl >= 0 ? 'up-c' : 'dn-c'}">${S.ps.pnl > 0 ? '+' : ''}${S.ps.pnl}%</b></span><span class="sub">依 ${esc(S.ps.from)} 起全部操作計算</span></div>` : ''}
-      ${resetHint(d) ? `<div class="pos-meta sub">${resetHint(d)}</div>` : ''}
-      <a class="calc-link" href="#calc">用計算工具換算要買賣多少 →</a>
-    </div>
-`;
-}
 
 function resetHint(d) {
   const t = [];
@@ -373,22 +380,50 @@ function sparkline(vals, w = 300, h = 56) {
 }
 
 function indexCard() {
-  const v = S.latest.index;
-  const z = indexZone(S.config, v);
-  const d7 = S.dec?.deltas?.idx7, d30 = S.dec?.deltas?.idx30;
-  const ser = S.rows.slice(-180).map(r => r.idx);
+  const v = S.latest.index, z = indexZone(S.config, v), d30 = S.dec?.deltas?.idx30, d7 = S.dec?.deltas?.idx7;
   const fmtD = x => x == null ? '—' : `${x > 0 ? '+' : ''}${x.toFixed(0)}`;
   const zones = S.config.index?.zones || [];
-  return `<section class="cindex" aria-label="週期位置指數">
-    <div class="ci-main">
-      <div><div class="eyebrow">週期位置指數</div><div class="ci-num">${v == null ? '—' : Math.round(v)}<small>/ 100</small></div><b class="ci-zone">${esc(z?.name || '等待數據')}</b></div>
-      <div class="ci-deltas mono"><span>7 天 <b>${fmtD(d7)}</b></span><span>30 天 <b>${fmtD(d30)}</b></span></div>
-    </div>
+  const mini = (side, nm) => { const x = S.sc[side], q = S.dec?.deltas?.[side + '7'];
+    return `<div class="mini ${SIDE[side].cls}"><span>${nm}</span><b class="mono">${x.score}<small>/${x.max}</small></b><span class="lvl">${esc(x.level.name)}</span><span class="sub mono">7 天 ${q > 0 ? '+' : ''}${q ?? '—'}</span></div>`; };
+  const body = `${sparkline(S.rows.slice(-180).map(r => r.idx))}
+    <p class="sub">12 項指標在近 4 年中的平均相對位置：0 是 4 年最低、100 是 4 年最高。線圖為近 180 天。${S.dec?.trend?.ma ? `50 週均線 ${usd(S.dec.trend.ma)}，價格${S.latest.btcPrice >= S.dec.trend.ma ? '高於' : '低於'} ${Math.abs((S.latest.btcPrice / S.dec.trend.ma - 1) * 100).toFixed(1)}%${S.dec.trend.armed ? '，趨勢保護待命中' : ''}。` : ''}</p>
+    <div class="scores">${scorePanel('cbs', S.sc.cbs, '抄底 CBS')}${scorePanel('cts', S.sc.cts, '止盈 CTS')}</div>`;
+  return `<section class="cindex" aria-label="週期位置與評分">
+    <div class="ci-main"><div><span class="eyebrow">週期位置指數</span><div class="ci-num">${v == null ? '—' : Math.round(v)}<small>/ 100</small></div><b class="ci-zone">${esc(z?.name || '等待數據')}</b></div>
+      <div class="ci-deltas mono"><span>7 天 <b>${fmtD(d7)}</b></span><span>30 天 <b>${fmtD(d30)}</b></span></div></div>
     <div class="ci-bar">${zones.map((zz, i) => `<span style="flex:${(zones[i + 1]?.min ?? 100) - zz.min}">${esc(zz.name)}</span>`).join('')}${v != null ? `<i style="left:${v}%"></i>` : ''}</div>
-    ${sparkline(ser)}
-    ${S.dec?.trend?.ma ? `<div class="ci-ma mono">50 週均線 ${usd(S.dec.trend.ma)}・價格${S.latest.btcPrice >= S.dec.trend.ma ? '高於' : '低於'} ${Math.abs((S.latest.btcPrice / S.dec.trend.ma - 1) * 100).toFixed(1)}%${S.dec.trend.armed ? '・趨勢保護待命中' : ''}</div>` : ''}
-    <p class="sub">${v == null ? '第一次每日排程後，會用近 4 年歷史計算各指標的相對位置。' : '12 項指標在近 4 年中的平均相對位置：0 代表 4 年最低、100 代表 4 年最高。線圖為近 180 天走勢。'}</p>
+    <div class="minis">${mini('cbs', '抄底 CBS')}${mini('cts', '止盈 CTS')}</div>
+    ${fold('score', '評分細節', '', body)}
   </section>`;
+}
+
+// ---------- 價格走勢：買賣點、持倉均價、50 週均線 ----------
+let pxRange = '1y'; try { pxRange = localStorage.getItem('radar.px') || '1y'; } catch {}
+const pxRows = () => pxRange === '1y' ? S.rows.slice(-366) : S.rows;
+function priceCard() {
+  if (S.rows.length < 30) return '';
+  const from = pxRows()[0].date, L = (S.dec?.ledger || []).filter(l => l.date >= from);
+  return `<section class="panel px" aria-label="價格走勢與操作點">
+    <div class="panel-head"><h3>價格走勢與操作點</h3><div class="seg" role="tablist"><button role="tab" data-px="1y" aria-selected="${pxRange === '1y'}">近 1 年</button><button role="tab" data-px="all" aria-selected="${pxRange !== '1y'}">近 4 年</button></div></div>
+    <div class="chart-box"><canvas id="cp" role="img" aria-label="BTC 價格走勢，標示系統買入與減倉點、持倉均價與 50 週均線"></canvas></div>
+    ${L.length ? `<ol class="px-l">${L.map((l, i) => `<li class="${l.type}"><i>${i + 1}</i><span class="mono">${esc(pxRange === '1y' ? l.date.slice(2) : l.date)}</span><span>${esc(l.label.replace(/（.*）/, ''))}</span><b class="mono">${usd(l.price)}</b></li>`).join('')}</ol>` : '<p class="sub">這段期間沒有買賣。</p>'}
+  </section>`;
+}
+function drawPrice() {
+  const el = document.getElementById('cp'); if (!el || !window.Chart) return;
+  const t = chartTheme(), R = pxRows(), from = R[0].date, L = (S.dec?.ledger || []).filter(l => l.date >= from);
+  const at = new Map(R.map((r, i) => [r.date, i]));
+  const marks = { id: 'marks', afterDatasetsDraw(c) { const { ctx, scales: { x, y } } = c; ctx.save(); ctx.font = `700 11px ${t.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; let px = -99, up = 0;
+    L.forEach((l, i) => { const k = at.get(l.date); if (k == null) return; const X = x.getPixelForValue(k), Y = y.getPixelForValue(l.price), buy = l.type === 'buy';
+      up = X - px < 18 ? up + 1 : 0; px = X; const yy = Math.max(10, Math.min(c.chartArea.bottom - 10, Y + (buy ? 1 : -1) * (18 + up * 19)));
+      ctx.fillStyle = buy ? t.buy : t.sell; ctx.strokeStyle = ctx.fillStyle; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X, yy); ctx.stroke(); ctx.beginPath(); ctx.arc(X, Y, 3.5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(X, yy, 9, 0, 7); ctx.fill(); ctx.fillStyle = css('--surface'); ctx.fillText(i + 1, X, yy + .5); }); ctx.restore(); } };
+  const line = (label, data, color, extra = {}) => ({ label, data, borderColor: color, backgroundColor: color, borderWidth: 1.8, pointRadius: 0, spanGaps: true, ...extra });
+  S.charts.push(new Chart(el, { type: 'line', plugins: [marks],
+    data: { labels: R.map(r => r.date), datasets: [line('BTC', R.map(r => r.price), t.accent), line('50 週均線', R.map(r => r.ma50w), t.muted, { borderWidth: 1.2 }), ...(S.ps ? [line('持倉均價（目前）', R.map(() => S.ps.avg), css('--ink'), { borderWidth: 1.2, borderDash: [5, 4] })] : [])] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, layout: { padding: { right: 10 } }, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { color: t.muted, boxWidth: 12, boxHeight: 2, font: { family: t.font, size: 12 } } }, tooltip: { titleFont: { family: t.font }, bodyFont: { family: t.font }, callbacks: { label: c => `${c.dataset.label} ${usd(c.parsed.y)}`, afterBody: it => { const l = L.filter(l => l.date === it[0].label); return l.map(l => `${l.type === 'buy' ? '買入' : '減倉'}：${l.label}`); } } } },
+      scales: { x: { grid: { display: false }, ticks: { color: t.muted, font: { family: t.font, size: 11 }, maxRotation: 0, autoSkipPadding: 28, callback(v) { return this.getLabelForValue(v).slice(2, 7).replace('-', '/'); } } },
+        y: { type: pxRange === '1y' ? 'linear' : 'logarithmic', suggestedMin: Math.min(...R.map(r => r.price)) * (pxRange === '1y' ? 0.65 : 0.6), grid: { color: t.line }, ticks: { color: t.muted, font: { family: t.font, size: 11 }, maxTicksLimit: 6, callback: v => '$' + Math.round(v / 1000) + 'k' } } } } }));
 }
 
 const mUsd = v => v >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : '$' + Math.round(v / 1e6) + 'M';
@@ -413,6 +448,11 @@ function liqCard() {
     const isTop = (above ? m.topShort : m.topLong).slice(0, 1).some(t => t.price === b.price);
     return line + `<div class="lq-row ${above ? 'up' : 'dn'} ${isTop ? 'top' : ''}" title="${usd(b.price)}：此價位 ${mUsd(v)}，從現價打到這裡累計 ${mUsd(cum.get(b.price) || 0)}"><span class="mono">${usd(b.price)}</span><i style="width:${(v / max * 100).toFixed(1)}%"></i><em class="mono">${v >= 1e6 ? mUsd(v) : ''}</em></div>`;
   }).join('') + (priceRowDone ? '' : `<div class="lq-now"><span class="mono">${usd(m.price)}</span><i></i><b>現價</b></div>`);
+  const pick = (a, k) => [...a].filter(b => b[k] > 0).sort((x, y) => y[k] - x[k]).slice(0, 3);
+  const tops = new Set([...pick(rows.filter(b => b.price >= m.price), 'short'), ...pick(rows.filter(b => b.price < m.price), 'long')]);
+  const nowRow = `<div class="lq-now"><span class="mono">${usd(m.price)}</span><i></i><b>現價</b></div>`;
+  const topRow = b => { const up = b.price >= m.price, v = up ? b.short : b.long; return `<div class="lq-row ${up ? 'up' : 'dn'}"><span class="mono">${usd(b.price)}</span><i style="width:${(v / max * 100).toFixed(1)}%"></i><em class="mono">${mUsd(v)}</em></div>`; };
+  const topBars = rows.filter(b => tops.has(b) && b.price >= m.price).map(topRow).join('') + nowRow + rows.filter(b => tops.has(b) && b.price < m.price).map(topRow).join('');
   const u = m.near5.short, d = m.near5.long;
   const ratio = u && d ? Math.max(u, d) / Math.min(u, d) : null;
   const lean = !ratio || ratio < 1.3 ? '上下方清算量相近，短線方向不明顯。'
@@ -429,7 +469,9 @@ function liqCard() {
     </div>
     <p class="lq-lean">${esc(lean)}<span class="sub">（±5% 內：上方空單 ${mUsd(u)}・下方多單 ${mUsd(d)}）</span></p>
     ${milestones}
-    <div class="lq-chart">${bars}</div>
+    <div class="sub">最大的清算價位</div>
+    <div class="lq-chart lq-top">${topBars}</div>
+    <details class="lq-all"><summary>完整清算分布（${rows.length} 個價位）</summary><div class="lq-chart">${bars}</div></details>
     ${m.realized?.h24 ? `<div class="lq-real">
       <div class="sub">實際已發生的清算（各交易所合計）</div>
       <div class="lq-real-row"><span>近 24 小時</span><span class="mono">多單 <b class="dn">${mUsd(m.realized.h24.long)}</b>・空單 <b class="up">${mUsd(m.realized.h24.short)}</b></span></div>
@@ -438,7 +480,7 @@ function liqCard() {
     </div>` : ''}
     ${daily.length ? `<div class="lq-daily"><div class="sub">全市場每日實際清算（BGeometrics，最新 ${esc(daily.at(-1).date)}）</div>
       ${daily.map(x => `<div class="lqd"><span class="mono">${shortDate(x.date)}</span><span class="lqd-bars"><i class="dn" style="width:${(x.long / dmax * 100).toFixed(1)}%"></i><i class="up" style="width:${(x.short / dmax * 100).toFixed(1)}%"></i></span><span class="mono sub">多 ${mUsd(x.long)}・空 ${mUsd(x.short)}</span></div>`).join('')}</div>` : ''}
-    <p class="sub">估算方式：近 30 天${m.method === 'coinalyze' ? '各交易所' : ' OKX'}每小時新增的未平倉量視為新開倉，依主動買賣比例分配多空、依 5–100 倍常見槓桿推算爆倉價，價格掃過的部位視為已清算。所有清算熱力圖（包括 CoinGlass）都是類似的估算，交易所不會公開個別倉位；${m.method === 'coinalyze' ? '涵蓋上列主要交易所，' : '目前只涵蓋 OKX 一家，'}用來看相對分布。累計金額是把沿途各價位相加，實際清算常會連鎖觸發，也可能在途中被新倉位改變。屬盤勢輔助，不計分。數據來源：${m.method === 'coinalyze' ? '<a href="https://coinalyze.net" target="_blank" rel="noopener">Coinalyze</a>' : 'OKX'}。</p>
+    <details class="lq-all"><summary>估算方式與限制</summary><p class="sub">近 30 天${m.method === 'coinalyze' ? '各交易所' : ' OKX'}每小時新增的未平倉量視為新開倉，依主動買賣比例分配多空、依 5–100 倍常見槓桿推算爆倉價，價格掃過的部位視為已清算。所有清算熱力圖（包括 CoinGlass）都是類似的估算，交易所不會公開個別倉位；${m.method === 'coinalyze' ? '涵蓋上列主要交易所，' : '目前只涵蓋 OKX 一家，'}用來看相對分布。累計金額是把沿途各價位相加，實際清算常會連鎖觸發，也可能在途中被新倉位改變。屬盤勢輔助，不計分。數據來源：${m.method === 'coinalyze' ? '<a href="https://coinalyze.net" target="_blank" rel="noopener">Coinalyze</a>' : 'OKX'}。</p></details>
   </section>`;
 }
 
@@ -480,9 +522,10 @@ function changes() {
 
 function changesCard() {
   const { prev, list } = changes();
+  const li = x => `<li class="${toneCls(x.tone)}">${esc(x.text)}</li>`;
   return `<section class="panel chg" aria-label="今日變化">
     <div class="panel-head"><h3>今日變化</h3><span class="sub">${prev ? `與 ${esc(prev.date)} 快照比較` : '首日快照，明天開始比較'}</span></div>
-    ${!prev ? '' : list.length ? `<ul class="chg-list">${list.slice(0, 8).map(x => `<li class="${toneCls(x.tone)}">${esc(x.text)}</li>`).join('')}</ul>${list.length > 8 ? `<p class="sub">另有 ${list.length - 8} 項小變化，見指標頁。</p>` : ''}` : '<p class="chg-none">與上一個交易日相比沒有重大變化。</p>'}
+    ${!prev ? '' : list.length ? `<ul class="chg-list">${list.slice(0, 3).map(li).join('')}</ul>${list.length > 3 ? `<details class="chg-m"><summary>另外 ${list.length - 3} 項變化</summary><ul class="chg-list">${list.slice(3).map(li).join('')}</ul></details>` : ''}` : '<p class="chg-none">與上一個交易日相比沒有重大變化。</p>'}
   </section>`;
 }
 
@@ -528,11 +571,10 @@ function tile(def, ind, why) {
   const b = bandOf(def, ind);
   return `<button class="tile${why ? ' focus' : ''}" data-ind="${def.id}"><span class="t-name">${esc(def.name.replace(/（.*）/, ''))}</span><span class="t-val mono">${fmtVal(def, ind)}</span>${b ? `<span class="chip band ${toneCls(b.tone)}">${esc(b.label)}</span>` : ind?.fields?.p != null ? `<span class="chip">4 年 ${Math.round(ind.fields.p)}%</span>` : ''}${why ? `<span class="t-why">${esc(why)}</span>` : ''}</button>`;
 }
-function tilesCard() {
+function tilesCard(picks = focusPicks(5)) {
   const fixed = TILE_FIXED.map(id => S.config.indicators.find(d => d.id === id)).filter(Boolean);
   const m = S.lm;
   const lq = m?.topShort?.[0] && m?.topLong?.[0] ? `<button class="tile lqt" onclick="location.hash='#short'"><span class="t-name">最近清算區</span><span class="t-val mono">↑ ${usd(m.topShort[0].price)}</span><span class="t-sub mono">↓ ${usd(m.topLong[0].price)}</span><span class="chip band neu">${m.topShort[0].dist > -m.topLong[0].dist ? '下方較近' : '上方較近'}</span></button>` : '';
-  const picks = focusPicks(5);
   return `<section class="panel" aria-label="盤勢快照">
     <div class="panel-head"><h3>盤勢快照</h3><a class="more" href="#short">看短線盤勢 →</a></div>
     <div class="tiles">${fixed.map(d => tile(d, S.latest.indicators[d.id])).join('')}${lq}</div>
@@ -542,46 +584,57 @@ function tilesCard() {
 }
 
 function viewOverview() {
-  const sc = S.sc;
   const prev = S.history.filter(h => h.date < S.latest.date).at(-1);
   const chg = prev ? (S.latest.btcPrice / prev.btcPrice - 1) * 100 : null;
   app.innerHTML = `
     <section class="pricebar">
       <div class="p">${usd(S.latest.btcPrice)}<small>BTC</small></div>
       ${chg != null ? `<span class="mono" style="color:${chg >= 0 ? 'var(--buy)' : 'var(--sell)'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>` : ''}
-      <span class="sub">快照 ${esc(S.latest.date)}・定稿於 ${twTime(S.latest.snapshotAt || S.latest.updatedAt)}${S.latest.pending && S.latest.updatedAt && S.latest.updatedAt !== S.latest.snapshotAt ? `・數據更新於 ${twTime(S.latest.updatedAt)}（盤中，未寫入每日紀錄）` : ''}</span>
+      <span class="sub">更新於 ${twTime(S.latest.updatedAt || S.latest.snapshotAt)}${S.latest.pending && S.latest.updatedAt !== S.latest.snapshotAt ? '（盤中）' : ''}</span>
     </section>
     ${introHint()}
     <div class="ov-grid">
-      <div class="ov-col">${decisionCard()}${signalsCard()}${changesCard()}</div>
-      <div class="ov-col">${indexCard()}<div class="scores">${scorePanel('cbs', sc.cbs, '抄底 CBS')}${scorePanel('cts', sc.cts, '止盈 CTS')}</div></div>
+      <div class="ov-col">${decisionCard()}</div>
+      <div class="ov-col">${indexCard()}${changesCard()}</div>
     </div>
-    ${contextCard()}
-    ${regimePanel()}
-    ${tilesCard()}
-    ${newsCard(true)}
-    <nav class="ov-more" aria-label="更多">
-      <a href="#indicators"><b>全部指標</b><span>核心、輔助確認與市場資訊 ${S.config.indicators.length} 項</span></a>
-      <a href="#short"><b>短線盤勢</b><span>清算地圖、衍生品、期權、套利池建議</span></a>
-      <a href="#history"><b>紀錄與回測</b><span>每日快照、操作紀錄、4 年回測</span></a>
-    </nav>`;
+    ${priceCard()}
+    <div class="folds">${ovFolds()}</div>`;
+  drawPrice();
+  bindPx();
+}
+function bindPx() { app.querySelectorAll('[data-px]').forEach(b => b.addEventListener('click', () => { pxRange = b.dataset.px; try { localStorage.setItem('radar.px', pxRange); } catch {} killCharts(); app.querySelector('.px').outerHTML = priceCard(); bindPx(); drawPrice(); }));
+}
+// 總覽下半：每個主題一行摘要，點開看細節
+function ovFolds() {
+  const R = S.rg, C = S.cb?.combos || [], on = C.filter(c => c.active), N = S.jn?.news || [];
+  const wm = windOf(['netliq', 'tga', 'realrate', 'dxy', 'nasdaq']), wp = windOf(['ex_reserve', 'ex_netflow', 'treasury', 'strategy', 'etf_flow', 'whale']);
+  const picks = focusPicks(5), fg = S.latest.indicators?.fng;
+  return [
+    R?.regime ? fold('regime', '行情狀態', `${esc(R.regime.name)}${R.warnings?.length ? `・<span class="fold-w">⚠ ${R.warnings.length} 項觀察</span>` : ''}`, regimePanel()) : '',
+    C.length || wm.n ? fold('ctx', '組合信號與外部環境', `組合 ${on.length}/${C.length}・流動性${wm.label}・籌碼${wp.label}`, contextCard()) : '',
+    fold('tiles', '盤勢快照', `${fg?.value != null ? `恐懼貪婪 ${esc(fg.value)}・` : ''}今日焦點 ${picks.length} 項`, tilesCard(picks)),
+    N.length ? fold('news', '重大新聞', esc(N[0].title), newsCard(true)) : '',
+  ].join('');
 }
 
 // ---------- 指標頁：分類篩選 ----------
 const TIERS = [['core', '核心', '依抄底策略手冊計分，決定 CBS / CTS 等級'], ['aux', '輔助確認', '不改變等級，用來確認信號強弱'], ['short', '短線盤勢', '衍生品、期權與現貨買盤，不計分'], ['macro', '總體流動性', '美元流動性、利率與美股，判斷順風或逆風，不計分'], ['supply', '供給與大戶', '交易所籌碼與機構、國家持倉，不計分'], ['info', '市場資訊', '僅供參考，不計分']];
 function viewIndicators() {
   let f = 'all'; try { f = localStorage.getItem('radar.tier') || 'all'; } catch {}
+  let only = false; try { only = localStorage.getItem('radar.only') === '1'; } catch {}
   const counts = Object.fromEntries(TIERS.map(([t]) => [t, S.config.indicators.filter(d => (d.tier || 'core') === t).length]));
   app.innerHTML = `
     <div class="panel-head"><h2>指標</h2><span class="sub">先看組合信號，再看單一指標；點任一指標可看原理、評分區間與目前判斷</span></div>
     ${combosPanel()}
     <div class="seg filt" role="tablist">${[['all', '全部', S.config.indicators.length], ...TIERS.map(([t, n]) => [t, n, counts[t]])].map(([t, n, k]) => `<button role="tab" data-t="${t}" aria-selected="${f === t}">${n}<span class="cnt">${k}</span></button>`).join('')}</div>
+    <label class="only"><input type="checkbox" id="onlySig" ${only ? 'checked' : ''}><span>只看有訊號的（${S.config.indicators.filter(hasSignal).length} 項）</span></label>
     <div id="indList"></div>`;
   const draw = t => {
-    document.getElementById('indList').innerHTML = TIERS.filter(([x]) => t === 'all' || x === t).map(([x, n, sub]) => tierBlock(x, n, sub)).join('');
+    document.getElementById('indList').innerHTML = TIERS.filter(([x]) => t === 'all' || x === t).map(([x, n, sub]) => tierBlock(x, n, sub, only)).join('') || '<p class="sub">這個分類目前沒有出現訊號的指標。</p>';
     app.querySelectorAll('.filt button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
   };
-  app.querySelectorAll('.filt button').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('radar.tier', b.dataset.t); } catch {} draw(b.dataset.t); }));
+  app.querySelectorAll('.filt button').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('radar.tier', b.dataset.t); } catch {} f = b.dataset.t; draw(f); }));
+  document.getElementById('onlySig').addEventListener('change', e => { only = e.target.checked; try { localStorage.setItem('radar.only', only ? '1' : '0'); } catch {} draw(f); });
   draw(f);
 }
 
@@ -625,21 +678,21 @@ function viewShort() {
 const sgn = v => v == null ? '—' : `${v > 0 ? '+' : ''}${v}%`;
 function comboCard(c) {
   const st = c.stats || {};
-  return `<article class="combo ${c.active ? 'on' : ''}">
-    <div class="combo-h"><b>${esc(c.name)}</b>${c.active ? `<span class="chip band buy">成立${c.since ? `・${esc(c.since.slice(5))} 起` : ''}</span>` : `<span class="chip">${c.met}/${c.total} 條件</span>`}</div>
-    <p class="sub">${esc(c.idea)}</p>
+  return `<details class="combo ${c.active ? 'on' : ''}">
+    <summary class="combo-h"><b>${esc(c.name)}</b><span class="combo-q mono">90 天 ${sgn(st.avg90)}</span>${c.active ? '<span class="chip band buy">成立中</span>' : `<span class="chip">${c.met}/${c.total} 條件</span>`}${CHEV}</summary>
+    <div class="combo-b"><p class="sub">${esc(c.idea)}</p>
     <ul class="combo-c">${c.conds.map(k => `<li class="${k.met ? 'ok' : ''}"><span>${k.met ? '✓' : '○'}</span>${esc(k.label)}<b class="mono">${esc(k.value)}</b></li>`).join('')}</ul>
-    <div class="combo-s"><span>歷史 ${st.events} 次</span><span>30 天 <b class="mono">${sgn(st.avg30)}</b></span><span>90 天 <b class="mono">${sgn(st.avg90)}</b>${st.up90 != null ? `（${st.up90}% 上漲）` : ''}</span><span>30 天內最大跌幅：平均 <b class="mono">${sgn(st.mae30)}</b>・最差 <b class="mono">${sgn(st.worst30)}</b></span></div>
+    <div class="combo-s"><span>歷史 ${st.events} 次</span><span>30 天平均 <b class="mono">${sgn(st.avg30)}</b></span><span>90 天平均 <b class="mono">${sgn(st.avg90)}</b>${st.up90 != null ? `（${st.up90}% 上漲）` : ''}</span><span>30 天內最大跌幅：平均 <b class="mono">${sgn(st.mae30)}</b>・最差 <b class="mono">${sgn(st.worst30)}</b></span></div>
     ${st.small ? `<p class="sub">⚠ 只有 ${st.events} 次樣本，僅供參考，不能當風險上限。</p>` : ''}
-    ${c.current ? `<div class="combo-s"><span>本次（${esc(c.current.date.slice(5))} 起・第 ${c.current.days} 天・$${(c.current.price / 1000).toFixed(1)}k）</span><span>目前 <b class="mono">${sgn(c.current.ret)}</b></span><span>成立以來最大跌幅 <b class="mono">${sgn(c.current.maxDD)}</b></span></div>` : ''}
-    ${c.events?.length ? `<details><summary>歷次發生</summary><div class="combo-e">${c.events.map(e => `<span class="mono">${esc(e.date)} $${(e.price / 1000).toFixed(0)}k → 30 天 ${sgn(e.r30)}・90 天 ${sgn(e.r90)}</span>`).join('')}</div></details>` : ''}
-  </article>`;
+    ${c.current ? `<div class="combo-s"><span>這一波從 ${esc(c.current.date.slice(5))} 開始・第 ${c.current.days} 天・$${(c.current.price / 1000).toFixed(1)}k${c.since && c.since !== c.current.date ? `（中間曾中斷，最近一次 ${esc(c.since.slice(5))} 起）` : ''}</span><span>目前 <b class="mono">${sgn(c.current.ret)}</b></span><span>期間最大跌幅 <b class="mono">${sgn(c.current.maxDD)}</b></span></div>` : ''}
+    ${c.events?.length ? `<div class="combo-e">${c.events.map(e => `<span class="mono">${esc(e.date)} $${(e.price / 1000).toFixed(0)}k → 30 天 ${sgn(e.r30)}・90 天 ${sgn(e.r90)}</span>`).join('')}</div>` : ''}</div>
+  </details>`;
 }
 function combosPanel() {
   const C = S.cb; if (!C?.combos?.length) return '';
-  return `<section class="panel" id="combos"><div class="panel-head"><h3 style="font-size:16px">組合信號</h3><span class="sub">多個指標同時成立時，比單一指標更少假信號；只作參考，不計分</span></div>
+  return `<section class="panel" id="combos"><div class="panel-head"><h3 style="font-size:16px">組合信號</h3><span class="sub">${C.combos.filter(c => c.active).length} / ${C.combos.length} 成立・只作參考，不計分</span></div>
     <div class="combos">${C.combos.map(comboCard).join('')}</div>
-    <p class="sub">統計期間 ${esc(C.from)} 起（每天只用當時拿得到的數據）。所有日子的平均：30 天 ${sgn(C.base.avg30)}、90 天 ${sgn(C.base.avg90)}。每個組合只發生 2–6 次，屬單一週期的參考。抄底類組合適合看 90 天，30 天內常再探底。${esc(C.note || '')}</p></section>`;
+    <details class="lq-all"><summary>統計方式與限制</summary><p class="sub">多個指標同時成立時，比單一指標更少假信號。統計期間 ${esc(C.from)} 起（每天只用當時拿得到的數據）。所有日子的平均：30 天 ${sgn(C.base.avg30)}、90 天 ${sgn(C.base.avg90)}。每個組合只發生 2–6 次，屬單一週期的參考。抄底類組合適合看 90 天，30 天內常再探底。${esc(C.note || '')}</p></details></section>`;
 }
 // ---------- 行情狀態與指標選用（2026-12-06 起，群組投票驗證中） ----------
 function regimePanel() {
@@ -668,10 +721,11 @@ function anomalyPanel() {
     const k = e.type + '|' + (e.id || e.name), l = seg.findLast?.(x => x.k === k) ?? [...seg].reverse().find(x => x.k === k);
     if (l && (Date.parse(e.date) - Date.parse(l.to)) / 864e5 <= 3) { l.to = e.date; l.n++; l.last = e; } else seg.push({ k, from: e.date, to: e.date, n: 1, first: e, last: e }); }
   seg.sort((a, b) => a.to < b.to ? 1 : -1);
+  const sg1 = x => `<li><span class="chip band ${x.first.type === '關係反轉' ? 'warn' : 'sell'}">${esc(x.first.type)}</span><div><b>${esc(x.first.name)}${x.n > 1 ? `（${esc(x.from.slice(5))}～${esc(x.to.slice(5))}，${x.n} 天）` : `（${esc(x.from.slice(5))}）`}</b><span class="sub">${esc(x.last.text)}</span></div></li>`;
   return `<section class="panel"><div class="panel-head"><h3 style="font-size:16px">指標異常紀錄</h3><span class="sub">信號失靈：偏多／偏空區間出現後 7 天走勢相反且超過 1 倍預期波動；關係反轉：與各市場的連動正負號翻轉</span></div>
     ${(A.cases || []).map(c => `<article class="combo"><div class="combo-h"><b>${esc(c.title)}</b><span class="chip">案例</span></div><p class="sub">${esc(c.summary)}</p>
       <div class="combo-s"><span>撐住：${esc(c.held.join('、'))}</span></div><div class="combo-s"><span>失靈：${esc(c.failed.join('、'))}</span></div><div class="combo-s"><span>關係變化：${esc(c.relations.join('、'))}</span></div><p class="sub"><b>教訓：</b>${esc(c.lesson)}</p></article>`).join('')}
-    <ul class="rg-groups">${seg.slice(0, 20).map(x => `<li><span class="chip band ${x.first.type === '關係反轉' ? 'warn' : 'sell'}">${esc(x.first.type)}</span><div><b>${esc(x.first.name)}${x.n > 1 ? `（${esc(x.from.slice(5))}～${esc(x.to.slice(5))}，${x.n} 天）` : `（${esc(x.from.slice(5))}）`}</b><span class="sub">${esc(x.last.text)}</span></div></li>`).join('')}</ul>
+    <ul class="rg-groups">${seg.slice(0, 5).map(sg1).join('')}</ul>${seg.length > 5 ? `<details class="lq-all"><summary>更早的 ${Math.min(15, seg.length - 5)} 筆</summary><ul class="rg-groups">${seg.slice(5, 20).map(sg1).join('')}</ul></details>` : ''}
   </section>`;
 }
 // 總覽：組合信號與外部環境的一列摘要
@@ -764,11 +818,11 @@ function reviewCard() {
     </div>
     ${J.recent?.length ? `<h4>最近的判斷</h4><div class="tbl-wrap"><table><thead><tr><th>日期</th><th>短線偏向</th><th>信心</th><th>當時價格</th><th>期限</th><th>目標／失效</th><th>最大有利／不利</th><th>目前／到期漲跌</th><th>結果</th></tr></thead><tbody>
       ${J.recent.map(j => `<tr><td class="mono">${esc(j.date.slice(5))}</td><td><span class="chip band ${biasCls(j.bias)}">${esc(j.bias)}</span></td><td>${esc(j.confidence || '')}</td><td class="mono">${money(j.price)}</td><td class="mono">${j.horizonDays ?? R.horizonDays} 天</td><td class="mono">${lv(j)}</td><td class="mono">${j.mfe != null ? '+' + j.mfe + '%' : '—'} / ${j.mae != null ? '−' + j.mae + '%' : '—'}</td><td class="mono">${pct(j.ret7)}</td><td>${mark(j)}${j.invalidated && j.status !== '失誤' ? ' <span class="sub">之後碰到失效價</span>' : ''}</td></tr>`).join('')}</tbody></table></div>
-      <p class="sub">判定：用每日 K 線最高／最低價逐日檢查。偏多／偏空先碰到目標價＝成功、先碰到失效價＝失誤，期限內都沒碰到＝未達；中性在期限內沒碰到上下失效價＝成功。判斷當天只看日報快照之後的 1 小時 K（排除下判斷前已發生的高低點）。同一天兩邊都碰到無法分辨先後，不計入命中率。期限由每天的日報依判斷內容決定。</p>` : '<p class="sub">日報判斷從明天起開始記錄。</p>'}
+      <details class="lq-all"><summary>怎麼判定成功與失誤</summary><p class="sub">用每日 K 線最高／最低價逐日檢查。偏多／偏空先碰到目標價＝成功、先碰到失效價＝失誤，期限內都沒碰到＝未達；中性在期限內沒碰到上下失效價＝成功。判斷當天只看日報快照之後的 1 小時 K（排除下判斷前已發生的高低點）。同一天兩邊都碰到無法分辨先後，不計入命中率。期限由每天的日報依判斷內容決定。</p></details>` : '<p class="sub">日報判斷從明天起開始記錄。</p>'}
     ${J.byIndicator?.length ? `<h4>被引用的指標</h4><p class="sub">${J.byIndicator.slice(0, 8).map(x => `${esc(x.name)} ${x.n} 次・命中 ${x.hitRate ?? '—'}%`).join('；')}</p>` : ''}
-    ${sig.length ? `<h4>指標判讀區間之後 ${R.horizonDays} 天的表現</h4><div class="tbl-wrap"><table><thead><tr><th>指標</th><th>判讀區間</th><th>天數</th><th>平均漲跌</th><th>上漲比例</th></tr></thead><tbody>
+    ${sig.length ? `<details class="lq-all"><summary>指標判讀區間之後 ${R.horizonDays} 天的表現</summary><div class="tbl-wrap"><table><thead><tr><th>指標</th><th>判讀區間</th><th>天數</th><th>平均漲跌</th><th>上漲比例</th></tr></thead><tbody>
       ${sig.map(x => `<tr><td>${esc(x.name)}</td><td><span class="chip band ${toneCls(x.tone)}">${esc(x.band)}</span></td><td class="mono">${x.n}</td><td class="mono">${x.avg7 > 0 ? '+' : ''}${x.avg7}%</td><td class="mono">${x.up7}%</td></tr>`).join('')}</tbody></table></div>
-      <p class="sub">樣本從每日快照累積，天數少時只代表近期行情，至少累積 30 天以上才有參考價值。</p>` : ''}
+      <p class="sub">樣本從每日快照累積，天數少時只代表近期行情，至少累積 30 天以上才有參考價值。</p></details>` : ''}
   </section>`;
 }
 
@@ -778,17 +832,21 @@ function chartTheme() {
 }
 function killCharts() { S.charts.forEach(c => c.destroy()); S.charts = []; }
 
+// 長頁面拆成子分頁：#history/review、#history/ops …
+const subOf = (view, list) => { const x = location.hash.slice(1).split('/'); return x[0] === view && list.some(l => l[0] === x[1]) ? x[1] : list[0][0]; };
+const subTabs = (view, list, cur) => `<nav class="seg sub-t" aria-label="分類">${list.map(([k, n]) => `<a href="#${view}/${k}" ${k === cur ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
+const HIST = [['review', '判斷檢討'], ['ops', '操作'], ['bt', '回測走勢'], ['log', '每日紀錄']];
 function viewHistory() {
-  const H = S.history;
+  const H = S.history, tab = subOf('history', HIST);
   const numeric = S.config.indicators.filter(d => d.type !== 'state');
   let sel = 'mvrv';
   try { sel = localStorage.getItem('radar.ind') || sel; } catch {}
   if (!numeric.find(d => d.id === sel)) sel = numeric[0].id;
   app.innerHTML = `
     <div class="panel-head"><h2>歷史紀錄</h2><span class="sub mono">${H.length} 筆快照・${esc(H[0]?.date)} 起</span></div>
-    ${reviewCard()}
-    ${anomalyPanel()}
-    ${S.bt.length ? `<section class="panel">
+    ${subTabs('history', HIST, tab)}
+    ${tab === 'review' ? reviewCard() + anomalyPanel() : ''}
+    ${tab !== 'bt' ? '' : `${S.bt.length ? `<section class="panel">
       <div class="panel-head"><h3 style="font-size:16px">回測：近 4 年評分與價格</h3><span class="sub">每天只用當時已知的資料計分</span></div>
       <div class="chart-box tall"><canvas id="c0" aria-label="近 4 年回測：BTC 價格、CBS、CTS 與週期指數"></canvas></div>
       <p class="sub">綠區為 CBS ≥ 12（啟動抄底批次），紅區為 CTS ≥ 12（啟動減倉批次）。用來檢查歷史底部與頂部時，系統是否給出正確方向的信號；改了門檻，下次排程後回測會跟著更新。</p>
@@ -802,17 +860,18 @@ function viewHistory() {
         <label class="sub">指標 <select id="indSel">${numeric.map(d => `<option value="${d.id}" ${d.id === sel ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></label></div>
       <div class="chart-box"><canvas id="c2" aria-label="單一指標數值走勢與門檻線"></canvas></div>
       <div class="sub" id="indNote"></div>
-    </section>
-    ${S.dec?.ledger?.length ? `<section class="panel">
+    </section>`}
+    ${tab === 'ops' && S.dec?.ledger?.length ? `<section class="panel">
       <div class="panel-head"><h3 style="font-size:16px">操作紀錄</h3><span class="sub">系統依規則觸發的每一筆買入與減倉</span></div>
       <div class="tbl-wrap"><table class="ledger"><thead><tr><th>日期</th><th>信號</th><th>BTC</th><th>目標現貨</th></tr></thead><tbody>
       ${[...S.dec.ledger].reverse().map(l => `<tr><td class="mono">${esc(l.date)}</td><td><span class="dec-tag ${l.type === 'buy' ? 'buy' : 'sell'}">${esc(l.label)}</span></td><td class="mono">${usd(l.price)}</td><td class="mono"><b>${l.type === 'buy' ? '提高到' : '降到'} ${l.target}%</b></td></tr>`).join('')}
       </tbody></table></div>
       <p class="sub">${esc(S.config.position?.note || '')}</p>
     </section>` : ''}
-    ${signalHistory()}
-    <section class="panel" id="logPanel"></section>`;
-  renderLog();
+    ${tab === 'ops' ? signalHistory() : ''}
+    ${tab === 'log' ? '<section class="panel" id="logPanel"></section>' : ''}`;
+  if (tab === 'log') renderLog();
+  if (tab !== 'bt') return;
   drawHistory(sel);
   document.getElementById('indSel').addEventListener('change', e => {
     try { localStorage.setItem('radar.ind', e.target.value); } catch {}
@@ -924,9 +983,9 @@ function drawBacktest() {
       plugins: { legend: { labels: { color: t.muted, boxWidth: 10, font: { family: t.font, size: 11 }, filter: i => !/區/.test(i.text) } },
         tooltip: { filter: i => !/區/.test(i.dataset.label), titleFont: { family: t.font }, bodyFont: { family: t.font } } },
       scales: {
-        x: { grid: { display: false }, ticks: { color: t.muted, font: { family: t.font, size: 10 }, maxRotation: 0, autoSkipPadding: 24, callback: function (v) { return this.getLabelForValue(v).slice(0, 7); } } },
-        yp: { type: 'logarithmic', position: 'left', grid: { color: t.line }, ticks: { color: t.muted, font: { family: t.font, size: 10 }, callback: v => [1e4, 2e4, 5e4, 1e5, 2e5, 5e5].includes(v) ? '$' + v / 1000 + 'k' : '' } },
-        ys: { position: 'right', min: 0, max: 28, grid: { display: false }, ticks: { color: t.muted, font: { family: t.font, size: 10 }, stepSize: 4 } },
+        x: { grid: { display: false }, ticks: { color: t.muted, font: { family: t.font, size: 11 }, maxRotation: 0, autoSkipPadding: 24, callback: function (v) { return this.getLabelForValue(v).slice(0, 7); } } },
+        yp: { type: 'logarithmic', position: 'left', grid: { color: t.line }, ticks: { color: t.muted, font: { family: t.font, size: 11 }, callback: v => [1e4, 2e4, 5e4, 1e5, 2e5, 5e5].includes(v) ? '$' + v / 1000 + 'k' : '' } },
+        ys: { position: 'right', min: 0, max: 28, grid: { display: false }, ticks: { color: t.muted, font: { family: t.font, size: 11 }, stepSize: 4 } },
         yi: { display: false, min: 0, max: 100 },
         yz: { display: false, min: 0, max: 1 },
       },
@@ -945,7 +1004,7 @@ function drawHistory(sel) {
     interaction: { mode: 'index', intersect: false },
     plugins: { legend: { labels: { color: t.muted, boxWidth: 12, font: { family: t.font, size: 11 } } }, tooltip: { titleFont: { family: t.font }, bodyFont: { family: t.font } } },
   };
-  const ax = extra => ({ grid: { color: t.line }, ticks: { color: t.muted, font: { family: t.font, size: 10.5 }, maxRotation: 0, autoSkipPadding: 14 }, ...extra });
+  const ax = extra => ({ grid: { color: t.line }, ticks: { color: t.muted, font: { family: t.font, size: 11 }, maxRotation: 0, autoSkipPadding: 14 }, ...extra });
   const lvLine = (v, c, lab) => ({ label: lab, data: H.map(() => v), borderColor: c, borderWidth: 1, borderDash: [5, 4], pointRadius: 0, yAxisID: 'y' });
   S.charts.push(new Chart(document.getElementById('c1'), {
     type: 'line',
@@ -957,8 +1016,8 @@ function drawHistory(sel) {
     ] },
     options: { ...base, plugins: { ...base.plugins, legend: { ...base.plugins.legend, labels: { ...base.plugins.legend.labels, filter: i => !/門檻/.test(i.text) } } }, scales: {
       x: ax({ grid: { display: false } }),
-      y: ax({ min: 0, max: cbsMax, ticks: { color: t.muted, stepSize: 4, font: { family: t.font, size: 10.5 } } }),
-      y1: ax({ position: 'right', grid: { display: false }, ticks: { color: t.muted, font: { family: t.font, size: 10.5 }, callback: v => '$' + Math.round(v / 1000) + 'k' } }),
+      y: ax({ min: 0, max: cbsMax, ticks: { color: t.muted, stepSize: 4, font: { family: t.font, size: 11 } } }),
+      y1: ax({ position: 'right', grid: { display: false }, ticks: { color: t.muted, font: { family: t.font, size: 11 }, callback: v => '$' + Math.round(v / 1000) + 'k' } }),
     } },
   }));
   const def = S.config.indicators.find(d => d.id === sel);
@@ -980,12 +1039,12 @@ function drawHistory(sel) {
       ...(hasOi ? [{ label: 'OI（十億美元）', data: oiVals, borderColor: t.muted, backgroundColor: t.muted, pointRadius: 2, borderWidth: 1.5, borderDash: [4, 3], spanGaps: true, yAxisID: 'y1' }] : []),
       ...th.map(d => ({ ...d, yAxisID: 'y' }))] },
     options: { ...base, plugins: { ...base.plugins, legend: hasOi ? { ...base.plugins.legend, labels: { ...base.plugins.legend.labels, filter: i => !/分$/.test(i.text) } } : { display: false } },
-      scales: { x: ax({ grid: { display: false } }), y: ax({}), ...(hasOi ? { y1: ax({ position: 'right', grid: { display: false }, ticks: { color: t.muted, font: { family: t.font, size: 10.5 }, callback: v => '$' + v + 'B' } }) } : {}) } },
+      scales: { x: ax({ grid: { display: false } }), y: ax({}), ...(hasOi ? { y1: ax({ position: 'right', grid: { display: false }, ticks: { color: t.muted, font: { family: t.font, size: 11 }, callback: v => '$' + v + 'B' } }) } : {}) } },
   }));
 }
 
 // ---------- 數據狀態 ----------
-function viewSources() { S.jump = 'data-status'; viewRules(); }
+function viewSources() { app.innerHTML = sourcesHtml(); }
 // ETF 流量三方比對：TFTC（主來源）、CoinMarketCap、BGeometrics，單位百萬美元
 function etfCheckHtml() {
   const e = S.latest.etfSources; if (!e?.check?.length) return '';
@@ -1002,15 +1061,15 @@ function sourcesHtml() {
   const ids = Object.keys(src);
   const bad = ids.filter(k => !src[k].ok);
   return `
-    <div class="panel-head" id="data-status"><h2>數據狀態</h2><span class="sub">每天台灣時間 10:07 自動更新，10:30、14:00 為備援</span></div>
+    <div class="panel-head"><h2>數據狀態</h2><span class="sub">每天台灣時間約 10:10 定稿，下午與晚上再更新數次</span></div>
     <div class="notice" style="border-color:${bad.length ? 'var(--sell)' : 'var(--buy)'};background:${bad.length ? 'var(--sell-soft)' : 'var(--buy-soft)'}">
       ${bad.length ? `<b class="bad">${bad.length} 個來源異常</b>：${bad.map(k => esc(src[k].name)).join('、')}` : '<b class="ok">所有數據來源正常</b>'}　最近一次執行 ${twTime(S.latest.updatedAt)}
     </div>
-    <div class="grid2">${ids.map(k => {
+    <div class="grid2 srcs">${[...ids].sort((a, b) => src[a].ok - src[b].ok).map(k => {
       const s = src[k];
       const defs = S.config.indicators.filter(d => (S.latest.indicators[d.id]?.source || d.source) === k);
-      return `<section class="panel src">
-        <div class="src-head"><h3 style="font-size:16px">${esc(s.name)}</h3><span class="${s.ok ? 'ok' : 'bad'}">${s.ok ? '正常' : '異常'}</span></div>
+      return `<details class="panel src" ${s.ok ? '' : 'open'}>
+        <summary class="src-head"><h3>${esc(s.name)}</h3><span class="${s.ok ? 'ok' : 'bad'}">${s.ok ? '正常' : '異常'}</span></summary>
         <div class="sub">檢查於 ${twTime(s.checkedAt)}（${ago(s.checkedAt)}）</div>
         ${s.error ? `<div class="err">${esc(s.error)}</div>` : ''}
         ${s.note ? `<div class="sub">備援：${esc(s.note)}</div>` : ''}
@@ -1019,13 +1078,14 @@ function sourcesHtml() {
           <td class="${ind?.ok ? 'ok' : 'bad'}" style="font-weight:400">${ind?.ok ? '✓' : '✕'}</td>
           <td class="sub mono">${esc(ind?.asOf || ind?.date || '—')}</td></tr>`; }).join('')}</tbody></table></div>
         ${k === 'etf_tftc' ? etfCheckHtml() : ''}
-      </section>`; }).join('')}</div>`;
+      </details>`; }).join('')}</div>`;
 }
 
 
 // ---------- 評分規則 ----------
+const RULES = [['plan', '等級與批次'], ['ind', '指標門檻'], ['exec', '執行規則']];
 function viewRules() {
-  const C = S.config;
+  const C = S.config, tab = subOf('rules', RULES);
   const lv = (side, cls) => `<table><thead><tr><th>分數</th><th>等級</th><th>建議行動</th></tr></thead><tbody>${C.levels[side].map((l, i, a) =>
     `<tr><td class="mono">${l.min}${a[i + 1] ? '–' + (a[i + 1].min - 1) : '+'}</td><td><span class="pill ${i > 2 ? cls : ''}">${esc(l.name)}</span></td><td class="wrap">${esc(l.action)}</td></tr>`).join('')}</tbody></table>`;
   const batches = side => {
@@ -1039,8 +1099,9 @@ function viewRules() {
   const cbsMax = core.reduce((a, d) => a + ruleMax(d.cbs), 0), ctsMax = core.reduce((a, d) => a + ruleMax(d.cts), 0);
   const cfgLink = C.repo ? `<a href="https://github.com/${esc(C.repo)}/edit/main/config/indicators.json" target="_blank" rel="noopener">在 GitHub 編輯設定檔</a>` : '設定檔 <code>config/indicators.json</code>';
   app.innerHTML = `
-    <div class="panel-head"><h2>規則與數據</h2><span class="sub mono">CBS 滿分 ${cbsMax}・CTS 滿分 ${ctsMax}</span></div>
-    <div class="grid2">
+    <div class="panel-head"><h2>評分與倉位規則</h2><span class="sub mono">CBS 滿分 ${cbsMax}・CTS 滿分 ${ctsMax}</span></div>
+    ${subTabs('rules', RULES, tab)}
+    ${tab === 'plan' ? `    <div class="grid2">
       <section class="panel"><h3 style="font-size:16px;color:var(--buy)">抄底等級 CBS</h3><div class="tbl-wrap">${lv('cbs', 'b')}</div></section>
       <section class="panel"><h3 style="font-size:16px;color:var(--sell)">止盈等級 CTS</h3><div class="tbl-wrap">${lv('cts', 's')}</div></section>
     </div>
@@ -1053,14 +1114,20 @@ function viewRules() {
       <h3 style="font-size:16px">分批止盈計畫</h3>
       <div class="tbl-wrap">${batches('cts')}</div>
       <p class="sub">極端頂部信號：${ext('cts')}。牛市頂部分 3–4 批把現貨的 50–70% 換回穩定幣，保留 30–50% 核心倉位。</p>
-    </section>
-    <section class="panel">
+    </section>` : ''}
+    ${tab === 'ind' ? `    <section class="panel">
       <h3 style="font-size:16px">核心指標門檻</h3>
       <div class="tbl-wrap"><table><thead><tr><th>指標</th><th>抄底得分</th><th>止盈得分</th></tr></thead>
       <tbody>${C.indicators.filter(d => (d.tier || 'core') === 'core').map(d => `<tr class="click" data-ind="${d.id}"><td><b>${esc(d.name)}</b><div class="sub">${esc(d.group)}・最高 ${ruleMax(d.cbs)} / ${ruleMax(d.cts)} 分</div></td><td class="mono small">${ruleText(d.cbs, d)}</td><td class="mono small">${ruleText(d.cts, d)}</td></tr>`).join('')}</tbody></table></div>
       <p class="sub">點任一列可查看完整說明。</p>
     </section>
-    ${C.trend ? `<section class="panel prose">
+    <section class="panel">
+      <h3 style="font-size:16px">輔助確認指標</h3>
+      <p class="sub prose">不改變 CBS / CTS 等級。各項分數加總後除以「有數值的項目」滿分，得到確認度：${(C.confirm?.bands || []).map((b, i, a) => `${b.min}%${a[i + 1] ? '–' + (a[i + 1].min - 1) + '%' : '+'} 為「${esc(b.name)}」`).join('、')}。進入抄底或止盈批次時，確認度弱建議延長分批天數，確認度強可照計畫執行。</p>
+      <div class="tbl-wrap"><table><thead><tr><th>指標</th><th>底部確認</th><th>頂部確認</th></tr></thead>
+      <tbody>${C.indicators.filter(d => d.tier === 'aux').map(d => `<tr class="click" data-ind="${d.id}"><td><b>${esc(d.name)}</b><div class="sub">${esc(d.group)}</div></td><td class="mono small">${ruleText(d.cbs, d)}</td><td class="mono small">${ruleText(d.cts, d)}</td></tr>`).join('')}</tbody></table></div>
+    </section>` : ''}
+    ${tab === 'exec' ? `    ${C.trend ? `<section class="panel prose">
       <h3 style="font-size:16px">趨勢保護（保底減倉）</h3>
       <p>${esc(C.trend.note)}</p>
       <div class="tbl-wrap"><table><thead><tr><th>階段</th><th>條件</th><th>目標現貨</th></tr></thead><tbody>${C.trend.stages.map(st => `<tr><td><b>${esc(st.label)}</b></td><td class="wrap">連續跌破 ${esc(C.trend.maName)} ${st.days} 天</td><td class="mono">≤ ${st.target}%</td></tr>`).join('')}</tbody></table></div>
@@ -1071,19 +1138,11 @@ function viewRules() {
       <p class="sub prose">第一、二批：近 7 天有 3 天達到分數即可，另外可由機構資金路線觸發（第一批：週期指數低於 15 且 ETF 近 30 日淨流量在上市以來最低 10%，近 10 天有 5 天；第二批：週期指數低於 13 且 ETF 流量在最低 5%，近 10 天有 2 天）；第三、四批需連續 3 天達標。已執行的批次會被記住，不會因分數上下跳動而重複或倒退；下一批距上一批至少 7 天（第二批在價格較第一批再跌 20% 時可提前，第三批在再跌 30% 時可提前）；買入後 CBS 跌回 8 分以下且週期指數回升到 25 以上時暫停後續批次，CBS 重回 12 分持續 3 天或週期指數再跌破 15 時繼續；週期指數連續 30 天 ≥ 50 視為抄底週期結束。</p>
       <p class="sub prose">回測與操作紀錄已模擬各來源的實際延遲（例如鏈上指標約晚 7 天），每一天只用當時真正拿得到的數據，結果與實際上線時一致。</p>
     </section>
-    <section class="panel">
-      <h3 style="font-size:16px">輔助確認指標</h3>
-      <p class="sub prose">不改變 CBS / CTS 等級。各項分數加總後除以「有數值的項目」滿分，得到確認度：${(C.confirm?.bands || []).map((b, i, a) => `${b.min}%${a[i + 1] ? '–' + (a[i + 1].min - 1) + '%' : '+'} 為「${esc(b.name)}」`).join('、')}。進入抄底或止盈批次時，確認度弱建議延長分批天數，確認度強可照計畫執行。</p>
-      <div class="tbl-wrap"><table><thead><tr><th>指標</th><th>底部確認</th><th>頂部確認</th></tr></thead>
-      <tbody>${C.indicators.filter(d => d.tier === 'aux').map(d => `<tr class="click" data-ind="${d.id}"><td><b>${esc(d.name)}</b><div class="sub">${esc(d.group)}</div></td><td class="mono small">${ruleText(d.cbs, d)}</td><td class="mono small">${ruleText(d.cts, d)}</td></tr>`).join('')}</tbody></table></div>
-    </section>
     <section class="panel prose">
       <h3 style="font-size:16px">如何調整</h3>
       <p>所有門檻、等級、分批計畫與指標說明都寫在${cfgLink}。改完存檔後網站會自動重新部署，儀表板立刻用新規則計分；歷史快照保留當天的分數。</p>
       <p>每個門檻的 <code>t</code> 是數值界線、<code>pts</code> 是得分；<code>"dir": "below"</code> 代表低於界線得分，<code>"above"</code> 代表高於界線得分。</p>
-    </section>
-    ${sourcesHtml()}`;
-  if (S.jump) { document.getElementById(S.jump)?.scrollIntoView(); S.jump = null; }
+    </section>` : ''}`;
 }
 
 // ---------- 計算工具 ----------
@@ -1148,6 +1207,12 @@ function viewCalc() {
 }
 
 // ---------- 使用說明 ----------
+// 近一個週期表現：直接用目前數據計算，不寫死
+function guidePerf() {
+  const y = S.rv?.system, R = S.rows; if (!y || R.length < 2) return '';
+  let pk = 0, dd = 0; for (const r of R) { pk = Math.max(pk, r.price); dd = Math.max(dd, 1 - r.price / pk); }
+  return `<li><b>近一個週期（${esc(R[0].date)} 至今）</b>：依系統信號操作，目前約為起始資金的 ${y.multiple.toFixed(1)} 倍，最大回撤 ${Math.round(y.maxDrawdown)}%；同期一直持有 BTC 約 ${(S.latest.btcPrice / R[0].price).toFixed(1)} 倍，最大回撤 ${Math.round(dd * 100)}%。</li>`;
+}
 function viewGuide() {
   const C = S.config, LB = C.levels.cbs, LS = C.levels.cts, T = C.trend;
   const core = C.indicators.filter(d => (d.tier || 'core') === 'core'), aux = C.indicators.filter(d => d.tier === 'aux'), info = C.indicators.filter(d => d.tier === 'info');
@@ -1160,7 +1225,7 @@ function viewGuide() {
     <h3>每天只要看三件事</h3>
     <ol>
       <li><b>今日操作建議</b>：系統今天唯一的結論，例如「持有，不加不減」「執行第一批（第 2/3 天）」「趨勢保護第一段」。</li>
-      <li><b>目前目標倉位</b>：現貨應該不低於或不超過總資金的幾 %。拿你實際的比例比較，不在範圍內才需要動作；要買賣多少，用「計算工具」換算。</li>
+      <li><b>建議現貨比例</b>：分成兩個數字。「一路跟單的人」是系統從 2022 年起每次訊號都照做後，現在該有的比例；「現在才進場的人」只看今天哪些條件成立。拿你實際的比例比較，要買賣多少，用「計算工具」換算。</li>
       <li><b>週期位置指數</b>：0–100，看市場是在變冷還是變熱。CBS、CTS 都是 0 分時，它仍會反映方向；30 天變化超過 10 點會特別提醒。</li>
     </ol>
 
@@ -1202,13 +1267,15 @@ function viewGuide() {
 
     <h3>網站分頁</h3>
     <ul>
-      <li><b>總覽</b>：今日操作建議與建議倉位、「今日變化」（與上一個快照相比，哪些分數、區間或價格有明顯變動）、週期位置指數、CBS／CTS，以及最常看的盤勢快照數字。</li>
-      <li><b>指標</b>：全部 ${C.indicators.length} 項，可用上方分類切換：核心、輔助確認、短線盤勢、市場資訊。點任一張卡可看原理、判讀區間與目前判斷。「4 年 xx%」是近 4 年百分位，「至 10/28」表示來源數據的日期。</li>
+      <li><b>總覽</b>：今日操作建議、週期位置指數、CBS／CTS、今日變化，以及標出每次買賣點的價格走勢圖。下方的行情狀態、組合信號、盤勢快照與新聞各是一行摘要，點開看細節。</li>
+      <li><b>指標</b>：全部 ${C.indicators.length} 項，可用分類切換，也可以「只看有訊號的」。點任一張卡可看原理、判讀區間與目前判斷。「4 年 xx%」是近 4 年百分位，「至 10/28」表示來源數據的日期。</li>
       <li><b>短線</b>：清算地圖、套利池建議，以及衍生品、期權、現貨買盤三組短線指標。</li>
       <li><b>總經</b>：美國淨流動性、財政部帳戶、實質利率、美元指數、那斯達克（總體流動性），交易所存量與流量、ETF／企業／國家持倉、Strategy（供給與大戶），以及 FOMC、CPI、非農的事件日曆。頁首綜合判讀目前是順風或逆風；這些都不計分，只作背景。</li>
-      <li><b>紀錄</b>：判斷檢討（日報判斷 7 天後的命中率、各指標判讀區間之後的表現、系統回撤監控、回測操作點位是否被改寫）、每日快照、4 年回測與每一筆操作信號。</li>
+      <li><b>紀錄</b>：分成判斷檢討（日報判斷的命中率與指標異常）、操作（每一筆買賣與歷次訊號）、回測走勢、每日紀錄。</li>
       <li><b>計算</b>：輸入持倉，換算達到目標比例要買賣多少。</li>
-      <li><b>規則</b>：每一項指標的完整門檻，以及各數據來源的更新狀態。</li>
+      <li><b>規則</b>：等級與批次、每一項指標的完整門檻、執行規則。</li>
+      <li><b>數據狀態</b>：各數據來源是否正常、更新到哪一天。</li>
+      <li>手機上，紀錄、計算、規則、數據狀態與本說明都在底部的「更多」。</li>
     </ul>
 
     <h3>指標分類</h3>
@@ -1222,21 +1289,21 @@ function viewGuide() {
 
     <h3>推播與檢討</h3>
     <ul>
-      <li><b>Telegram 推播</b>：每天快照後推送操作建議與指標區間變化；盤中每 15 分鐘檢查一次，1 小時漲跌超過 4%、24 小時超過 8%、穿越 50 週均線、打到最大清算區、快照超過 30 小時沒更新時通知。每次檢查只呼叫一次價格 API。</li>
-      <li><b>判斷紀錄</b>：每天的日報會把短線偏向、信心、理由與失效價位存成紀錄，7 天後自動對照實際走勢計分。</li>
+      <li><b>Telegram 推播</b>：每天快照後推送操作建議與指標變化；盤中每 15 分鐘檢查一次，價格出現不自然的漲跌（門檻依波動率調整）、劇烈震盪、突破 30 日高低點、穿越 50 週均線、打到最大清算區，或快照太久沒更新時通知。</li>
+      <li><b>判斷紀錄</b>：每天的日報會把短線偏向、信心、理由、目標與失效價位存成紀錄，之後看價格先碰到哪一邊來計分。</li>
       <li><b>每週檢討</b>：每週日整理命中率、指標可靠度、回撤狀況與修正提案，存到 Google Drive；提案經你同意才會修改系統。</li>
     </ul>
 
     <h3>數據與更新</h3>
     <ul>
-      <li>每天台灣時間約 10:00 自動抓數據並寫入當日快照，14:00 有備援排程補抓失敗項目。</li>
-      <li>BGeometrics 免費方案的鏈上指標約延遲 7 天。ETF 流量以 BGeometrics 為主，最近幾天用 bitbo（BitcoinTreasuries）的每日流量表補上，延遲約 1–3 天。系統會量測延遲，回測時每一天只用當時真正拿得到的數據，所以回測結果與實際使用一致。短線指標（Deribit、Coinbase、OKX）都是當天即時數據。</li>
+      <li>每天台灣時間約 10:10 定稿當日快照；下午與晚上再更新數次，只更新網站數字，不寫入每日紀錄。</li>
+      <li>BGeometrics 免費方案的鏈上指標約延遲 7 天。ETF 流量以 TFTC（整理 SoSoValue 與 Farside）為主，最近一天先用 CoinMarketCap 初值。回測會模擬各來源的延遲，每一天只用當時真正拿得到的數據，所以回測結果與實際使用一致。短線指標（Deribit、Coinbase、OKX）都是當天即時數據。</li>
       <li>改了設定，下次排程後回測會自動更新。</li>
     </ul>
 
     <h3>回測表現與限制</h3>
     <ul>
-      <li><b>近一個週期（2022/11–2026/11）</b>：依系統信號操作，期末約為起始資金的 4.0 倍，最大回撤 30%；同期一直持有 BTC 約 4.2 倍，最大回撤 53%。</li>
+      ${guidePerf()}
       <li><b>長週期（2016/1 起，含 2018、2022 兩次深度熊市與 2020 疫情崩盤）</b>：年化約 67%，最大回撤 58.5%；一直持有 BTC 年化約 60%，最大回撤 84%。以 2016–2024 每一季為起點測 36 次，年化中位數約 41%（持有 BTC 約 36%），最大回撤中位數約 46%（持有 BTC 約 77%）。2022 年以前的鏈上數據改用 Coin Metrics 重建。</li>
       <li>這套系統的價值主要在把回撤減半；代價是牛市只吃到 BTC 漲幅的一部分。</li>
       <li>最大的回撤出現在 2019 下半年到 2020 疫情崩盤：抄底買滿後價格大漲，現貨被動升到九成以上，止盈指標沒有觸發，接著遇上崩盤。</li>
@@ -1251,20 +1318,28 @@ function viewGuide() {
   </article>`;
 }
 
+// ---------- 更多（手機底部導覽的第五格） ----------
+function viewMore() {
+  const bad = Object.values(S.latest.sources || {}).filter(x => !x.ok).length;
+  const L = [['history', '紀錄', '判斷檢討、操作、回測、每日紀錄'], ['calc', '計算工具', '換算要買賣多少才能達到目標比例'], ['rules', '規則', '等級、分批計畫與每項指標的門檻'], ['sources', '數據狀態', bad ? `<span class="bad">${bad} 個來源異常</span>` : '所有來源正常'], ['guide', '使用說明', '第一次使用先看這裡']];
+  app.innerHTML = `<div class="panel-head"><h2>更多</h2></div><nav class="ov-more" aria-label="更多頁面">${L.map(([k, n, d]) => `<a href="#${k}"><b>${n}</b><span>${d}</span></a>`).join('')}</nav>`;
+}
+
 // ---------- 路由 ----------
-const views = { overview: viewOverview, indicators: viewIndicators, short: viewShort, macro: viewMacro, history: viewHistory, sources: viewSources, rules: viewRules, calc: viewCalc, guide: viewGuide };
+const views = { overview: viewOverview, indicators: viewIndicators, short: viewShort, macro: viewMacro, history: viewHistory, sources: viewSources, rules: viewRules, calc: viewCalc, guide: viewGuide, more: viewMore };
+const curView = () => { const v = location.hash.slice(1).split('/')[0]; return views[v] ? v : 'overview'; };
 function route() {
   killCharts();
   if (!modal.hidden) closeModal();
-  const v = views[location.hash.slice(1)] ? location.hash.slice(1) : 'overview';
-  const navKey = v === 'sources' ? 'rules' : v;
-  document.querySelectorAll('nav.tabs a, a.help').forEach(a => { if (a.getAttribute('href') === '#' + navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const v = curView();
+  const inBar = ['overview', 'indicators', 'short', 'macro'].includes(v);
+  document.querySelectorAll('nav.tabs a, nav.bar a, a.help').forEach(a => { const h = a.getAttribute('href').slice(1); if (h === v || (h === 'more' && !inBar && a.closest('nav.bar'))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
   views[v]();
 }
 window.addEventListener('hashchange', route);
-matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (location.hash === '#history') route(); });
-new MutationObserver(() => { if (location.hash === '#history') route(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (['history', 'overview'].includes(curView())) route(); });
+new MutationObserver(() => { if (['history', 'overview'].includes(curView())) route(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // ---------- 自動更新（iOS 加到主畫面時，App 不會重新載入，回到前景時主動檢查新數據） ----------
 let checking = false, lastCheck = Date.now(), codeTag = null;
@@ -1283,7 +1358,7 @@ async function refresh(force = false) {
     if (force || nl.snapshotAt !== S.latest?.snapshotAt || nl.date !== S.latest?.date || nl.updatedAt !== S.latest?.updatedAt) {
       const y = window.scrollY;
       await load();
-      if (modal.hidden) { killCharts(); const v = views[location.hash.slice(1)] ? location.hash.slice(1) : 'overview'; views[v](); window.scrollTo(0, y); }
+      if (modal.hidden) { killCharts(); views[curView()](); window.scrollTo(0, y); }
       toast(`已更新至 ${S.latest.date} 的數據`);
     } else if (force) toast('已是最新數據');
   } catch { if (force) toast('更新失敗，請檢查網路'); }
