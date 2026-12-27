@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-27",
+ "snapshotAt": "2026-12-27T02:12:11.163Z",
+ "price": 49196,
+ "bias": "偏多",
+ "confidence": "低",
+ "horizonDays": 4,
+ "horizonReason": "上方空單清算區僅距 3.6%–4.6% 屬短線掃單，但年底假期流動性稀薄走勢較慢，給到 12-31",
+ "target": {
+  "price": 51000
+ },
+ "cycleCall": "週期指數 7.8 深度低估、核心估值指標在近 4 年最低 3%、兩個投降組合成立，處於空頭中期築底區，但新資金尚未止血",
+ "summary": "空單清算集中上方，4 天內上掃 51,000",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 5.72 億／空單 8.06 億，多空比 0.71；空單區 51,000–51,500（+3.6%～+4.6%）",
+   "claim": "上方空單明顯較多，短線較可能先往上掃"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流出 95,731 BTC（4.5 百分位），存量 30 天 -11.8%；含 12-23 大額移動（可能為整理錢包）",
+   "claim": "籌碼持續離開交易所，賣壓有限"
+  },
+  {
+   "id": "news",
+   "value": "聖誕夜現貨 ETF 淨流入約 2.82 億美元，單週轉為小幅淨流入（The Motley Fool 12-26）",
+   "claim": "新資金出現邊際改善，但 ETF 30 日流量仍在 6% 百分位、尚未止血"
+  }
+ ],
+ "invalidation": {
+  "above": null,
+  "below": 47000
+ },
+ "liqSnap": {
+  "at": "2026-12-27T02:15:31.271Z",
+  "price": 49216,
+  "near5": {
+   "long": 5.72,
+   "short": 8.06,
+   "ratio": 0.71
+  },
+  "near10": {
+   "long": 13.59,
+   "short": 16.92,
+   "ratio": 0.8
+  },
+  "h24": {
+   "long": 0.16,
+   "short": 0.08
+  },
+  "longZones": [
+   {
+    "price": 42250,
+    "usd": 1.93,
+    "dist": -14.2
+   },
+   {
+    "price": 44250,
+    "usd": 1.72,
+    "dist": -10.1
+   },
+   {
+    "price": 44750,
+    "usd": 1.69,
+    "dist": -9.1
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 51500,
+    "usd": 2.05,
+    "dist": 4.6
+   },
+   {
+    "price": 51000,
+    "usd": 1.61,
+    "dist": 3.6
+   },
+   {
+    "price": 51250,
+    "usd": 1.57,
+    "dist": 4.1
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 2,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "偏空",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "中性",
+ "combosActive": [
+  "投降共振",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "Coinbase 存款處理漏洞遭利用，公司自有資金被提走（鏈上估約 8,000 萬–8,560 萬美元，未證實），客戶資金未受影響",
+   "source": "The Hacker News",
+   "date": "2026-12-25",
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+   "impact": "偏空",
+   "note": "最大美國交易所安全事故打擊假期市場信心，但不涉客戶資金"
+  },
+  {
+   "title": "現貨 BTC ETF 聖誕夜淨流入約 2.82 億美元，單週轉為小幅淨流入",
+   "source": "The Motley Fool",
+   "date": "2026-12-26",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/26/crypto-market-today-dec-26-crypto-markets-show-signs-of-life-as-bitcoin-holds-near-usd50-000-heading-into-2027/",
+   "impact": "偏多",
+   "note": "新資金邊際止血跡象，但全年仍為首次年度淨流出"
+  },
+  {
+   "title": "Fed 12 月升息至 4.00%–4.25%，點陣圖暗示 2027 年再升 2 碼，市場約三分之二機率 1 月再升息",
+   "source": "Political.org",
+   "date": "2026-12-26",
+   "url": "https://political.org/2026/12/26/trump-and-federal-reserve-head-toward-a-2027-showdown-as-fed-signals-more-rate-hikes",
+   "impact": "偏空",
+   "note": "升息循環與美元走強是中期逆風"
+  },
+  {
+   "title": "24 小時全市場清算約 2.99 億美元，空單占 57%",
+   "source": "Koin Bülteni",
+   "date": "2026-12-26",
+   "url": "https://koinbulteni.com/en/bitcoin-and-altcoins-market-overview-december-26-2026-296338.html",
+   "impact": "中性",
+   "note": "清算規模不大，空單持續小幅被擠壓"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1aBMNej7UUJR3AW1ICaNeN8K-0w7bvTQAUiAPGMAoCBQ/edit?usp=drivesdk"
+}
