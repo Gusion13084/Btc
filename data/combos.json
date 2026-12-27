@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T02:15:32.188Z",
+ "generatedAt": "2026-12-27T11:56:06.434Z",
  "date": "2026-12-27",
  "from": "2023-01-30",
  "base": {
@@ -17,7 +17,7 @@
     {
      "label": "資金費率年化 ≤ 1%",
      "met": false,
-     "value": "4.1%"
+     "value": "4.2%"
     },
     {
      "label": "未平倉量比 90 日高點少 20% 以上",
@@ -27,7 +27,7 @@
     {
      "label": "30 天跌幅超過 10%",
      "met": true,
-     "value": "-17.8%"
+     "value": "-16.6%"
     }
    ],
    "met": 2,
@@ -98,8 +98,8 @@
    "conds": [
     {
      "label": "短期持有者成本線 < 0.85",
-     "met": true,
-     "value": "0.85"
+     "met": false,
+     "value": "0.86"
     },
     {
      "label": "獲利籌碼 < 55%",
@@ -112,10 +112,10 @@
      "value": "16"
     }
    ],
-   "met": 3,
+   "met": 2,
    "total": 3,
-   "active": true,
-   "since": "2026-12-26",
+   "active": false,
+   "since": null,
    "stats": {
     "events": 4,
     "avg7": 0.2,
@@ -126,13 +126,7 @@
     "worst30": -31.7,
     "small": true
    },
-   "current": {
-    "date": "2026-11-18",
-    "price": 62985,
-    "days": 39,
-    "ret": -21.9,
-    "maxDD": -31.7
-   },
+   "current": null,
    "events": [
     {
      "date": "2026-02-07",
@@ -227,7 +221,7 @@
     {
      "label": "14 天跌幅超過 10%",
      "met": false,
-     "value": "3.4%"
+     "value": "5.0%"
     }
    ],
    "met": 1,
@@ -292,7 +286,7 @@
     {
      "label": "週期指數 < 20",
      "met": true,
-     "value": "7.8"
+     "value": "8.0"
     }
    ],
    "met": 2,
@@ -313,7 +307,7 @@
     "date": "2026-11-20",
     "price": 58806,
     "days": 37,
-    "ret": -16.3,
+    "ret": -15.1,
     "maxDD": -26.8
    },
    "events": [
