@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-28",
+ "snapshotAt": "2026-12-28T02:12:07.313Z",
+ "price": 48660,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "判斷為短線往下掃 ±5% 多單清算，且 12-31 03:00 Fed 會議紀要落在期限內，事件後方向明朗",
+ "target": {
+  "price": 46500
+ },
+ "cycleCall": "深度低估的週期底部區（週期指數 7.0、MVRV Z/NUPL 近 4 年 1.8%、3 個底部組合成立），但空頭趨勢未改、新資金未止血",
+ "summary": "多單清算集中下方，3 天內下掃 46,500",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "near5 多單 7.31 億、空單 4.17 億，多空比 1.75",
+   "claim": "下方多單較多，較可能先往下掃"
+  },
+  {
+   "id": "leverage",
+   "value": "未平倉量相對價格 86 百分位、Aave 借款 7 天 +2.6%、資金費率年化 3.76%",
+   "claim": "反彈中槓桿重新堆積、無空頭擁擠，結構脆弱偏下"
+  },
+  {
+   "id": "etf_flow",
+   "value": "ETF 30 日淨流量 -57,207 BTC（p30＝6%）、穩定幣 30 天 -0.8%",
+   "claim": "新資金未止血，缺乏承接"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 30 天 +2.24%，BTC 與美元 13 週相關 -0.58",
+   "claim": "美元走強主導 BTC，Fed 紀要偏鷹風險加重逆風"
+  },
+  {
+   "id": "news",
+   "value": "Fed 12 月會議紀要 12-30 美東 14:00 公布（12-9 已升息至 4.00–4.25%）",
+   "claim": "事件風險偏空"
+  }
+ ],
+ "invalidation": {
+  "above": 50600,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-28T02:15:17.168Z",
+  "price": 48733,
+  "near5": {
+   "long": 7.31,
+   "short": 4.17,
+   "ratio": 1.75
+  },
+  "near10": {
+   "long": 17.72,
+   "short": 14.58,
+   "ratio": 1.22
+  },
+  "h24": {
+   "long": 0.21,
+   "short": 0.18
+  },
+  "longZones": [
+   {
+    "price": 44750,
+    "usd": 2.07,
+    "dist": -8.2
+   },
+   {
+    "price": 42250,
+    "usd": 1.8,
+    "dist": -13.3
+   },
+   {
+    "price": 44250,
+    "usd": 1.65,
+    "dist": -9.2
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 51500,
+    "usd": 2.45,
+    "dist": 5.7
+   },
+   {
+    "price": 51250,
+    "usd": 1.69,
+    "dist": 5.2
+   },
+   {
+    "price": 51000,
+    "usd": 1.62,
+    "dist": 4.7
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 2,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "偏空",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "中性",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "Coinbase 證實聖誕節存款漏洞遭利用、被盜為公司資金，鏈上估計約 8,000 萬–8,560 萬美元，客戶不受影響",
+   "source": "Cointelegraph",
+   "date": "2026-12-28",
+   "url": "https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest",
+   "impact": "中性",
+   "note": "大型交易所事故但未暫停出入金、無客戶損失，系統性風險有限"
+  },
+  {
+   "title": "美國現貨比特幣 ETF 12-24 單日淨流入約 2.817 億美元，結束連續數週流出",
+   "source": "Motley Fool",
+   "date": "2026-12-27",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/27/crypto-market-today-dec-27-bitcoin-holds-near-usd50-000-as-crypto-markets-search-for-direction-ahead-of-2027/",
+   "impact": "偏多",
+   "note": "新資金是本行情優先指標，但單日流入不足以扭轉 30 日低檔"
+  },
+  {
+   "title": "Fed 12 月會議紀要將於 12-30 美東 14:00 公布，市場關注再升息可能",
+   "source": "FinanceFeeds",
+   "date": "2026-12-26",
+   "url": "https://financefeeds.com/bitcoin-price-48900-saturday-christmas-climb-above-50000-fades-bull-51000-bear-46100/",
+   "impact": "偏空",
+   "note": "紀要偏鷹會強化美元，對 BTC 是逆風"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/170dLfmokPefBb1W91HKJkqc_AXMQd1M41zDapkytOlM/edit?usp=drivesdk&ouid=101395195811895813581"
+}
