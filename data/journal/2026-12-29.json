@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-29",
+ "snapshotAt": "2026-12-29T02:12:15.768Z",
+ "price": 48701,
+ "bias": "中性",
+ "confidence": "低",
+ "horizonDays": 4,
+ "horizonReason": "清算地圖平衡、等待 12-31 03:00 Fed 紀要與跨年低流動性消化，預期區間震盪，給到 1-02",
+ "target": null,
+ "cycleCall": "深度低估的週期底部區（週期指數 7.0、MVRV Z/NUPL 近 4 年 2.6%、3 個底部組合成立），但空頭趨勢未改、新資金未止血",
+ "summary": "清算平衡、多空抵銷，4 天內在 44,600–52,800 震盪",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "near5 多單 5.03 億、空單 5.27 億，多空比 0.95；near10 0.93",
+   "claim": "清算地圖接近平衡，無單邊磁吸，支持區間"
+  },
+  {
+   "id": "etf_flow",
+   "value": "ETF 30 日淨流量 -57,207 BTC（p30＝6%）、穩定幣 30 天 -0.7%、基差 3.66% 低於套利門檻",
+   "claim": "新資金未止血，壓住上檔（部分流出可能是基差套利平倉）"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流出 100,728 BTC（一年 5% 百分位），可能是真實提幣，也可能是錢包整理",
+   "claim": "籌碼提出托住下檔，與新資金流出互相抵銷"
+  },
+  {
+   "id": "dvol",
+   "value": "DVOL 60.4（87.7 百分位），7 天前 66.8；4 天 σ≈6.32%，區間 ±8.4%＝1.33σ",
+   "claim": "恐慌消退但波動仍高，區間需夠寬"
+  },
+  {
+   "id": "news",
+   "value": "美軍打擊古巴、Mt. Gox 移動 34,358 BTC、Fed 紀要 12-31 03:00 公布",
+   "claim": "下行尾端風險，不足以單獨推翻平衡的清算地圖"
+  }
+ ],
+ "invalidation": {
+  "above": 52800,
+  "below": 44600
+ },
+ "liqSnap": {
+  "at": "2026-12-29T02:15:31.229Z",
+  "price": 48717,
+  "near5": {
+   "long": 5.03,
+   "short": 5.27,
+   "ratio": 0.95
+  },
+  "near10": {
+   "long": 14.99,
+   "short": 16.12,
+   "ratio": 0.93
+  },
+  "h24": {
+   "long": 0.28,
+   "short": 0.21
+  },
+  "longZones": [
+   {
+    "price": 44750,
+    "usd": 1.94,
+    "dist": -8.1
+   },
+   {
+    "price": 43500,
+    "usd": 1.84,
+    "dist": -10.7
+   },
+   {
+    "price": 42250,
+    "usd": 1.69,
+    "dist": -13.3
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 51500,
+    "usd": 2.3,
+    "dist": 5.7
+   },
+   {
+    "price": 51250,
+    "usd": 1.58,
+    "dist": 5.2
+   },
+   {
+    "price": 51000,
+    "usd": 1.51,
+    "dist": 4.7
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 2,
+  "bear": 3,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "偏空",
+   "leverage": "偏空",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "中性",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值",
+  "機構投降＋低估"
+ ],
+ "news": [
+  {
+   "title": "川普宣布美軍對古巴發動精準打擊並稱還沒結束，古巴斷絕外交關係；BTC 20 分鐘內從約 48,300 跌到 47,700",
+   "source": "CNBC",
+   "date": "2026-12-28",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html",
+   "impact": "偏空",
+   "note": "地緣政治升溫壓低風險偏好，後續行動是尾端風險"
+  },
+  {
+   "title": "Mt. Gox 相關錢包轉出約 34,358 BTC（約 16.6 億美元）到 6 個新地址，6 月以來首次大額移動",
+   "source": "Bitcoinist",
+   "date": "2026-12-28",
+   "url": "https://bitcoinist.com/mt-gox-bitcoin-transfer-34358-btc",
+   "impact": "偏空",
+   "note": "潛在供給壓力，若轉入交易所即為賣壓"
+  },
+  {
+   "title": "美國現貨 BTC ETF 上週淨流入 744 萬美元，但 12 月流出約 17 億、今年流出 75.4 億，將出現首個年度淨流出",
+   "source": "FXStreet",
+   "date": "2026-12-28",
+   "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-price-forecast-btc-slips-below-50k-as-etfs-face-first-annual-outflows-202612282153",
+   "impact": "偏空",
+   "note": "新資金是本行情優先指標，單週轉正不代表止血"
+  },
+  {
+   "title": "Strategy 上週未買幣，賣股 3 億美元用於買回 STRC 優先股與現金儲備，持倉維持 855,000 BTC",
+   "source": "FXStreet",
+   "date": "2026-12-28",
+   "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-price-forecast-btc-slips-below-50k-as-etfs-face-first-annual-outflows-202612282153",
+   "impact": "中性",
+   "note": "最大企業買家暫停，少一個支撐"
+  },
+  {
+   "title": "Fed 12 月會議紀要將於美東 12-30 14:00（台灣 12-31 03:00）公布",
+   "source": "BBN Times",
+   "date": "2026-12-28",
+   "url": "https://www.bbntimes.com/financial/bitcoin-price-today-btc-falls-to-48-000-as-us-strikes-cuba-and-mt-gox-moves-1-66-billion",
+   "impact": "偏空",
+   "note": "紀要偏鷹會推升美元，BTC 與美元 13 週相關 -0.70"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1zRulnWFGU3_eMQ8CxbUsnRdL7HXlEI7EGbwpU01Pwio/edit?usp=drivesdk&ouid=101395195811895813581"
+}
