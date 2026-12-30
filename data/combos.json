@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-29T13:42:11.298Z",
- "date": "2026-12-29",
+ "generatedAt": "2026-12-30T02:15:30.812Z",
+ "date": "2026-12-30",
  "from": "2023-01-30",
  "base": {
-  "avg30": 2.7,
+  "avg30": 2.6,
   "avg90": 9.7,
   "up90": 59
  },
@@ -17,17 +17,17 @@
     {
      "label": "資金費率年化 ≤ 1%",
      "met": false,
-     "value": "4.1%"
+     "value": "3.9%"
     },
     {
      "label": "未平倉量比 90 日高點少 20% 以上",
      "met": true,
-     "value": "−30.4%"
+     "value": "−32.1%"
     },
     {
      "label": "30 天跌幅超過 10%",
      "met": true,
-     "value": "-19.6%"
+     "value": "-19.1%"
     }
    ],
    "met": 2,
@@ -104,12 +104,12 @@
     {
      "label": "獲利籌碼 < 55%",
      "met": true,
-     "value": "53.6%"
+     "value": "54.2%"
     },
     {
      "label": "恐懼貪婪 ≤ 20",
      "met": true,
-     "value": "12"
+     "value": "10"
     }
    ],
    "met": 3,
@@ -129,8 +129,8 @@
    "current": {
     "date": "2026-11-18",
     "price": 62985,
-    "days": 41,
-    "ret": -23.5,
+    "days": 42,
+    "ret": -23.6,
     "maxDD": -31.7
    },
    "events": [
@@ -169,12 +169,12 @@
     {
      "label": "恐懼貪婪 ≤ 15",
      "met": true,
-     "value": "12"
+     "value": "10"
     },
     {
      "label": "MVRV Z-Score ≤ 1",
      "met": true,
-     "value": "-0.05"
+     "value": "-0.08"
     }
    ],
    "met": 2,
@@ -194,8 +194,8 @@
    "current": {
     "date": "2026-11-14",
     "price": 64115,
-    "days": 45,
-    "ret": -24.8,
+    "days": 46,
+    "ret": -24.9,
     "maxDD": -32.9
    },
    "events": [
@@ -228,12 +228,12 @@
     {
      "label": "DVOL 在一年 80% 百分位以上",
      "met": true,
-     "value": "92.9%"
+     "value": "92.1%"
     },
     {
      "label": "14 天跌幅超過 10%",
      "met": false,
-     "value": "9.0%"
+     "value": "9.5%"
     }
    ],
    "met": 1,
@@ -292,19 +292,19 @@
    "conds": [
     {
      "label": "ETF 30 日淨流量百分位 ≤ 10",
-     "met": true,
-     "value": "6.0%"
+     "met": false,
+     "value": "11.3%"
     },
     {
      "label": "週期指數 < 20",
      "met": true,
-     "value": "6.9"
+     "value": "6.6"
     }
    ],
-   "met": 2,
+   "met": 1,
    "total": 2,
-   "active": true,
-   "since": "2026-11-20",
+   "active": false,
+   "since": null,
    "stats": {
     "events": 3,
     "avg7": -3.6,
@@ -315,13 +315,7 @@
     "worst30": -26.8,
     "small": true
    },
-   "current": {
-    "date": "2026-11-20",
-    "price": 58806,
-    "days": 39,
-    "ret": -18,
-    "maxDD": -26.8
-   },
+   "current": null,
    "events": [
     {
      "date": "2026-02-01",
