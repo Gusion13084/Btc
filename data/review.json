@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-30T02:15:31.654Z",
+ "generatedAt": "2026-12-30T12:58:44.056Z",
  "date": "2026-12-30",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
-  "total": 40,
+  "total": 41,
   "matured": 36,
   "scored": 36,
   "hitRate": 61.1,
@@ -14,7 +14,7 @@
    "未達": 4,
    "同日觸及": 0,
    "第 0 天待確認": 0,
-   "進行中": 4
+   "進行中": 5
   },
   "invalidatedRate": 36.1,
   "byBias": {
@@ -71,7 +71,7 @@
    "明確且同向": {
     "n": 20,
     "hitRate": 70,
-    "tracking": 2,
+    "tracking": 3,
     "dates": [
      "2026-12-02",
      "2026-12-03",
@@ -94,7 +94,8 @@
      "2026-12-25",
      "2026-12-26",
      "2026-12-27",
-     "2026-12-28"
+     "2026-12-28",
+     "2026-12-30"
     ]
    },
    "明確但反向": {
@@ -242,6 +243,36 @@
   ],
   "recent": [
    {
+    "date": "2026-12-30",
+    "bias": "偏空",
+    "confidence": "低",
+    "price": 48148,
+    "summary": "多單清算集中下方，3 天內下掃 46,300",
+    "horizonDays": 3,
+    "endDate": "2027-01-02",
+    "target": 46300,
+    "invalidation": {
+     "above": 50600,
+     "below": null
+    },
+    "status": "進行中",
+    "resolvedAt": null,
+    "daysToResolve": null,
+    "matured": false,
+    "ret7": 1,
+    "ret1": null,
+    "ret3": null,
+    "liq5": "明確且同向",
+    "mfe": 1.1,
+    "mae": 1.7,
+    "hi": 48949.3,
+    "lo": 47626.5,
+    "hit": null,
+    "invalidated": false,
+    "intraday": true,
+    "day0": "hourly"
+   },
+   {
     "date": "2026-12-29",
     "bias": "中性",
     "confidence": "低",
@@ -258,14 +289,14 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -1.1,
-    "ret1": -1.1,
+    "ret7": -0.1,
+    "ret1": -0.1,
     "ret3": null,
     "liq5": "平衡",
     "mfe": null,
     "mae": null,
     "hi": 49247.9,
-    "lo": 47684,
+    "lo": 47626.5,
     "hit": null,
     "invalidated": false,
     "intraday": true,
@@ -288,14 +319,14 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -1.1,
+    "ret7": -0.1,
     "ret1": -1.3,
     "ret3": null,
     "liq5": "明確且同向",
     "mfe": 2.1,
     "mae": 1.2,
     "hi": 49247.9,
-    "lo": 47647.3,
+    "lo": 47626.5,
     "hit": null,
     "invalidated": false,
     "intraday": true,
@@ -318,14 +349,14 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -2.1,
+    "ret7": -1.2,
     "ret1": -0.5,
-    "ret3": -2.1,
+    "ret3": -1.2,
     "liq5": "明確且同向",
     "mfe": 2.4,
-    "mae": 3.1,
+    "mae": 3.2,
     "hi": 50355.5,
-    "lo": 47647.3,
+    "lo": 47626.5,
     "hit": null,
     "invalidated": false,
     "intraday": true,
@@ -408,7 +439,7 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": 2.1,
+    "ret7": 3.2,
     "ret1": 5.8,
     "ret3": 4.5,
     "liq5": "平衡",
@@ -841,36 +872,6 @@
     "invalidated": false,
     "intraday": true,
     "day0": "hourly"
-   },
-   {
-    "date": "2026-12-09",
-    "bias": "偏多",
-    "confidence": "低",
-    "price": 47640,
-    "summary": "清算偏上、槓桿降溫，事件波動中先掃 49,000",
-    "horizonDays": 2,
-    "endDate": "2026-12-11",
-    "target": 49000,
-    "invalidation": {
-     "above": null,
-     "below": 45200
-    },
-    "status": "成功",
-    "resolvedAt": "2026-12-09",
-    "daysToResolve": 0,
-    "matured": true,
-    "ret7": -1.5,
-    "ret1": -1.6,
-    "ret3": -0.1,
-    "liq5": "明確且同向",
-    "mfe": 7.2,
-    "mae": 4.2,
-    "hi": 51077.8,
-    "lo": 45623.8,
-    "hit": true,
-    "invalidated": false,
-    "intraday": true,
-    "day0": "hourly"
    }
   ]
  },
@@ -1016,7 +1017,7 @@
    "band": "偏低",
    "tone": "neutral",
    "n": 30,
-   "avg7": -4.4,
+   "avg7": -4.3,
    "up7": 36.7
   },
   {
@@ -1070,7 +1071,7 @@
    "band": "強勢",
    "tone": "buy",
    "n": 1,
-   "avg7": 2.4,
+   "avg7": 3.5,
    "up7": 100
   }
  ],
@@ -1182,12 +1183,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 3.067,
+  "multiple": 3.098,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 36.8,
+  "drawdownNow": 36.1,
   "spotWeight": 100,
-  "price": 48148
+  "price": 48629
  },
  "ledger": [
   {
