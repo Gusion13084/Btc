@@ -1,0 +1,168 @@
+{
+ "date": "2026-12-30",
+ "snapshotAt": "2026-12-30T02:12:04.456Z",
+ "price": 48148,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "清算地圖明顯偏下，預期先往下掃多單的短線走勢，期間含 12-31 03:00 Fed 紀要與跨年低流動性，給到 1-02",
+ "target": {
+  "price": 46300
+ },
+ "cycleCall": "深度低估的週期底部區（週期指數 6.6、MVRV Z/NUPL 近 4 年 2.4%、投降共振與情緒＋估值成立），但價格在 50 週均線下 31.7%，空頭趨勢未改",
+ "summary": "多單清算集中下方，3 天內下掃 46,300",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "near5 多單 6.67 億、空單 3.91 億，多空比 1.71（前一日 0.95）；near10 1.26；下方多單區 44,750／44,250／43,500",
+   "claim": "清算地圖明顯偏下，短線較可能先往下掃多單"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 106.5（30 天 +2.54%）、實質利率 2.89%（+10 基點）；BTC 與美元 13 週相關 -0.69（之前 52 週 -0.16）",
+   "claim": "美元與利率是唯一偏空群組且連動變強，Fed 紀要偏鷹可能觸發下掃"
+  },
+  {
+   "id": "etf_flow",
+   "value": "ETF 近 7 日 +7,556 BTC、連 3 日流入 4.49 億美元，但近 30 日 -40,183 BTC（p30 11.3%）、穩定幣 30 天 -0.6%；基差 3.65% 低於套利門檻",
+   "claim": "新資金只是短線回流、尚未止血，上檔受壓（部分流出可能是基差套利平倉）"
+  },
+  {
+   "id": "news",
+   "value": "Mt. Gox 移動 34,358 BTC；10 年期殖利率約 5.10%、Fed 紀要 12-31 03:00 公布",
+   "claim": "籌碼賣壓擔憂與利率風險壓抑追價"
+  }
+ ],
+ "invalidation": {
+  "above": 50600,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2026-12-30T02:15:29.964Z",
+  "price": 48171,
+  "near5": {
+   "long": 6.67,
+   "short": 3.91,
+   "ratio": 1.71
+  },
+  "near10": {
+   "long": 19.55,
+   "short": 15.5,
+   "ratio": 1.26
+  },
+  "h24": {
+   "long": 0.27,
+   "short": 0.09
+  },
+  "longZones": [
+   {
+    "price": 43500,
+    "usd": 2.29,
+    "dist": -9.7
+   },
+   {
+    "price": 44750,
+    "usd": 1.86,
+    "dist": -7.1
+   },
+   {
+    "price": 44250,
+    "usd": 1.72,
+    "dist": -8.1
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 51500,
+    "usd": 2.19,
+    "dist": 6.9
+   },
+   {
+    "price": 51250,
+    "usd": 1.51,
+    "dist": 6.4
+   },
+   {
+    "price": 50750,
+    "usd": 1.5,
+    "dist": 5.4
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 2,
+  "bear": 1,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "中性",
+   "leverage": "中性",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "中性",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值"
+ ],
+ "news": [
+  {
+   "title": "Mt. Gox 相關錢包約 7 個月來首次移動 34,358 BTC（約 16.6 億美元）",
+   "source": "crypto.news",
+   "date": "2026-12-28",
+   "url": "https://crypto.news/mt-gox-bitcoin-transfers-move-1-66b-after-nearly-7-months-of-inactivity/",
+   "impact": "偏空",
+   "note": "市場擔心債權人還款後拋售，目前不確定是否賣出"
+  },
+  {
+   "title": "美國現貨 BTC ETF 12-28 淨流入 1.479 億美元，連 3 日流入 4.49 億；全年仍淨流出約 74 億",
+   "source": "The Crypto Basic",
+   "date": "2026-12-29",
+   "url": "https://thecryptobasic.com/2026/12/29/tcb-daily-edition-what-happened-in-crypto-on-december-29-2026/",
+   "impact": "偏多",
+   "note": "短線資金回流，但 30 日累計仍流出"
+  },
+  {
+   "title": "10 年期美債殖利率升至約 5.10%，Fed 12 月紀要 12-30 公布，市場預期 1 月升息",
+   "source": "Ted Pillows",
+   "date": "2026-12-29",
+   "url": "https://tedpillows.substack.com/p/crypto-and-finance-market-report-725",
+   "impact": "偏空",
+   "note": "美元與利率是唯一偏空群組，紀要偏鷹會加重壓力"
+  },
+  {
+   "title": "美軍空襲哈瓦那、古巴與美國斷交，美國收緊對中國 AI 晶片出口",
+   "source": "KuCoin",
+   "date": "2026-12-29",
+   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-29-2026",
+   "impact": "偏空",
+   "note": "地緣風險引發避險，加密相關股跌逾 3%"
+  },
+  {
+   "title": "哈薩克開始把國內挖出的 BTC 移入國家加密儲備",
+   "source": "The Crypto Basic",
+   "date": "2026-12-29",
+   "url": "https://thecryptobasic.com/2026/12/29/tcb-daily-edition-what-happened-in-crypto-on-december-29-2026/",
+   "impact": "中性",
+   "note": "國家級長期需求，規模未公布"
+  },
+  {
+   "title": "巴西交易所 Brasil Bitcoin 遭駭約 670 萬美元",
+   "source": "The Crypto Basic",
+   "date": "2026-12-29",
+   "url": "https://thecryptobasic.com/2026/12/29/tcb-daily-edition-what-happened-in-crypto-on-december-29-2026/",
+   "impact": "中性",
+   "note": "規模小，無系統性影響"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1-nuWtERQzvqj7ZC3gdOod3t-x1WL7wJZuXIVXHESIYY/edit?usp=drivesdk&ouid=101395195811895813581"
+}
