@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-31",
+ "snapshotAt": "2026-12-31T02:12:35.288Z",
+ "price": 50816,
+ "bias": "偏多",
+ "confidence": "低",
+ "horizonDays": 3,
+ "horizonReason": "上方 52,500 空單清算區僅 +3.3%，屬短線掃單走勢，跨年流動性薄，預期 1–3 天內發生",
+ "target": {
+  "price": 52500
+ },
+ "cycleCall": "週期指數 8.1 深度低估、MVRV Z 與 200 週均線比率在近 4 年最低 3%，屬空頭後段底部區，但新資金與總經未轉向",
+ "summary": "空單清算集中上方，3 天內上掃 52,500",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 2.1 億、空單 8.31 億，多空比 0.25；上方空單區 52,500／52,750／53,250",
+   "claim": "上方空單遠多於下方多單，短線較可能先往上掃"
+  },
+  {
+   "id": "ex_netflow",
+   "value": "交易所 7 日淨流出 102,765 BTC（4.5 百分位），存量 30 天 -12.15%",
+   "claim": "籌碼持續離開交易所，賣壓減輕（也可能是錢包整理）"
+  },
+  {
+   "id": "etf_flow",
+   "value": "ETF 近 7 日 +8,907 BTC（半年 78.1 百分位），基差 4.04% 偏低",
+   "claim": "新資金短線止血且非基差套利，支撐反彈"
+  },
+  {
+   "id": "news",
+   "value": "Fed 會議紀要偏鷹、美元指數 30 天 +2.53%",
+   "claim": "總經逆風，限制信心只給低"
+  }
+ ],
+ "invalidation": {
+  "above": null,
+  "below": 48500
+ },
+ "liqSnap": {
+  "at": "2026-12-31T02:15:44.943Z",
+  "price": 50843,
+  "near5": {
+   "long": 2.1,
+   "short": 8.31,
+   "ratio": 0.25
+  },
+  "near10": {
+   "long": 11.11,
+   "short": 16.82,
+   "ratio": 0.66
+  },
+  "h24": {
+   "long": 0.14,
+   "short": 1.2
+  },
+  "longZones": [
+   {
+    "price": 43500,
+    "usd": 2.24,
+    "dist": -14.4
+   },
+   {
+    "price": 44250,
+    "usd": 2.05,
+    "dist": -13
+   },
+   {
+    "price": 45750,
+    "usd": 1.9,
+    "dist": -10
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 52500,
+    "usd": 1.44,
+    "dist": 3.3
+   },
+   {
+    "price": 52750,
+    "usd": 1.42,
+    "dist": 3.8
+   },
+   {
+    "price": 53250,
+    "usd": 1.34,
+    "dist": 4.7
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 2,
+  "bear": 2,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "中性",
+   "leverage": "偏空",
+   "exchange": "偏多"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [],
+ "news": [
+  {
+   "title": "Fed 會議紀要：幾乎所有委員認為 2027 年可能需進一步升息",
+   "source": "The Motley Fool",
+   "date": "2026-12-30",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/30/crypto-market-today-dec-30-bitcoin-holds-above-usd48-000-as-the-fed-signals-more-pain-ahead/",
+   "impact": "偏空",
+   "note": "升息預期推高美元與實質利率"
+  },
+  {
+   "title": "現貨 BTC ETF 12/29 淨流出 1,270 萬美元，終結三日約 4.5 億流入",
+   "source": "Crypto Economy",
+   "date": "2026-12-30",
+   "url": "https://crypto-economy.com/bitcoin-etfs-12m-outflows-before-2027/",
+   "impact": "中性",
+   "note": "流出小，週流入仍約 4.17 億"
+  },
+  {
+   "title": "現貨 BTC ETF 2026 年淨流出約 73.1 億美元，首個淨流出年度",
+   "source": "BSC News",
+   "date": "2026-12-30",
+   "url": "https://bsc.news/news/bitcoin-etf-outflows-2026-first-losing-year",
+   "impact": "偏空",
+   "note": "確認機構資金全年撤出"
+  },
+  {
+   "title": "紐約法官暫停 CFTC 對 Coinbase 等單一股票永續合約的核准",
+   "source": "CryptoTicker",
+   "date": "2026-12-30",
+   "url": "https://cryptoticker.io/en/crypto-market-december-30-2026/",
+   "impact": "中性",
+   "note": "衍生品監管受司法阻力，對 BTC 供需影響有限"
+  },
+  {
+   "title": "BTC 在鷹派紀要後仍反彈至 5 萬美元關口，50,000–52,000 有賣單",
+   "source": "Crypto Briefing（elixirevo）",
+   "date": "2026-12-31",
+   "url": "https://github.com/elixirevo/agentic-blog/releases/tag/post-2026-12-31-crypto-briefing",
+   "impact": "中性",
+   "note": "價格對利空鈍化，上方賣壓與空單區重疊"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1fF_rf3C8_O1HfVZ2NtvOLKUMY_X880mJB_R0yBkYdAk/edit"
+}
