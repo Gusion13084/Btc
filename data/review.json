@@ -1,10 +1,10 @@
 {
- "generatedAt": "2027-01-01T02:15:23.382Z",
+ "generatedAt": "2027-01-01T13:48:37.466Z",
  "date": "2027-01-01",
  "horizonDays": 7,
  "journal": {
   "method": "first-touch",
-  "total": 42,
+  "total": 43,
   "matured": 40,
   "scored": 40,
   "hitRate": 60,
@@ -14,7 +14,7 @@
    "未達": 4,
    "同日觸及": 0,
    "第 0 天待確認": 0,
-   "進行中": 2
+   "進行中": 3
   },
   "invalidatedRate": 37.5,
   "byBias": {
@@ -71,7 +71,7 @@
    "明確且同向": {
     "n": 23,
     "hitRate": 65.2,
-    "tracking": 1,
+    "tracking": 2,
     "dates": [
      "2026-12-02",
      "2026-12-03",
@@ -96,7 +96,8 @@
      "2026-12-27",
      "2026-12-28",
      "2026-12-30",
-     "2026-12-31"
+     "2026-12-31",
+     "2027-01-01"
     ]
    },
    "明確但反向": {
@@ -244,6 +245,36 @@
   ],
   "recent": [
    {
+    "date": "2027-01-01",
+    "bias": "偏空",
+    "confidence": "低",
+    "price": 49233,
+    "summary": "多單清算集中下方，3 天內下掃 47,300",
+    "horizonDays": 3,
+    "endDate": "2027-01-04",
+    "target": 47300,
+    "invalidation": {
+     "above": 51700,
+     "below": null
+    },
+    "status": "進行中",
+    "resolvedAt": null,
+    "daysToResolve": null,
+    "matured": false,
+    "ret7": 0.5,
+    "ret1": null,
+    "ret3": null,
+    "liq5": "明確且同向",
+    "mfe": 0.4,
+    "mae": 0.7,
+    "hi": 49597.2,
+    "lo": 49041.7,
+    "hit": null,
+    "invalidated": false,
+    "intraday": true,
+    "day0": "hourly"
+   },
+   {
     "date": "2026-12-31",
     "bias": "偏多",
     "confidence": "低",
@@ -260,8 +291,8 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": -3.1,
-    "ret1": -3.1,
+    "ret7": -2.6,
+    "ret1": -2.6,
     "ret3": null,
     "liq5": "明確且同向",
     "mfe": 1.1,
@@ -290,7 +321,7 @@
     "resolvedAt": "2026-12-31",
     "daysToResolve": 1,
     "matured": true,
-    "ret7": 2.3,
+    "ret7": 2.8,
     "ret1": 2.5,
     "ret3": null,
     "liq5": "明確且同向",
@@ -320,9 +351,9 @@
     "resolvedAt": null,
     "daysToResolve": null,
     "matured": false,
-    "ret7": 1.1,
+    "ret7": 1.6,
     "ret1": 2.6,
-    "ret3": 1.1,
+    "ret3": 1.6,
     "liq5": "平衡",
     "mfe": null,
     "mae": null,
@@ -842,36 +873,6 @@
     "invalidated": false,
     "intraday": true,
     "day0": "hourly"
-   },
-   {
-    "date": "2026-12-11",
-    "bias": "偏空",
-    "confidence": "低",
-    "price": 46950,
-    "summary": "清算極度偏下、交易所轉入，2 天內下掃 45,500",
-    "horizonDays": 2,
-    "endDate": "2026-12-13",
-    "target": 45500,
-    "invalidation": {
-     "above": 49700,
-     "below": null
-    },
-    "status": "未達",
-    "resolvedAt": "2026-12-13",
-    "daysToResolve": 2,
-    "matured": true,
-    "ret7": 1.3,
-    "ret1": 1.4,
-    "ret3": -2.7,
-    "liq5": "明確且同向",
-    "mfe": 2.8,
-    "mae": 3.7,
-    "hi": 48700,
-    "lo": 45623.8,
-    "hit": false,
-    "invalidated": false,
-    "intraday": true,
-    "day0": "hourly"
    }
   ]
  },
@@ -900,7 +901,7 @@
    "band": "極度恐懼",
    "tone": "buy",
    "n": 43,
-   "avg7": -3.9,
+   "avg7": -3.8,
    "up7": 32.6
   },
   {
@@ -1080,7 +1081,7 @@
    "band": "走強",
    "tone": "buy",
    "n": 2,
-   "avg7": -0.5,
+   "avg7": -0.2,
    "up7": 50
   }
  ],
@@ -1094,7 +1095,7 @@
     "band": "極度恐懼",
     "tone": "buy",
     "n": 43,
-    "avg7": -3.9,
+    "avg7": -3.8,
     "up7": 32.6,
     "agree": false
    },
@@ -1192,12 +1193,12 @@
  },
  "system": {
   "from": "2022-11-11",
-  "multiple": 3.136,
+  "multiple": 3.153,
   "maxDrawdown": 42.8,
   "maxDrawdownAt": "2026-12-05",
-  "drawdownNow": 35.3,
+  "drawdownNow": 35,
   "spotWeight": 100,
-  "price": 49233
+  "price": 49499
  },
  "ledger": [
   {
