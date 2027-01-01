@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-31T13:16:53.104Z",
- "date": "2026-12-31",
+ "generatedAt": "2027-01-01T02:15:22.396Z",
+ "date": "2027-01-01",
  "from": "2023-01-30",
  "base": {
   "avg30": 2.6,
-  "avg90": 9.7,
+  "avg90": 9.6,
   "up90": 58
  },
  "combos": [
@@ -17,17 +17,17 @@
     {
      "label": "資金費率年化 ≤ 1%",
      "met": false,
-     "value": "3.1%"
+     "value": "3.2%"
     },
     {
      "label": "未平倉量比 90 日高點少 20% 以上",
      "met": true,
-     "value": "−32.1%"
+     "value": "−33.6%"
     },
     {
      "label": "30 天跌幅超過 10%",
      "met": true,
-     "value": "-14.7%"
+     "value": "-16.4%"
     }
    ],
    "met": 2,
@@ -99,12 +99,12 @@
     {
      "label": "短期持有者成本線 < 0.85",
      "met": false,
-     "value": "0.89"
+     "value": "0.86"
     },
     {
      "label": "獲利籌碼 < 55%",
-     "met": true,
-     "value": "51.3%"
+     "met": false,
+     "value": "55.4%"
     },
     {
      "label": "恐懼貪婪 ≤ 20",
@@ -112,7 +112,7 @@
      "value": "19"
     }
    ],
-   "met": 2,
+   "met": 1,
    "total": 3,
    "active": false,
    "since": null,
@@ -168,7 +168,7 @@
     {
      "label": "MVRV Z-Score ≤ 1",
      "met": true,
-     "value": "-0.01"
+     "value": "0.01"
     }
    ],
    "met": 1,
@@ -216,12 +216,12 @@
     {
      "label": "DVOL 在一年 80% 百分位以上",
      "met": true,
-     "value": "91.2%"
+     "value": "91.5%"
     },
     {
      "label": "14 天跌幅超過 10%",
      "met": false,
-     "value": "13.6%"
+     "value": "7.7%"
     }
    ],
    "met": 1,
@@ -281,12 +281,12 @@
     {
      "label": "ETF 30 日淨流量百分位 ≤ 10",
      "met": false,
-     "value": "11.1%"
+     "value": "14.3%"
     },
     {
      "label": "週期指數 < 20",
      "met": true,
-     "value": "8.1"
+     "value": "7.9"
     }
    ],
    "met": 1,
