@@ -1,0 +1,155 @@
+{
+ "date": "2027-01-02",
+ "snapshotAt": "2027-01-02T02:12:26.881Z",
+ "price": 47181,
+ "bias": "偏空",
+ "confidence": "低",
+ "horizonDays": 5,
+ "horizonReason": "下方多單清算區在 -5.8% 到 -6.3%，需要數天才能掃到，期限設在 1/8 非農公布之前",
+ "target": {
+  "price": 44500
+ },
+ "cycleCall": "週期指數 7.3、MVRV Z≈0、投降共振與情緒＋估值同時成立，位於週期底部區，但價格低於 50 週均線 32.7%、新資金未止血，仍在築底",
+ "summary": "多單清算集中下方，5 天內下掃 44,500",
+ "reasons": [
+  {
+   "id": "liq",
+   "value": "±5% 多單 5.48 億、空單 0.60 億，多空比 9.16；前三大多單區 44,250／44,500／43,500；24h 實際清算多 1.02 億／空 0.10 億",
+   "claim": "下方多單遠多於上方，價格較可能先往下掃"
+  },
+  {
+   "id": "dxy",
+   "value": "美元指數 107.08、30 天 +2.68%；BTC 與美元 13 週相關 -0.68；CME FedWatch 3 月升至 4.75% 機率 72.3%",
+   "claim": "美元與利率群組偏空，升息預期構成總經逆風"
+  },
+  {
+   "id": "etf_flow",
+   "value": "ETF 30 日 -27,652 BTC（p30 16.4%）、最近一日 -656 BTC；穩定幣 30 天 -0.67%；基差 4.07% 偏低",
+   "claim": "新資金尚未止血，缺乏撐住價格的買盤（部分流出可能是基差套利平倉）"
+  }
+ ],
+ "invalidation": {
+  "above": 50800,
+  "below": null
+ },
+ "liqSnap": {
+  "at": "2027-01-02T02:15:40.283Z",
+  "price": 47233,
+  "near5": {
+   "long": 5.48,
+   "short": 0.6,
+   "ratio": 9.16
+  },
+  "near10": {
+   "long": 17.57,
+   "short": 4.29,
+   "ratio": 4.1
+  },
+  "h24": {
+   "long": 1.02,
+   "short": 0.1
+  },
+  "longZones": [
+   {
+    "price": 44250,
+    "usd": 2.18,
+    "dist": -6.3
+   },
+   {
+    "price": 44500,
+    "usd": 1.8,
+    "dist": -5.8
+   },
+   {
+    "price": 43500,
+    "usd": 1.79,
+    "dist": -7.9
+   }
+  ],
+  "shortZones": [
+   {
+    "price": 52750,
+    "usd": 1.59,
+    "dist": 11.7
+   },
+   {
+    "price": 54000,
+    "usd": 1.47,
+    "dist": 14.3
+   },
+   {
+    "price": 53750,
+    "usd": 1.4,
+    "dist": 13.8
+   }
+  ]
+ },
+ "regime": {
+  "key": "down-calm",
+  "bull": 1,
+  "bear": 1,
+  "votes": {
+   "valuation": "偏多",
+   "momentum": "中性",
+   "tradfi": "中性",
+   "dollar": "偏空",
+   "vol": "中性",
+   "money": "中性",
+   "leverage": "中性",
+   "exchange": "中性"
+  }
+ },
+ "system": {
+  "decision": "已完成第四批・終極底部",
+  "floor": 100,
+  "cap": null
+ },
+ "macroWind": "逆風",
+ "combosActive": [
+  "投降共振",
+  "情緒＋估值"
+ ],
+ "news": [
+  {
+   "title": "BTC 開年跌 4.2% 至約 $47,480，市場預期 1 月底再升息、3 月升至 4.75% 機率 72.3%",
+   "source": "Investing.com",
+   "date": "2027-01-01",
+   "url": "https://www.investing.com/news/cryptocurrency-news/bitcoin-pinned-below-50k-as-2027-heralds-more-rate-pain-5109642",
+   "impact": "偏空",
+   "note": "升息預期墊高持有 BTC 的機會成本"
+  },
+  {
+   "title": "BTC 跌回 $50,000 以下，伊朗局勢與油價推升通膨與升息擔憂",
+   "source": "Yahoo Finance（Motley Fool）",
+   "date": "2027-01-01",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-jan-1-220509211.html",
+   "impact": "偏空",
+   "note": "地緣與油價把總經風險帶回市場"
+  },
+  {
+   "title": "美國交易所 2027 年起對未提供稅號客戶的賣出總額預扣 24%",
+   "source": "ChainCatcher",
+   "date": "2027-01-01",
+   "url": "https://www.chaincatcher.com/en/article/2316619",
+   "impact": "偏空",
+   "note": "增加美國散戶賣出摩擦，但影響有限"
+  },
+  {
+   "title": "BTC 12/31 漲約 7% 至 $51,253，Waystone 抗量子提案修訂、空單清算占 83%",
+   "source": "crypto.news",
+   "date": "2026-12-31",
+   "url": "https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations",
+   "impact": "中性",
+   "note": "軋空反彈已在 1/1 回吐，買盤延續性不足"
+  },
+  {
+   "title": "Justin Drake 警告 BN254 隱私池約 5 億美元資金面臨攻擊風險",
+   "source": "Cointelegraph",
+   "date": "2026-12-31",
+   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+   "impact": "中性",
+   "note": "加密安全疑慮延續，但未涉及 BTC 本身"
+  }
+ ],
+ "report": "https://docs.google.com/document/d/1vR5UjUwe6yd4rxi6VLLPFEFGOZrM9VJn9PWYsCknKr0/edit"
+}
