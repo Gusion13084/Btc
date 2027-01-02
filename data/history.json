@@ -14124,5 +14124,255 @@
     "via": "score"
    }
   ]
+ },
+ {
+  "date": "2027-01-02",
+  "btcPrice": 47181,
+  "cbs": 16,
+  "cts": 0,
+  "cbsConfirm": 36,
+  "ctsConfirm": 0,
+  "idx": 7.3,
+  "cbsLevel": "二級抄底",
+  "ctsLevel": "無信號",
+  "action": "第二批：現貨提高到 65%",
+  "values": {
+   "mvrv": -0.0055,
+   "nupl": -0.0035,
+   "puell": 0.6916,
+   "hashribbons": "capitulation",
+   "ssr": 3.41213,
+   "rsi_w": 30.05349,
+   "wma200": 0.68496,
+   "pi_bottom": 1.10842,
+   "pi_top": 0.48508,
+   "fng": 12,
+   "funding": 0.01,
+   "etf_flow": 3165.55,
+   "liq": 81713291.8897,
+   "sth_mvrv": 0.82518,
+   "profit_supply": 54.51145,
+   "whale": 2.50473,
+   "mayer": 0.69557,
+   "lsr": 2.36,
+   "btcdom": 53.76,
+   "stable30": -0.66855,
+   "ethbtc": 0.03278,
+   "dvol": 63.8,
+   "skew": 7.7,
+   "pcr": 0.773,
+   "basis": 4.07,
+   "fundapr": 3.03,
+   "cbprem": -0.002,
+   "netliq": 5.825,
+   "tga": 9252,
+   "realrate": null,
+   "dxy": 107.08,
+   "nasdaq": -1.24,
+   "ex_reserve": 241.8,
+   "ex_netflow": -13781,
+   "treasury": 3621986,
+   "strategy": 855000,
+   "oi": 23.32
+  },
+  "pct": {
+   "mvrv": 2.6,
+   "nupl": 2.6,
+   "puell": 9.6,
+   "ssr": 5.4,
+   "rsi_w": 3.3,
+   "wma200": 0.9,
+   "pi_bottom": 13.5,
+   "pi_top": 25.2,
+   "fng": 6,
+   "sth_mvrv": 7.4,
+   "profit_supply": 7.8,
+   "mayer": 3,
+   "ethbtc": 37.2,
+   "dvol": 92.4,
+   "ex_reserve": 0.6
+  },
+  "items": {
+   "mvrv": [
+    2,
+    0
+   ],
+   "nupl": [
+    2,
+    0
+   ],
+   "puell": [
+    1,
+    0
+   ],
+   "hashribbons": [
+    1,
+    null
+   ],
+   "ssr": [
+    2,
+    0
+   ],
+   "rsi_w": [
+    2,
+    0
+   ],
+   "wma200": [
+    3,
+    0
+   ],
+   "pi_bottom": [
+    0,
+    null
+   ],
+   "pi_top": [
+    null,
+    0
+   ],
+   "fng": [
+    2,
+    0
+   ],
+   "funding": [
+    1,
+    0
+   ],
+   "etf_flow": [
+    0,
+    0
+   ],
+   "liq": [
+    0,
+    0
+   ],
+   "sth_mvrv": [
+    1,
+    0
+   ],
+   "profit_supply": [
+    1,
+    0
+   ],
+   "whale": [
+    2,
+    0
+   ],
+   "mayer": [
+    1,
+    0
+   ],
+   "lsr": [
+    0,
+    0
+   ],
+   "btcdom": [
+    null,
+    null
+   ],
+   "stable30": [
+    null,
+    null
+   ],
+   "ethbtc": [
+    null,
+    null
+   ],
+   "dvol": [
+    null,
+    null
+   ],
+   "skew": [
+    null,
+    null
+   ],
+   "pcr": [
+    null,
+    null
+   ],
+   "basis": [
+    null,
+    null
+   ],
+   "fundapr": [
+    null,
+    null
+   ],
+   "cbprem": [
+    null,
+    null
+   ],
+   "netliq": [
+    null,
+    null
+   ],
+   "tga": [
+    null,
+    null
+   ],
+   "realrate": [
+    null,
+    null
+   ],
+   "dxy": [
+    null,
+    null
+   ],
+   "nasdaq": [
+    null,
+    null
+   ],
+   "ex_reserve": [
+    null,
+    null
+   ],
+   "ex_netflow": [
+    null,
+    null
+   ],
+   "treasury": [
+    null,
+    null
+   ],
+   "strategy": [
+    null,
+    null
+   ]
+  },
+  "indexZone": "深度低估",
+  "ext": [],
+  "decision": {
+   "tone": "hold",
+   "title": "已完成第四批・終極底部",
+   "action": "系統在 2026-12-11（約 $46,933）觸發此批次（現貨提高到 100%）。四批已全部完成，現貨進入長期持有。",
+   "notes": [],
+   "target": {
+    "floor": 100,
+    "cap": null
+   },
+   "last": {
+    "date": "2026-12-11",
+    "label": "第四批・終極底部",
+    "target": 100,
+    "type": "buy"
+   }
+  },
+  "signals": [
+   {
+    "side": "buy",
+    "label": "第一批・預警進場",
+    "target": 45,
+    "since": "2026-11-26",
+    "sincePrice": 60499,
+    "via": "score"
+   },
+   {
+    "side": "buy",
+    "label": "第二批・確認加碼",
+    "target": 65,
+    "since": "2026-11-28",
+    "sincePrice": 59323,
+    "via": "score"
+   }
+  ]
  }
 ]
